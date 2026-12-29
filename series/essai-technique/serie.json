@@ -8,8 +8,14 @@
  "voix": "gratuite",
  "duree": 30,
  "statut": "en cours",
- "fait": 0,
- "episodes": [],
+ "fait": 1,
+ "episodes": [
+  {
+   "n": 1,
+   "titre": "Le chat a faim",
+   "resume": "Essai."
+  }
+ ],
  "faits": [],
  "votes": {}
 }
