@@ -1,0 +1,61 @@
+# Dépôt public : la voix, les sons clonés et la vidéo restent sur cette machine, puis vont seulement dans une release BROUILLON. Ni commit, ni artefact, ni cache.
+name: "Refaire une partie avec ma voix"
+run-name: "Ma voix : histoire ${{ inputs.histoire }}, partie ${{ inputs.partie }}"
+on:
+  workflow_dispatch:
+    inputs:
+      histoire: { description: "Numéro de l'histoire", required: true, type: string, default: "001" }
+      partie: { description: "Partie", required: true, type: choice, default: "2", options: ["1", "2", "3"] }
+permissions: { contents: write }   # nécessaire pour lire et créer des brouillons
+concurrency: { group: ma-voix, cancel-in-progress: false }
+jobs:
+  refaire:
+    name: Voix et vidéo
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    env: { ID: "${{ inputs.histoire }}", K: "${{ inputs.partie }}" }
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, package-manager-cache: false }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - name: Vérifier la partie
+        run: |
+          [[ "$ID" =~ ^[0-9]{3}$ && "$K" =~ ^[1-3]$ ]] && [ -f "histoires/$ID/p$K/scenes/scenes.js" ] || { echo "::error::Cette partie n'existe pas ou n'est pas encore dessinée."; exit 1; }
+          echo "D=histoires/$ID/p$K" >> "$GITHUB_ENV"
+      - run: bash usine/installe.sh
+      - name: Récupérer l'enregistrement
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          umask 077; mkdir -p "$RUNNER_TEMP/voix/brut"
+          T=$(gh release list --limit 100 --json tagName,name,isDraft --jq '[.[]|select(.isDraft and ((.tagName|ascii_downcase)=="ma-voix" or (.name|ascii_downcase)=="ma-voix"))][0].tagName // ""')
+          [ -n "$T" ] || { echo "::error::Aucun brouillon « ma-voix » trouvé."; exit 1; }
+          gh release download "$T" --dir "$RUNNER_TEMP/voix/brut" > /dev/null
+          F=$(find "$RUNNER_TEMP/voix/brut" -type f \( -iname '*.m4a' -o -iname '*.mp3' -o -iname '*.wav' -o -iname '*.ogg' -o -iname '*.opus' -o -iname '*.aac' -o -iname '*.flac' -o -iname '*.webm' -o -iname '*.mp4' \) | sort | head -1)
+          [ -n "$F" ] || { echo "::error::Aucun fichier son dans le brouillon « ma-voix »."; exit 1; }
+          ffmpeg -nostdin -v error -y -i "$F" -vn -t 30 -ac 1 -ar 24000 -c:a pcm_s16le "$RUNNER_TEMP/voix/voix.wav"
+      - name: Installer Pocket TTS
+        run: pip install -q --no-cache-dir pocket-tts==4.0.1 'tokenizers<1' faster-whisper --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: Lire l'histoire avec ma voix
+        env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
+        run: |
+          rm -f "$D"/voix*.mp3 "$D/temps.json"
+          MA_VOIX="$RUNNER_TEMP/voix/voix.wav" python usine/voix.py "$D" clonee
+      - name: Musique, bruitages et images
+        run: |
+          mkdir "$RUNNER_TEMP/fini"; /usr/bin/python3 usine/cartoon.py planche "$D" "$RUNNER_TEMP/fini/planche.png"
+          /usr/bin/python3 usine/cartoon.py video "$D" "$RUNNER_TEMP/fini/video.mp4"
+      - name: Ranger la vidéo dans un brouillon
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          jq -r '"**Légende :** \(.legende)\n\n**Hashtags :** \(.hashtags)\n\n**Commentaire à épingler :** \(.epingle)"' "$D/histoire.json" > "$RUNNER_TEMP/notes.md"
+          T="histoire-$ID-partie-$K-ma-voix"; mv "$RUNNER_TEMP/fini/video.mp4" "$RUNNER_TEMP/fini/$T.mp4"
+          if [ "$(gh release view "$T" --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then gh release delete "$T" --yes; fi
+          gh release create "$T" --draft --title "$(jq -r .titre "$D/histoire.json"), avec ma voix" --notes-file "$RUNNER_TEMP/notes.md" "$RUNNER_TEMP/fini/$T.mp4" "$RUNNER_TEMP/fini/planche.png" > /dev/null
+          [ "$(gh release view "$T" --json isDraft,assets --jq '"\(.isDraft) \(.assets|length)"')" = "true 2" ]
+          echo "La vidéo est rangée dans les brouillons : https://github.com/$GITHUB_REPOSITORY/releases" >> "$GITHUB_STEP_SUMMARY"
+      - name: Effacer la voix de la machine
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/voix" "$RUNNER_TEMP/fini" /tmp/cartoon histoires
