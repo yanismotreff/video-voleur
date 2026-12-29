@@ -58,13 +58,14 @@ if quoi == 'planche': rendu('sheet', '1.5'); shutil.copy(E/'stills/sheet.png', s
 elif quoi == 'images':
     ts = sys.argv[4:]; [float(t) for t in ts]; rendu('still', *ts); [shutil.copy(E/f'stills/t{t}.png', Path(sys.argv[3])/f'image-{t}.png') for t in ts]
 elif quoi == 'video':
-    out = Path(sys.argv[3]).resolve(); rendu('full', env={**os.environ, 'OUT': str(out), 'WORKERS': os.environ.get('WORKERS', '4')})
+    out = Path(sys.argv[3]).resolve(); maitre = E/'out/maitre.mp4'; rendu('full', env={**os.environ, 'OUT': str(maitre), 'WORKERS': os.environ.get('WORKERS', '4')})
+    lance('ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', maitre, '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out)          # une version légère, facile à télécharger
     I = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-show_entries', 'stream=codec_type,width,height,r_frame_rate,nb_read_packets,duration', '-of', 'json', str(out)], capture_output=True, text=True, check=True).stdout)['streams']; v = next(s for s in I if s['codec_type'] == 'video'); a = next((s for s in I if s['codec_type'] == 'audio'), None)
     tot = json.loads((E/'timeline.json').read_text())['total']; pb = []
     if (v['width'], v['height'], v['r_frame_rate']) != (1080, 1920, '30/1'): pb.append('mauvais format')
     if abs(int(v['nb_read_packets'])/30 - tot) > .15: pb.append('durée inattendue')
     if not a or abs(float(a['duration']) - float(v['duration'])) > .15: pb.append("le son et les images n'ont pas la même durée")
     if subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-xerror', '-i', str(out), '-f', 'null', '-'], capture_output=True).returncode: pb.append("la vidéo ne se lit pas jusqu'au bout")
-    t = f"{v['width']} x {v['height']}, {float(v['duration']):.1f} s, {v['nb_read_packets']} images, son compris."; print(t)
+    t = f"{v['width']} x {v['height']}, {float(v['duration']):.1f} s, {v['nb_read_packets']} images, {out.stat().st_size/1e6:.0f} Mo, son compris."; print(t)
     if os.environ.get('GITHUB_STEP_SUMMARY'): open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write(f"## {'Vidéo à revoir' if pb else 'Vidéo prête'}\n\n{t}\n\n" + ''.join(f'- {p}\n' for p in pb))
     if pb: stop(' ; '.join(pb))
