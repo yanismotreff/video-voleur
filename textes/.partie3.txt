@@ -76,7 +76,7 @@ Vous l'avez retrouvé. Le dossier était sous le canard. J'ai dit merci au canar
 S2 | Je lis. Des photos de moi, à la poste, au marché.
 Dans le dossier, il y avait un chapitre sur moi. Soixante pages. « Le coupable idéal. » Avec des photos. Moi à la poste. Moi au marché. Moi avec ma coupe ratée.
 S3 | Le maire devant un tableau, avec des visages barrés.
-Le maire cherchait quelqu'un à accuser. Il a étudié toute la ville. Madame Miche ? Trop aimée. Le brigadier ? Trop occupé. Le pigeon ? Trop cher.
+Le maire cherchait quelqu'un à accuser. Il a étudié toute la ville. Madame Miche ? Trop aimée. Le brigadier ? Trop occupé. L'avocat ? Trop mûr.
 S4 | Je tourne la dernière page, très lentement.
 Et à la dernière page, il a écrit pourquoi il m'a choisi. J'ai respiré. J'ai tourné la page. Il y avait une seule phrase.
 S5 | La phrase, seule. Je m'assois.
@@ -101,7 +101,7 @@ Deux villes complètement vides. Madame Miche vendait de l'air. Un euro le sac. 
 S5 | Deux brigadiers, deux paires de menottes.
 Et les deux villes m'ont accusé d'avoir tout volé. Une fois ici. Une fois là-bas. J'ai été arrêté en double. Le brigadier m'a fait un prix.
 S6 | Le chat et le chien négocient derrière une table.
-Le chat et le chien ont une seule demande. Laquelle ? Un, plus de croquettes. Deux, des vacances. Écris un ou deux. Leur avocat est le pigeon. Il est redoutable.
+Le chat et le chien ont une seule demande. Laquelle ? Un, plus de croquettes. Deux, des vacances. Écris un ou deux. Leur avocat est un avocat. Il est redoutable.
 legende: Que demandent-ils ? 1 ou 2 ? 🦆 Épisode 26/30
 epingle: 1 = plus de croquettes. 2 = des vacances.
 

@@ -635,13 +635,13 @@
     "scene": 6,
     "vote": null,
     "image": "Tous les personnages alignés, comme des suspects.",
-    "texte": "Alors, qui est le voleur ? Le maire ? Madame Miche ? Le brigadier ? Le pigeon ? Écris le nom de ton suspect. Tu as le droit de dire que c'est moi. Tout le monde le dit."
+    "texte": "Alors, qui est le voleur ? Le maire ? Madame Miche ? Le brigadier ? L'avocat ? Écris le nom de ton suspect. Tu as le droit de dire que c'est moi. Tout le monde le dit."
    }
   ],
   "canard": "sous la table couverte de papiers, tourné à droite",
   "legende": "Qui est le voleur ? Donnez votre suspect. 🦆 Épisode 14/30",
   "epingle": "Votre suspect ? Un seul nom. Celui qui trouve sera cité dans l'épisode 20.",
-  "duree": 58
+  "duree": 57
  },
  {
   "n": 15,
@@ -1149,7 +1149,7 @@
     "scene": 3,
     "vote": null,
     "image": "Le maire devant un tableau, avec des visages barrés.",
-    "texte": "Le maire cherchait quelqu'un à accuser. Il a étudié toute la ville. Madame Miche ? Trop aimée. Le brigadier ? Trop occupé. Le pigeon ? Trop cher."
+    "texte": "Le maire cherchait quelqu'un à accuser. Il a étudié toute la ville. Madame Miche ? Trop aimée. Le brigadier ? Trop occupé. L'avocat ? Trop mûr."
    },
    {
     "scene": 4,
@@ -1219,7 +1219,7 @@
     "scene": 6,
     "vote": null,
     "image": "Le chat et le chien négocient derrière une table.",
-    "texte": "Le chat et le chien ont une seule demande. Laquelle ? Un, plus de croquettes. Deux, des vacances. Écris un ou deux. Leur avocat est le pigeon. Il est redoutable."
+    "texte": "Le chat et le chien ont une seule demande. Laquelle ? Un, plus de croquettes. Deux, des vacances. Écris un ou deux. Leur avocat est un avocat. Il est redoutable."
    }
   ],
   "canard": "sur un piquet de grève, tourné vers l'escalier",

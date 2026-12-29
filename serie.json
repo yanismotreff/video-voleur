@@ -1,0 +1,19 @@
+{
+ "dernier_episode": 1,
+ "episodes": [
+  {
+   "n": 1,
+   "titre": "Tout le monde croit que c'est moi",
+   "resume": "Un voleur qui a mon manteau, ma tête et ma coupe de cheveux ratée vide tous les commerces. Mon seul témoin est Préfet, mon chat, qui a demandé un avocat. Une baguette chaude m'attendait devant ma porte avec un mot : « Merci pour hier. »",
+   "vote": {
+    "un": "JE MANGE",
+    "deux": "POLICE"
+   },
+   "date": "2026-12-29"
+  }
+ ],
+ "faits": [
+  "le voleur a volé les baguettes, les chaussures gauches et l'eau des fleurs",
+  "Madame Miche a caché son mari en me voyant"
+ ]
+}

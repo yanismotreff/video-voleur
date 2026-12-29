@@ -46,7 +46,7 @@ Et les deux villes m'ont accusé d'avoir tout volé. Une fois ici. Une fois là-
 
 Image : Le chat et le chien négocient derrière une table.
 
-Le chat et le chien ont une seule demande. Laquelle ? Un, plus de croquettes. Deux, des vacances. Écris un ou deux. Leur avocat est le pigeon. Il est redoutable.
+Le chat et le chien ont une seule demande. Laquelle ? Un, plus de croquettes. Deux, des vacances. Écris un ou deux. Leur avocat est un avocat. Il est redoutable.
 
 ## Pour la publication
 

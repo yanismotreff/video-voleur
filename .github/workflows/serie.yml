@@ -1,0 +1,124 @@
+name: Épisode suivant (automatique)
+run-name: Épisode suivant
+on:
+  schedule:
+    - { cron: "17 7 * * *", timezone: "Europe/Paris" }   # le matin
+    - { cron: "17 14 * * *", timezone: "Europe/Paris" }  # en début d'après-midi
+    - { cron: "17 19 * * *", timezone: "Europe/Paris" }  # le soir
+    - { cron: "17 1 * * *", timezone: "Europe/Paris" }   # la nuit
+  workflow_dispatch:
+    inputs:
+      vote: { description: "Vote gagnant de l'épisode d'avant", required: true, default: "au hasard", type: choice, options: ["au hasard", "1", "2"] }
+      voix: { description: "Voix", required: true, default: elevenlabs, type: choice, options: [elevenlabs, gratuite] }
+permissions: { contents: read }
+concurrency: { group: serie, cancel-in-progress: false }
+jobs:
+  ecrire:
+    name: Histoire et voix
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions: { contents: write }
+    outputs: { go: "${{ steps.cles.outputs.go }}", ep: "${{ steps.histoire.outputs.episode }}", sha: "${{ steps.garder.outputs.sha }}" }
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main }
+      - name: Vérifier les clés
+        id: cles
+        env: { ELEVEN: "${{ secrets.ELEVENLABS_API_KEY }}", CLAUDE: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", VOIX: "${{ inputs.voix || 'elevenlabs' }}" }
+        run: |
+          N=$(( $(jq .dernier_episode serie.json) + 1 )); GO=true
+          if [ -z "$ELEVEN" ] && [ "$VOIX" = elevenlabs ] && [ "$(jq -r '.voix // ""' "episode$N/histoire.json" 2>/dev/null)" != enregistree ] && [ ! -f "episode$N/temps.json" ]; then GO=false; echo "::warning::Épisode $N en attente : ajoute le secret ELEVENLABS_API_KEY."; echo "## En attente : il manque la clé ElevenLabs" >> "$GITHUB_STEP_SUMMARY"; fi
+          [ -n "$CLAUDE" ] || echo "::notice::Pas de secret CLAUDE_CODE_OAUTH_TOKEN : j'utilise les textes déjà préparés (jusqu'à l'épisode 30)."
+          echo "go=$GO" >> "$GITHUB_OUTPUT"; [ -n "$CLAUDE" ] && echo "claude=true" >> "$GITHUB_OUTPUT" || true
+      - uses: actions/setup-node@v7
+        if: steps.cles.outputs.go == 'true'
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v7
+        if: steps.cles.outputs.go == 'true'
+        with: { python-version: "3.12" }
+      - name: Installer les outils
+        if: steps.cles.outputs.go == 'true'
+        env: { VOIX: "${{ inputs.voix || 'elevenlabs' }}", CLAUDE: "${{ steps.cles.outputs.claude }}" }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          pip install -q numpy
+          if [ "$CLAUDE" = true ]; then npm install -g --silent @anthropic-ai/claude-code; fi
+          if [ "$VOIX" = gratuite ]; then pip install -q piper-tts==1.9.3; mkdir -p /tmp/piper; for x in onnx onnx.json; do curl -sSfL -o "/tmp/piper/voix.$x" "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/tom/medium/fr_FR-tom-medium.$x"; done; fi
+      - name: Inventer et mettre en scène l'épisode
+        id: histoire
+        if: steps.cles.outputs.go == 'true'
+        env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", MODELE_HISTOIRE: "${{ vars.MODELE_HISTOIRE }}", VOTE: "${{ inputs.vote }}" }
+        run: |
+          case "$VOTE" in 1|2) ;; *) VOTE=$(( RANDOM % 2 + 1 ));; esac
+          node studio/histoire.mjs suivant --vote "$VOTE" | tee /tmp/histoire.txt; test "${PIPESTATUS[0]}" -eq 0
+          { echo '## Le texte'; echo; cat /tmp/histoire.txt; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Garder l'histoire
+        if: steps.cles.outputs.go == 'true'
+        env: { EP: "${{ steps.histoire.outputs.episode }}" }
+        run: |
+          git config user.name "Studio automatique"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "episode$EP"; git diff --cached --quiet || git commit -qm "Épisode $EP : histoire"; git pull -q --rebase origin main; git push -q origin HEAD:main
+      - name: Fabriquer la voix
+        if: steps.cles.outputs.go == 'true'
+        env: { ELEVENLABS_API_KEY: "${{ secrets.ELEVENLABS_API_KEY }}", ELEVENLABS_VOIX: "${{ vars.ELEVENLABS_VOIX }}", ELEVENLABS_VOICE_ID: "${{ vars.ELEVENLABS_VOICE_ID }}", PIPER_VOIX: /tmp/piper/voix.onnx, EP: "${{ steps.histoire.outputs.episode }}", VOIX: "${{ inputs.voix || 'elevenlabs' }}" }
+        run: python studio/voix.py "$EP" "$VOIX"
+      - name: Garder la voix
+        id: garder
+        if: steps.cles.outputs.go == 'true'
+        env: { EP: "${{ steps.histoire.outputs.episode }}" }
+        run: |
+          git add "episode$EP"; git diff --cached --quiet || git commit -qm "Épisode $EP : voix"; git pull -q --rebase origin main; git push -q origin HEAD:main
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  scene:
+    name: Scène ${{ matrix.scene }}
+    needs: ecrire
+    if: needs.ecrire.outputs.go == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { scene: [1, 2, 3, 4, 5, 6] } }
+    env: { EP: "episode${{ needs.ecrire.outputs.ep }}", IPS: "${{ vars.IMAGES_PAR_SECONDE || '15' }}" }
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: "${{ needs.ecrire.outputs.sha }}" }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - name: Installer le navigateur et ffmpeg
+        run: |
+          npm ci --no-audit --no-fund
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          npx playwright-core install --with-deps chromium
+      - name: Fabriquer la scène
+        run: node studio/rendu.mjs "$EP" "${{ matrix.scene }}" || node studio/rendu.mjs "$EP" "${{ matrix.scene }}"
+      - uses: actions/upload-artifact@v7
+        with: { name: "scene${{ matrix.scene }}", path: "episode*/scene${{ matrix.scene }}.mp4", retention-days: 1, compression-level: 0, if-no-files-found: error }
+  assembler:
+    name: Coller et ranger la vidéo
+    needs: [ecrire, scene]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions: { contents: write }
+    env: { N: "${{ needs.ecrire.outputs.ep }}", EP: "episode${{ needs.ecrire.outputs.ep }}", GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+      - uses: actions/download-artifact@v8
+        with: { path: recu }
+      - name: Coller, contrôler, faire la planche
+        run: |
+          find recu -name 'scene*.mp4' -exec cp {} "$EP"/ \;
+          node studio/assemble.mjs "$EP"; node studio/verifie.mjs "$EP"
+          ffmpeg -nostdin -v error -y -i "$EP/$EP.mp4" -vf "fps=1/2,scale=216:-1,tile=8x5" -frames:v 1 "$EP/planche.jpg"
+      - name: Ranger la vidéo dans les brouillons (visible par toi seul)
+        run: |
+          jq -r '"**Légende :** \(.legende)\n\n**Hashtags :** #dansmaville #histoire #mystere #humour #animation\n\n**Commentaire à épingler :** \(.epingle)\n\n**Résumé :** \(.resume)"' "$EP/histoire.json" > /tmp/notes.md
+          gh release delete "episode-$N" --yes 2>/dev/null || true
+          gh release create "episode-$N" --draft --title "Épisode $N : $(jq -r .titre "$EP/histoire.json")" --notes-file /tmp/notes.md "$EP/$EP.mp4" "$EP/planche.jpg"
+          echo "La vidéo est rangée ici : https://github.com/$GITHUB_REPOSITORY/releases" >> "$GITHUB_STEP_SUMMARY"
+      - name: Retenir où on en est
+        run: |
+          node studio/histoire.mjs fini "$N"
+          git config user.name "Studio automatique"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add serie.json; git diff --cached --quiet || git commit -qm "Épisode $N terminé"; git pull -q --rebase origin main; git push -q origin HEAD:main

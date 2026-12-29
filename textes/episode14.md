@@ -1,6 +1,6 @@
 # Épisode 14 : « Les deux listes »
 
-Durée estimée : 58 secondes. Voix : Rudy.
+Durée estimée : 57 secondes. Voix : Rudy.
 
 **Où ranger les sons :** `voix/episode14/1.mp3` à `voix/episode14/6.mp3`
 
@@ -40,7 +40,7 @@ On a tout expliqué au brigadier. Il a écouté jusqu'au bout. Il a dit : « Si 
 
 Image : Tous les personnages alignés, comme des suspects.
 
-Alors, qui est le voleur ? Le maire ? Madame Miche ? Le brigadier ? Le pigeon ? Écris le nom de ton suspect. Tu as le droit de dire que c'est moi. Tout le monde le dit.
+Alors, qui est le voleur ? Le maire ? Madame Miche ? Le brigadier ? L'avocat ? Écris le nom de ton suspect. Tu as le droit de dire que c'est moi. Tout le monde le dit.
 
 ## Pour la publication
 

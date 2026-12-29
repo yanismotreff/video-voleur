@@ -1,0 +1,960 @@
+{
+ "n": 2,
+ "vote_gagnant": 2,
+ "voix": "enregistree",
+ "auteur": "la voix enregistrée",
+ "titre": "Mon chat m'a dénoncé",
+ "resume": "J'ai rapporté la baguette à la police. Préfet, interrogé avec son avocat (le fruit, avec une cravate), a levé la patte et m'a désigné, moi. Le soir, sa gamelle débordait de croquettes de luxe que je n'ai pas achetées.",
+ "faits": [
+  "l'avocat de Préfet est un vrai avocat, le fruit, bien mûr, avec une petite cravate",
+  "Préfet répond avec les pattes : une pour oui, deux pour non",
+  "quelqu'un paie Préfet en croquettes de luxe"
+ ],
+ "legende": "Votre chat vous dénoncerait, lui aussi ? 1 ou 2 ? 🦆 Épisode 2/30",
+ "epingle": "1 = je pardonne à mon chat. 2 = je le fais suivre. Où est le canard ?",
+ "scenes": [
+  {
+   "decor": "commissariat",
+   "plans": [
+    {
+     "dit": "Dans ma ville, on peut finir au commissariat pour une baguette.",
+     "fort": "baguette",
+     "cadre": "large",
+     "sur": "moi",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "bras_croises",
+       "visage": "soupcon"
+      },
+      {
+       "qui": "moi",
+       "place": "droite",
+       "geste": "tient",
+       "visage": "gene"
+      }
+     ],
+     "objet": {
+      "quoi": "baguette",
+      "ou": "main"
+     }
+    },
+    {
+     "dit": "Vous avez voté deux.",
+     "fort": "deux",
+     "cadre": "serre",
+     "sur": "moi",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "bras_croises",
+       "visage": "soupcon"
+      },
+      {
+       "qui": "moi",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "awkward"
+      }
+     ]
+    },
+    {
+     "dit": "Alors, je l'ai rapportée à la police.",
+     "fort": "police",
+     "cadre": "moyen",
+     "sur": "moi",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "calme",
+       "visage": "soupcon"
+      },
+      {
+       "qui": "moi",
+       "place": "droite",
+       "geste": "tient",
+       "visage": "happy"
+      }
+     ],
+     "objet": {
+      "quoi": "baguette",
+      "ou": "main"
+     }
+    },
+    {
+     "dit": "Le brigadier Ficelle l'a touchée.",
+     "cadre": "moyen",
+     "sur": "ficelle",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "se_penche",
+       "visage": "focus"
+      },
+      {
+       "qui": "moi",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "smile"
+      }
+     ],
+     "objet": {
+      "quoi": "baguette",
+      "ou": "table"
+     }
+    },
+    {
+     "dit": "Elle était chaude.",
+     "fort": "chaude",
+     "cadre": "serre",
+     "sur": "ficelle",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "calme",
+       "visage": "shock"
+      },
+      {
+       "qui": "moi",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "smile"
+      }
+     ]
+    },
+    {
+     "dit": "Il a noté : « Le vol est tout frais. »",
+     "fort": "tout frais",
+     "cadre": "moyen",
+     "sur": "ficelle",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "note",
+       "visage": "soupcon"
+      },
+      {
+       "qui": "moi",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "shock"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "interrogatoire",
+   "canard": "droite",
+   "plans": [
+    {
+     "dit": "Il m'a assis sous la lampe.",
+     "fort": "lampe",
+     "cadre": "large",
+     "sur": "moi",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "bras_croises",
+       "visage": "soupcon"
+      },
+      {
+       "qui": "moi",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "worry"
+      }
+     ]
+    },
+    {
+     "dit": "Il m'a dit : « Où étiez-vous la nuit du vol ? »",
+     "fort": "nuit du vol",
+     "cadre": "moyen",
+     "sur": "ficelle",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "accuse",
+       "visage": "soupcon"
+      },
+      {
+       "qui": "moi",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "gene"
+      }
+     ]
+    },
+    {
+     "dit": "J'ai dit : « Dans mon lit. Je dormais. »",
+     "fort": "dormais",
+     "cadre": "moyen",
+     "sur": "moi",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "bras_croises",
+       "visage": "soupcon"
+      },
+      {
+       "qui": "moi",
+       "place": "droite",
+       "geste": "parle",
+       "visage": "smile"
+      }
+     ]
+    },
+    {
+     "dit": "Il m'a dit : « Et vous vous êtes vu dormir ? »",
+     "fort": "vu dormir",
+     "cadre": "serre",
+     "sur": "ficelle",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "accuse",
+       "visage": "soupcon"
+      },
+      {
+       "qui": "moi",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "shock"
+      }
+     ]
+    },
+    {
+     "dit": "J'ai dit : « Non, je dormais. »",
+     "cadre": "moyen",
+     "sur": "moi",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "calme",
+       "visage": "soupcon"
+      },
+      {
+       "qui": "moi",
+       "place": "droite",
+       "geste": "hausse_epaules",
+       "visage": "awkward"
+      }
+     ]
+    },
+    {
+     "dit": "Il a noté : « Il ne sait même pas où il était. »",
+     "fort": "même pas",
+     "cadre": "moyen",
+     "sur": "ficelle",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "note",
+       "visage": "soupcon"
+      },
+      {
+       "qui": "moi",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "shock"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "interrogatoire",
+   "plans": [
+    {
+     "dit": "Alors, on a rappelé mon seul témoin, Préfet, mon chat.",
+     "fort": "Préfet",
+     "cadre": "moyen",
+     "sur": "prefet",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "bras_croises",
+       "visage": "soupcon"
+      },
+      {
+       "qui": "prefet",
+       "place": "centre",
+       "geste": "calme",
+       "visage": "smile"
+      },
+      {
+       "qui": "moi",
+       "place": "droite",
+       "geste": "salue",
+       "visage": "happy"
+      }
+     ]
+    },
+    {
+     "dit": "La dernière fois, il avait demandé un avocat.",
+     "fort": "avocat",
+     "cadre": "serre",
+     "sur": "prefet",
+     "persos": [
+      {
+       "qui": "prefet",
+       "place": "centre",
+       "geste": "calme",
+       "visage": "smile"
+      }
+     ]
+    },
+    {
+     "dit": "Le brigadier lui en a trouvé un, bien mûr.",
+     "fort": "bien mûr",
+     "cadre": "moyen",
+     "sur": "avocat",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "calme",
+       "visage": "grin"
+      },
+      {
+       "qui": "avocat",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "smile"
+      }
+     ]
+    },
+    {
+     "dit": "Il lui a mis une petite cravate.",
+     "fort": "cravate",
+     "cadre": "serre",
+     "sur": "avocat",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "calme",
+       "visage": "grin"
+      },
+      {
+       "qui": "avocat",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "smile"
+      }
+     ]
+    },
+    {
+     "dit": "Et il lui a dit : « Maître, on peut commencer. »",
+     "fort": "Maître",
+     "cadre": "moyen",
+     "sur": "ficelle",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "salue",
+       "visage": "focus"
+      },
+      {
+       "qui": "prefet",
+       "place": "centre",
+       "geste": "calme",
+       "visage": "smile"
+      },
+      {
+       "qui": "avocat",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "smile"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "interrogatoire",
+   "plans": [
+    {
+     "dit": "La règle était simple.",
+     "cadre": "moyen",
+     "sur": "ficelle",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "parle",
+       "visage": "focus"
+      },
+      {
+       "qui": "prefet",
+       "place": "centre",
+       "geste": "calme",
+       "visage": "smile"
+      },
+      {
+       "qui": "avocat",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "smile"
+      }
+     ]
+    },
+    {
+     "dit": "Une patte pour oui, deux pattes pour non.",
+     "fort": "oui",
+     "cadre": "moyen",
+     "sur": "ficelle",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "calme",
+       "visage": "focus"
+      },
+      {
+       "qui": "prefet",
+       "place": "centre",
+       "geste": "calme",
+       "visage": "smile"
+      },
+      {
+       "qui": "avocat",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "smile"
+      }
+     ],
+     "objet": {
+      "quoi": "pancarte",
+      "ou": "main",
+      "texte": "1 = OUI 2 = NON"
+     }
+    },
+    {
+     "dit": "« Vous vous appelez Préfet ? » Une patte.",
+     "cadre": "moyen",
+     "sur": "prefet",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "note",
+       "visage": "focus"
+      },
+      {
+       "qui": "prefet",
+       "place": "centre",
+       "geste": "patte_levee",
+       "visage": "smile"
+      },
+      {
+       "qui": "avocat",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "smile"
+      }
+     ]
+    },
+    {
+     "dit": "« Vous êtes un chat ? » Il a regardé son avocat.",
+     "fort": "avocat",
+     "cadre": "moyen",
+     "sur": "prefet",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "accuse",
+       "visage": "soupcon"
+      },
+      {
+       "qui": "prefet",
+       "place": "centre",
+       "geste": "calme",
+       "visage": "sideeye",
+       "regarde": "avocat"
+      },
+      {
+       "qui": "avocat",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "smile"
+      }
+     ]
+    },
+    {
+     "dit": "Une patte.",
+     "cadre": "serre",
+     "sur": "prefet",
+     "persos": [
+      {
+       "qui": "prefet",
+       "place": "centre",
+       "geste": "patte_levee",
+       "visage": "smile"
+      }
+     ]
+    },
+    {
+     "dit": "« Votre maître dormait cette nuit-là ? » Une patte !",
+     "fort": "patte",
+     "cadre": "moyen",
+     "sur": "prefet",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "calme",
+       "visage": "shock"
+      },
+      {
+       "qui": "prefet",
+       "place": "centre",
+       "geste": "patte_levee",
+       "visage": "smile"
+      },
+      {
+       "qui": "moi",
+       "place": "droite",
+       "geste": "panique",
+       "visage": "worry"
+      }
+     ]
+    },
+    {
+     "dit": "J'étais sauvé !",
+     "fort": "sauvé",
+     "cadre": "serre",
+     "sur": "moi",
+     "persos": [
+      {
+       "qui": "prefet",
+       "place": "centre",
+       "geste": "calme",
+       "visage": "smile"
+      },
+      {
+       "qui": "moi",
+       "place": "droite",
+       "geste": "fete",
+       "visage": "happy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "interrogatoire",
+   "plans": [
+    {
+     "dit": "Dernière question.",
+     "cadre": "moyen",
+     "sur": "ficelle",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "calme",
+       "visage": "soupcon"
+      },
+      {
+       "qui": "prefet",
+       "place": "centre",
+       "geste": "calme",
+       "visage": "smile"
+      },
+      {
+       "qui": "moi",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "happy"
+      }
+     ]
+    },
+    {
+     "dit": "« Alors, qui est le voleur ? »",
+     "fort": "voleur",
+     "cadre": "serre",
+     "sur": "ficelle",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "accuse",
+       "visage": "soupcon"
+      },
+      {
+       "qui": "prefet",
+       "place": "centre",
+       "geste": "calme",
+       "visage": "smile"
+      },
+      {
+       "qui": "moi",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "happy"
+      }
+     ]
+    },
+    {
+     "dit": "Préfet a levé la patte. Lentement.",
+     "fort": "Lentement",
+     "cadre": "moyen",
+     "sur": "prefet",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "calme",
+       "visage": "focus"
+      },
+      {
+       "qui": "prefet",
+       "place": "centre",
+       "geste": "patte_levee",
+       "visage": "smile",
+       "regarde": "moi"
+      },
+      {
+       "qui": "moi",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "grin"
+      }
+     ]
+    },
+    {
+     "dit": "Et il m'a montré, moi.",
+     "fort": "moi",
+     "cadre": "serre",
+     "sur": "moi",
+     "persos": [
+      {
+       "qui": "prefet",
+       "place": "centre",
+       "geste": "patte_levee",
+       "visage": "sideeye",
+       "regarde": "moi"
+      },
+      {
+       "qui": "moi",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "shock"
+      }
+     ]
+    },
+    {
+     "dit": "J'ai dit : « Mais non, il s'étire ! »",
+     "fort": "s'étire",
+     "cadre": "moyen",
+     "sur": "moi",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "bras_croises",
+       "visage": "soupcon"
+      },
+      {
+       "qui": "prefet",
+       "place": "centre",
+       "geste": "patte_levee",
+       "visage": "smile",
+       "regarde": "moi"
+      },
+      {
+       "qui": "moi",
+       "place": "droite",
+       "geste": "crie",
+       "visage": "scared"
+      }
+     ]
+    },
+    {
+     "dit": "Le brigadier m'a dit : « Oui, dans votre direction. »",
+     "fort": "votre direction",
+     "cadre": "serre",
+     "sur": "ficelle",
+     "persos": [
+      {
+       "qui": "ficelle",
+       "place": "gauche",
+       "geste": "accuse",
+       "visage": "soupcon"
+      },
+      {
+       "qui": "prefet",
+       "place": "centre",
+       "geste": "patte_levee",
+       "visage": "smile",
+       "regarde": "moi"
+      },
+      {
+       "qui": "moi",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "gene"
+      }
+     ]
+    },
+    {
+     "dit": "Même l'avocat avait l'air déçu.",
+     "fort": "déçu",
+     "cadre": "serre",
+     "sur": "avocat",
+     "persos": [
+      {
+       "qui": "avocat",
+       "place": "centre",
+       "geste": "se_penche",
+       "visage": "worry"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "cuisine",
+   "vote": {
+    "un": "PARDON",
+    "deux": "SUIVRE"
+   },
+   "plans": [
+    {
+     "dit": "Je suis rentré à pied.",
+     "cadre": "large",
+     "sur": "moi",
+     "persos": [
+      {
+       "qui": "moi",
+       "place": "centre",
+       "geste": "calme",
+       "visage": "worry"
+      }
+     ]
+    },
+    {
+     "dit": "Préfet, lui, en voiture de police.",
+     "fort": "police",
+     "cadre": "moyen",
+     "sur": "prefet",
+     "persos": [
+      {
+       "qui": "moi",
+       "place": "gauche",
+       "geste": "bras_croises",
+       "visage": "worry"
+      },
+      {
+       "qui": "prefet",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "smile"
+      }
+     ]
+    },
+    {
+     "dit": "Et ce soir, sa gamelle débordait de croquettes de luxe.",
+     "fort": "luxe",
+     "cadre": "moyen",
+     "sur": "prefet",
+     "persos": [
+      {
+       "qui": "moi",
+       "place": "gauche",
+       "geste": "se_penche",
+       "visage": "shock"
+      },
+      {
+       "qui": "prefet",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "smile"
+      }
+     ],
+     "objet": {
+      "quoi": "gamelle",
+      "ou": "devant"
+     }
+    },
+    {
+     "dit": "Sauf que moi, j'achète les moins chères.",
+     "fort": "moins chères",
+     "cadre": "moyen",
+     "sur": "moi",
+     "persos": [
+      {
+       "qui": "moi",
+       "place": "gauche",
+       "geste": "hausse_epaules",
+       "visage": "awkward"
+      },
+      {
+       "qui": "prefet",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "sideeye"
+      }
+     ],
+     "objet": {
+      "quoi": "gamelle",
+      "ou": "devant"
+     }
+    },
+    {
+     "dit": "Alors, qui le paie ?",
+     "fort": "qui",
+     "cadre": "serre",
+     "sur": "moi",
+     "persos": [
+      {
+       "qui": "moi",
+       "place": "gauche",
+       "geste": "calme",
+       "visage": "soupcon"
+      },
+      {
+       "qui": "prefet",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "sideeye"
+      }
+     ]
+    },
+    {
+     "dit": "Et je fais quoi ?",
+     "cadre": "large",
+     "sur": "moi",
+     "persos": [
+      {
+       "qui": "moi",
+       "place": "gauche",
+       "geste": "hausse_epaules",
+       "visage": "worry"
+      },
+      {
+       "qui": "prefet",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "smile"
+      }
+     ]
+    },
+    {
+     "dit": "Un, je pardonne à mon chat.",
+     "cadre": "large",
+     "sur": "moi",
+     "persos": [
+      {
+       "qui": "moi",
+       "place": "gauche",
+       "geste": "parle",
+       "visage": "smile"
+      },
+      {
+       "qui": "prefet",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "smile"
+      }
+     ]
+    },
+    {
+     "dit": "Deux, je le fais suivre.",
+     "cadre": "large",
+     "sur": "moi",
+     "persos": [
+      {
+       "qui": "moi",
+       "place": "gauche",
+       "geste": "accuse",
+       "visage": "soupcon"
+      },
+      {
+       "qui": "prefet",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "sideeye"
+      }
+     ]
+    },
+    {
+     "dit": "Écris un ou deux.",
+     "fort": "un ou deux",
+     "cadre": "large",
+     "sur": "moi",
+     "persos": [
+      {
+       "qui": "moi",
+       "place": "gauche",
+       "geste": "salue",
+       "visage": "happy"
+      },
+      {
+       "qui": "prefet",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "smile"
+      }
+     ]
+    },
+    {
+     "dit": "Et cherche le canard jaune.",
+     "fort": "canard",
+     "cadre": "large",
+     "sur": "moi",
+     "persos": [
+      {
+       "qui": "moi",
+       "place": "gauche",
+       "geste": "calme",
+       "visage": "grin"
+      },
+      {
+       "qui": "prefet",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "smile"
+      }
+     ]
+    },
+    {
+     "dit": "Lui, il ne m'a pas dénoncé.",
+     "fort": "dénoncé",
+     "cadre": "large",
+     "sur": "prefet",
+     "persos": [
+      {
+       "qui": "moi",
+       "place": "gauche",
+       "geste": "bras_croises",
+       "visage": "sideeye"
+      },
+      {
+       "qui": "prefet",
+       "place": "droite",
+       "geste": "calme",
+       "visage": "sideeye"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

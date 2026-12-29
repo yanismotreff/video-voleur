@@ -23,7 +23,7 @@ const url = `http://127.0.0.1:${srv.address().port}/studio/page.html?scene=/${ep
 // Les images finies sont gardées dans .rendu/ : après une coupure, relancer la même commande reprend là où on s'était arrêté.
 // Si le code de la scène change, l'empreinte change et on repart d'un dossier neuf.
 function dossierReprise() {
-  const h = crypto.createHash('sha1').update(String(FPS)); for (const f of ['studio/moteur.js', 'studio/personnages.js', 'studio/decors.js', 'studio/page.html', `${ep}/scene${num}.js`, `${ep}/calage.json`, `${ep}/voix.json`]) { const p = path.join(RACINE, f); if (fs.existsSync(p)) h.update(fs.readFileSync(p)); }
+  const h = crypto.createHash('sha1').update(String(FPS)); for (const f of ['studio/moteur.js', 'studio/personnages.js', 'studio/decors.js', 'studio/page.html', 'studio/auto.js', `${ep}/histoire.json`, `${ep}/temps.json`, `${ep}/scene${num}.js`, `${ep}/calage.json`, `${ep}/voix.json`]) { const p = path.join(RACINE, f); if (fs.existsSync(p)) h.update(fs.readFileSync(p)); }
   return path.join(RACINE, '.rendu', `${ep}-scene${num}-${h.digest('hex').slice(0, 10)}`);
 }
 const infos = JSON.parse(fs.readFileSync(path.join(RACINE, ep, 'voix.json')))[num];          // { fichier, debut, fin } en secondes

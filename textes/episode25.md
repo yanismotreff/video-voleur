@@ -20,7 +20,7 @@ Dans le dossier, il y avait un chapitre sur moi. Soixante pages. « Le coupable 
 
 Image : Le maire devant un tableau, avec des visages barrés.
 
-Le maire cherchait quelqu'un à accuser. Il a étudié toute la ville. Madame Miche ? Trop aimée. Le brigadier ? Trop occupé. Le pigeon ? Trop cher.
+Le maire cherchait quelqu'un à accuser. Il a étudié toute la ville. Madame Miche ? Trop aimée. Le brigadier ? Trop occupé. L'avocat ? Trop mûr.
 
 ## Scène 4
 

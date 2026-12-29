@@ -67,7 +67,7 @@ Ce qui disparaît chez moi arrive chez lui. Ce qui disparaît chez lui arrive ch
 S5 | Le brigadier d'ici, moustache vers le haut, applaudit lentement.
 On a tout expliqué au brigadier. Il a écouté jusqu'au bout. Il a dit : « Si je comprends bien, l'un vole, l'autre range. Vous êtes complices. »
 S6 | Tous les personnages alignés, comme des suspects.
-Alors, qui est le voleur ? Le maire ? Madame Miche ? Le brigadier ? Le pigeon ? Écris le nom de ton suspect. Tu as le droit de dire que c'est moi. Tout le monde le dit.
+Alors, qui est le voleur ? Le maire ? Madame Miche ? Le brigadier ? L'avocat ? Écris le nom de ton suspect. Tu as le droit de dire que c'est moi. Tout le monde le dit.
 legende: Qui est le voleur ? Donnez votre suspect. 🦆 Épisode 14/30
 epingle: Votre suspect ? Un seul nom. Celui qui trouve sera cité dans l'épisode 20.
 
