@@ -86,7 +86,7 @@ jobs:
     needs: [ecrire, garder]
     if: "!cancelled() && needs.garder.result == 'success'"
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 180
     env: { D: "${{ needs.ecrire.outputs.dossier }}" }
     steps:
       - uses: actions/checkout@v7
