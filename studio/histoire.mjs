@@ -65,7 +65,7 @@ LA MISE EN SCÈNE : un plan par phrase. Décris à chaque plan TOUS les personna
 Décors : ${liste(C.decors)}. « autre_ville » : la ville en miroir. « vide » : les étagères sont vidées.
 Personnages : ${liste(C.persos)}.
 Places : ${liste(C.places)}. Gestes : ${liste(C.gestes)}. Visages : ${C.visages.join(', ')}.
-Cadres : ${liste(C.cadres)}. Objets : ${C.objets.join(', ')} ; « ou » : main, devant ou table. La « pancarte » affiche n'importe quel texte court (40 lettres au plus) : sers-t'en pour tout ce qui n'est pas dans la liste.
+Cadres : ${liste(C.cadres)}. Objets : ${C.objets.join(', ')} ; « ou » : main, devant ou table. La « pancarte » affiche n'importe quel texte court (40 lettres au plus, « / » pour aller à la ligne) : sers-t'en pour tout ce qui n'est pas dans la liste.
 
 « resume » : deux phrases pour la mémoire de la série. « faits » : 0 à 4 nouveaux détails à ne pas oublier. « legende » : la légende TikTok, finie par « Épisode ${n}${n <= 30 ? '/30' : ''} ». « epingle » : le commentaire à épingler.`;
   let suite = '';

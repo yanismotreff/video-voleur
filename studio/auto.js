@@ -19,7 +19,7 @@ Object.assign(OBJETS, {
 });
 const FOND_TEXTE = { pancarte: '#fff3d6' };
 function pancarte(parent, texte) {
-  const mots = texte.split(' '), L = []; for (const m of mots) { if (L.length && (L.at(-1) + ' ' + m).length <= 12) L[L.length - 1] += ' ' + m; else L.push(m); } const n = Math.min(L.length, 4), long = Math.max(...L.map((x) => x.length)), taille = Math.min(110, Math.round(640 / long), Math.round(330 / n));
+  const L = []; for (const bout of texte.split(/\s*\/\s*/)) { let debut = true; for (const m of bout.split(' ')) { if (!debut && (L.at(-1) + ' ' + m).length <= 11) L[L.length - 1] += ' ' + m; else L.push(m); debut = false; } } const n = Math.min(L.length, 4), long = Math.max(...L.map((x) => x.length)), taille = Math.min(110, Math.round(640 / long), Math.round(330 / n));
   const g = group(parent); affiche(g, 0, .95, 0, 3.0, 2.1, (c, w, h) => L.slice(0, 4).forEach((x, i) => ecrit(c, x, w / 2, h / 2 + (i - (n - 1) / 2) * taille * 1.12, taille, i || n === 1 ? '#2b2140' : '#c22a2a')), FOND_TEXTE.pancarte); return g;
 }
 
@@ -96,7 +96,7 @@ export async function creerScene(ep, num) {
     return (t) => {
       let i = plans.length - 1; while (i > 0 && t < plans[i].t0) i--; const p = plans[i], a = t - p.t0, av = plans[i - 1]; lieu.maj?.(t);
       for (const [qui, A] of Object.entries(acteurs)) {
-        const q = p.persos.find((x) => x.qui === qui); A.K.root.visible = !!q; if (!q) continue; const w = pos(q, p), q0 = av?.persos.find((x) => x.qui === qui), w0 = q0 ? pos(q0, av) : i ? { ...w, x: w.x + (w.x < 0 ? -5 : 5) } : w, k = i ? smooth(0, .32, a) : 1, bouge = Math.hypot(w.x - w0.x, w.z - w0.z) > .3 && k < 1, x = lerp(w0.x, w.x, k), y = lerp(w0.y, w.y, k), z = lerp(w0.z, w.z, k);
+        const q = p.persos.find((x) => x.qui === qui); A.K.root.visible = !!q; if (!q) continue; const w = pos(q, p), q0 = av?.persos.find((x) => x.qui === qui), w0 = q0 ? pos(q0, av) : i ? { ...w, x: w.x + (w.x < 0 ? -5 : 5) } : w, k = i ? smooth(0, .32, a) : 1, bouge = Math.hypot(w.x - w0.x, w.z - w0.z) > .9 && k < 1, x = lerp(w0.x, w.x, k), y = lerp(w0.y, w.y, k), z = lerp(w0.z, w.z, k);
         const vise = p.persos.find((c) => c.qui === q.regarde) || (p.sur && p.sur !== qui && q.geste !== 'note' ? p.persos.find((c) => c.qui === p.sur) : null), dx = vise ? pos(vise, p).x - w.x : 0, tourne = vise ? clamp(dx * 14, -34, 34) : 0, choc = .12 * wobble(a - .05, 24, 7) * (i && q0 && (q0.visage !== q.visage || q0.geste !== q.geste) ? 1 : 0), cl = (t + A.s * 1.3) % 3.1 < .12;
         if (A.bete) { const leve = q.geste === 'patte_levee' ? smooth(.1, .7, a) : 0, dod = q.geste === 'dort'; A.K.maj({ t, x, y: y + (bouge ? .5 * Math.abs(Math.sin(a * 16)) : 0), z, yaw: tourne * .4, taille: A.bete, patte: .74 * leve, tete: [dod ? 22 : q.geste === 'se_penche' ? 18 : 2 * Math.sin(t * 2), tourne, q.geste === 'parle' ? 6 * Math.sin(t * 9) : 0], yeux: dod || cl || q.visage === 'dort' ? 'clin' : ['soupcon', 'sideeye'].includes(q.visage) ? 'cote' : 'calme' }); if (A.K.pattes && qui === 'prefet') A.K.pattes[1].rotation.z = Math.sign(dx) * 58 * leve * D; continue; }
         if (w.lit) { pose(A.K, { air: true, tilt: -70, x, y, z, armL: [0, 10, 10], armR: [0, 10, 10], head: [16, 8, 6 + 2 * Math.sin(t * 2.6)], face: q.geste === 'dort' ? 'dort' : q.visage }); continue; }
@@ -104,7 +104,7 @@ export async function creerScene(ep, num) {
         const dy = m.y || 0, h = m.head || [0, 0, 0]; pose(A.K, { ...m, head: [h[0], h[1] + tourne * .6, h[2]], x, y: y + dy, z, yaw: bouge ? 60 * Math.sign(w.x - w0.x) : tourne * .5, sq: (m.sq || 1) + choc });
       }
       objets.forEach((g, j) => { if (!g) return; g.visible = j === i; if (j !== i) return; const o = p.objet, k = back((a - .1) / .24), q = p.persos.find((x) => x.qui === p.sur) || p.persos[0], w = q ? pos(q, p) : { x: 0, y: lieu.y, z: lieu.z }, e = Math.max(.02, k) * (o.quoi === 'pancarte' ? (p.cadre === 'serre' ? .72 : 1) : 1.35), b = q && BETE[q.qui];
-        if (o.ou === 'main' && !b) g.position.set(w.x, w.y + (o.quoi === 'pancarte' ? 2.35 : 2.75), w.z + 1.75); else if (o.ou === 'table' && lieu.table) g.position.set(w.x > .5 ? -1 : 1.2, lieu.table, lieu.z + 3); else g.position.set(p.persos.length === 1 ? (p.cadre === 'serre' ? w.x + .9 : w.x + 2.1) : 0, w.y + (lieu.table ? 3.0 : 2.5), Math.max(w.z, lieu.z) + 2.2); g.scale.setScalar(e); g.rotation.set(0, 0, 5 * wobble(a - .3, 18, 5) * D); });
+        if (o.ou === 'main' && !b) g.position.set(w.x, w.y + (o.quoi === 'pancarte' ? 2.35 : 2.75), w.z + 1.75); else if (o.ou === 'table' && lieu.table) g.position.set(w.x > .5 ? -1 : 1.2, lieu.table, lieu.z + 3); else g.position.set(p.persos.length === 1 ? (p.cadre === 'serre' ? w.x + .9 : w.x + 2.1) : 0, lieu.table ? lieu.table + .1 : 1.5, lieu.table ? Math.max(lieu.z + 1.7, lieu.z < -1.8 ? .7 : 0) : lieu.z + 2); g.scale.setScalar(e); g.rotation.set(0, 0, 5 * wobble(a - .3, 18, 5) * D); });
       const c = cam[i], u = smooth(0, 1, clamp(a / Math.max(1, Math.min(p.fin, T.fin) - p.t0))), f = 1 - .07 * u; camera.position.set(c.x, c.y, c.vz + (c.z - c.vz) * f); camera.lookAt(c.vx, c.vy, c.vz); stage.render(); textes(t); V?.(t);
     };
   };

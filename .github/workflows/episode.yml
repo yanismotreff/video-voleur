@@ -50,6 +50,7 @@ jobs:
     needs: scene
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    permissions: { contents: write }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -76,3 +77,7 @@ jobs:
           retention-days: 90
           compression-level: 0
           if-no-files-found: error
+      - name: Remplacer la vidéo dans les brouillons, si elle y est déjà
+        env: { GH_TOKEN: "${{ github.token }}", N: "${{ inputs.episode }}" }
+        run: |
+          if gh release view "episode-$N" >/dev/null 2>&1; then gh release upload "episode-$N" "$EP/$EP.mp4" "$EP/planche.jpg" --clobber; fi
