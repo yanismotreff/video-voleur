@@ -10,9 +10,16 @@
  "rythme": "quand je clique",
  "voix": "gratuite",
  "duree": 30,
- "statut": "en cours",
- "fait": 0,
- "episodes": [],
+ "statut": "finie",
+ "fait": 1,
+ "episodes": [
+  {
+   "n": 1,
+   "titre": "Le sol qui parle",
+   "style": "roblox",
+   "resume": "Un sol qui parle vole des chaussures : c'était le chien."
+  }
+ ],
  "faits": [],
  "votes": {}
 }
