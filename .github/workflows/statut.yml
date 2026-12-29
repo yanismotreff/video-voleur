@@ -5,7 +5,6 @@ on:
     inputs:
       action: { description: "Que faire ?", required: true, type: choice, options: ["arrêter", "reprendre"] }
       serie: { description: "Nom de la série (obligatoire pour reprendre)", required: false, type: string }
-      rythme: { description: "Rythme, si tu reprends", required: true, type: choice, default: "garder le même", options: ["garder le même", "quand je clique", "1 par jour (19 h)", "2 par jour (14 h et 19 h)", "4 par jour (7 h, 14 h, 19 h, 1 h)"] }
 permissions: { contents: write }
 concurrency: { group: reglages, cancel-in-progress: false }
 jobs:
@@ -18,7 +17,7 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
-      - env: { ACTION: "${{ inputs.action }}", SERIE: "${{ inputs.serie }}", RYTHME: "${{ inputs.rythme }}" }
+      - env: { ACTION: "${{ inputs.action }}", SERIE: "${{ inputs.serie }}" }
         run: node usine/histoire.mjs statut
       - name: Garder
         run: |

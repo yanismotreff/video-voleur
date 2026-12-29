@@ -1,0 +1,15 @@
+{
+ "nom": "le-chat-livreur",
+ "titre": "Le chat livreur",
+ "sujet": "Un chat très sérieux livre des pizzas mais mange la garniture en route.",
+ "genre": "série",
+ "total": 10,
+ "style": "cartoon-shorts, look comic",
+ "voix": "elevenlabs",
+ "duree": 60,
+ "statut": "en cours",
+ "fait": 0,
+ "episodes": [],
+ "faits": [],
+ "votes": {}
+}

@@ -7,10 +7,6 @@ on:
       sujet: { description: "Le sujet ou l'histoire (personnages, lieu, ton, ce qui doit arriver)", required: true, type: string }
       genre: { description: "Une vidéo ou une série ?", required: true, type: choice, default: "une série", options: ["une série", "une seule vidéo"] }
       episodes: { description: "Nombre d'épisodes (0 = sans fin)", required: true, type: string, default: "10" }
-      style: { description: "Style d'animation", required: true, type: choice, default: "alterner tous les styles", options: ["alterner tous les styles", "roblox", "sims", "ps2", "vox", "anthropic", "low-poly", "minecraft", "map-route", "breakdown", "kurzgesagt", "dan-koe", "graph", "minimalistic-graphics", "stick-figure", "zach-3d-films"] }
-      styles: { description: "Ou alterner seulement entre ces styles (exemple : roblox, sims, stick-figure)", required: false, type: string }
-      rythme: { description: "Quand fabriquer la suite ?", required: true, type: choice, default: "1 par jour (19 h)", options: ["quand je clique", "1 par jour (19 h)", "2 par jour (14 h et 19 h)", "4 par jour (7 h, 14 h, 19 h, 1 h)"] }
-      voix: { description: "Voix", required: true, type: choice, default: "ElevenLabs", options: ["ElevenLabs", "gratuite"] }
       duree: { description: "Durée", required: true, type: choice, default: "60 secondes", options: ["60 secondes", "30 secondes"] }
 permissions: { contents: write, actions: write }
 concurrency: { group: reglages, cancel-in-progress: false }
@@ -25,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - id: n
-        env: { TITRE: "${{ inputs.titre }}", SUJET: "${{ inputs.sujet }}", GENRE: "${{ inputs.genre }}", EPISODES: "${{ inputs.episodes }}", STYLE: "${{ inputs.style }}", STYLES: "${{ inputs.styles }}", RYTHME: "${{ inputs.rythme }}", VOIX: "${{ inputs.voix }}", DUREE: "${{ inputs.duree }}" }
+        env: { TITRE: "${{ inputs.titre }}", SUJET: "${{ inputs.sujet }}", GENRE: "${{ inputs.genre }}", EPISODES: "${{ inputs.episodes }}", DUREE: "${{ inputs.duree }}" }
         run: node usine/histoire.mjs nouvelle
       - name: Garder
         run: |

@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions: { contents: write }
-    outputs: { go: "${{ steps.fin.outputs.go }}", serie: "${{ steps.fin.outputs.serie }}", n: "${{ steps.fin.outputs.n }}", dossier: "${{ steps.fin.outputs.dossier }}", scenes: "${{ steps.fin.outputs.scenes }}", dessine: "${{ steps.fin.outputs.dessine }}" }
+    outputs: { go: "${{ steps.fin.outputs.go }}", serie: "${{ steps.fin.outputs.serie }}", n: "${{ steps.fin.outputs.n }}", dossier: "${{ steps.fin.outputs.dossier }}", dessine: "${{ steps.fin.outputs.dessine }}" }
     steps:
       - uses: actions/checkout@v7
         with: { ref: main }
@@ -80,7 +80,7 @@ jobs:
         run: |
           node usine/dessine.mjs "$SERIE" "$D"
           if grep -rqF -- "$CLAUDE_CODE_OAUTH_TOKEN" series; then echo "::error::une clé se trouvait dans les fichiers, rien n'est gardé"; exit 1; fi
-          mkdir -p /tmp/envoi && tar cf /tmp/envoi/scenes.tar "$D/scenes" $(ls -d "series/$SERIE/communs" 2>/dev/null || true)
+          mkdir -p /tmp/envoi && tar cf /tmp/envoi/scenes.tar "$D/scenes" "series/$SERIE/commun.js"
       - uses: actions/upload-artifact@v7
         with: { name: dessins, path: /tmp/envoi/scenes.tar, retention-days: 1, if-no-files-found: error }
   garder:
@@ -101,32 +101,33 @@ jobs:
         with: { name: dessins, path: /tmp/recu }
       - id: s
         run: |
-          if [ -f /tmp/recu/scenes.tar ]; then if tar tf /tmp/recu/scenes.tar | grep -vE '^series/[a-z0-9-]+/(ep[0-9]+/scenes|communs)/([a-z0-9-]+\.(js|html))?$'; then echo "::error::fichier inattendu"; exit 1; fi; tar xf /tmp/recu/scenes.tar; fi
+          if [ -f /tmp/recu/scenes.tar ]; then if tar tf /tmp/recu/scenes.tar | grep -vE '^series/[a-z0-9-]+/(ep[0-9]+/scenes/((commun|scenes)\.js|son\.json)?|commun\.js)$'; then echo "::error::fichier inattendu"; exit 1; fi; tar xf /tmp/recu/scenes.tar; fi
           git config user.name "Studio automatique"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add series; git diff --cached --quiet || git commit -qm "Scènes animées"; for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done; test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)" || git merge-base --is-ancestor HEAD origin/main
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-  scene:
-    name: Scène ${{ matrix.scene }}
+  rendre:
+    name: Fabriquer la vidéo
     needs: [ecrire, garder]
     if: "!cancelled() && needs.garder.result == 'success'"
     runs-on: ubuntu-24.04
     timeout-minutes: 90
-    strategy: { fail-fast: false, matrix: { scene: "${{ fromJSON(needs.ecrire.outputs.scenes) }}" } }
-    env: { D: "${{ needs.ecrire.outputs.dossier }}", K: "${{ matrix.scene }}" }
+    env: { D: "${{ needs.ecrire.outputs.dossier }}" }
     steps:
       - uses: actions/checkout@v7
         with: { ref: "${{ needs.garder.outputs.sha }}", persist-credentials: false }
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - run: bash usine/installe.sh
-      - name: Dessiner la scène
-        run: node usine/rendu.mjs "$D" "$K" || node usine/rendu.mjs "$D" "$K"
+      - name: Musique, bruitages et images
+        run: |
+          mkdir /tmp/fini; /usr/bin/python3 usine/cartoon.py planche "$D" /tmp/fini/planche.png
+          /usr/bin/python3 usine/cartoon.py video "$D" /tmp/fini/video.mp4
       - uses: actions/upload-artifact@v7
-        with: { name: "scene${{ matrix.scene }}", path: "series/**/scene${{ matrix.scene }}.mp4", retention-days: 1, compression-level: 0, if-no-files-found: error }
-  assembler:
-    name: Coller et ranger la vidéo
-    needs: [ecrire, garder, scene]
-    if: "!cancelled() && needs.scene.result == 'success'"
+        with: { name: video, path: /tmp/fini, retention-days: 1, compression-level: 0, if-no-files-found: error }
+  ranger:
+    name: Ranger la vidéo
+    needs: [ecrire, garder, rendre]
+    if: "!cancelled() && needs.rendre.result == 'success'"
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions: { contents: write }
@@ -136,19 +137,13 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
       - uses: actions/download-artifact@v8
-        with: { path: recu, pattern: "scene*" }
-      - name: Coller, contrôler, faire la planche
-        run: |
-          find recu -name 'scene*.mp4' -exec cp {} "$D"/ \;
-          node usine/assemble.mjs "$D"
-          mv "$D/video.mp4" "$SERIE-$N.mp4"; ffmpeg -nostdin -v error -y -i "$SERIE-$N.mp4" -vf "fps=1/2,scale=216:-1,tile=8x5" -frames:v 1 planche.jpg
+        with: { name: video, path: recu }
       - name: Ranger la vidéo dans les brouillons
         run: |
-          jq -r '"**Légende :** \(.legende)\n\n**Hashtags :** \(.hashtags)\n\n**Commentaire à épingler :** \(.epingle)\n\n**Style :** \(.style)\n\n**Résumé :** \(.resume)"' "$D/histoire.json" > /tmp/notes.md
-          T="$SERIE-$N"; gh release delete "$T" --yes 2>/dev/null || true
-          gh release create "$T" --draft --title "$(jq -r .titre "series/$SERIE/serie.json"), épisode $N : $(jq -r .titre "$D/histoire.json")" --notes-file /tmp/notes.md "$SERIE-$N.mp4" planche.jpg
+          jq -r '"**Légende :** \(.legende)\n\n**Hashtags :** \(.hashtags)\n\n**Commentaire à épingler :** \(.epingle)\n\n**Résumé :** \(.resume)"' "$D/histoire.json" > /tmp/notes.md
+          mv recu/video.mp4 "$SERIE-$N.mp4"; T="$SERIE-$N"; gh release delete "$T" --yes 2>/dev/null || true
+          gh release create "$T" --draft --title "$(jq -r .titre "series/$SERIE/serie.json"), épisode $N : $(jq -r .titre "$D/histoire.json")" --notes-file /tmp/notes.md "$SERIE-$N.mp4" recu/planche.png
           echo "La vidéo est rangée ici : https://github.com/$GITHUB_REPOSITORY/releases" >> "$GITHUB_STEP_SUMMARY"
       - name: Retenir où on en est
         run: |

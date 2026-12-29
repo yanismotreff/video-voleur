@@ -1,0 +1,158 @@
+{
+ "titre": "Le chat livreur",
+ "personnages": "GASPARD : chat gris bleuté, grand et mince, debout sur deux pattes, ventre blanc, longues moustaches blanches bien droites, sourcils noirs épais toujours froncés, yeux verts. Casquette rouge à visière, nœud papillon noir, sacoche jaune en bandoulière. Il garde toujours un air très sérieux. Son scooter est rouge et rond, avec un coffre jaune à l'arrière.\nMADAME BERTILLE : oie blanche, ronde et imposante, long cou, bec orange, petites lunettes rondes violettes. Toque blanche de pizzaiola, tablier vert taché de sauce tomate, rouleau à pâtisserie en bois toujours sous l'aile.\nMONSIEUR GROBILL : énorme bouledogue marron clair, épaules très larges, petites pattes, joues pendantes, deux dents du bas qui dépassent. Robe de chambre bleue à pois blancs, pantoufles roses en forme de lapin.\nLA PIZZA : géante, dans un carton blanc carré à bord rouge, sans aucune inscription.",
+ "scenes": [
+  {
+   "plans": [
+    {
+     "dit": "Cette pizza a disparu, et le coupable porte une casquette.",
+     "cap": "Cette pizza a *disparu*, et le coupable porte une *casquette*.",
+     "image": "Très gros plan sur un carton de pizza ouvert, avec seulement des miettes dedans. La caméra remonte d'un coup sur Gaspard, casquette rouge, joues gonflées, regard fuyant. Bruitage : coup de tambour, puis un petit gloups."
+    },
+    {
+     "dit": "Voici Gaspard, le livreur le plus sérieux de la ville.",
+     "cap": "Voici Gaspard, le livreur *le plus sérieux* de la ville.",
+     "image": "Plan en pied de Gaspard devant la pizzeria, au garde-à-vous près de son scooter rouge. Il ajuste son nœud papillon d'un geste sec, sourcils froncés. Bruitage : clac du nœud papillon."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Sa patronne, Madame Bertille, lui tend une pizza géante.",
+     "cap": "Sa patronne, Madame Bertille, lui tend une *pizza géante*.",
+     "image": "Dans la pizzeria, Madame Bertille, derrière le comptoir, pose un carton immense dans les pattes de Gaspard, qui plie les genoux sous le poids. Bruitage : gros boum."
+    },
+    {
+     "dit": "Quatre fromages, et douze crevettes.",
+     "cap": "Quatre fromages, et *douze crevettes*.",
+     "image": "Gros plan vu de dessus : la pizza fumante, fromage doré qui bouillonne, douze crevettes roses bien rangées en cercle qui brillent. Bruitage : grésillement et petit tintement."
+    },
+    {
+     "dit": "Gaspard jure, la patte sur le cœur, que pas une miette ne manquera.",
+     "cap": "Gaspard jure, la patte sur le cœur, que *pas une miette* ne manquera.",
+     "image": "Plan moyen : Gaspard, menton levé, une patte sur le cœur, le carton dans l'autre. Madame Bertille le fixe par-dessus ses lunettes en tapotant son rouleau. Bruitage : tapotement du rouleau."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Au premier feu rouge, une odeur lui chatouille le nez.",
+     "cap": "Au premier feu rouge, une odeur lui *chatouille le nez*.",
+     "image": "Dans la rue, Gaspard est arrêté au feu sur son scooter. Une volute de fumée en forme de doigt sort du coffre jaune et lui gratte le museau. Bruitage : moteur qui ronronne, reniflement."
+    },
+    {
+     "dit": "Il soulève le carton, juste pour vérifier.",
+     "cap": "Il soulève le carton, *juste pour vérifier*.",
+     "image": "Gaspard, carton sur les genoux, soulève le couvercle d'une griffe. Une lumière dorée éclaire son visage, ses pupilles deviennent immenses. Bruitage : grincement du carton."
+    },
+    {
+     "dit": "Il vérifie une crevette.",
+     "cap": "Il vérifie *une* crevette.",
+     "image": "Gros plan : Gaspard, très sérieux, examine une crevette avec une loupe, puis la gobe d'un coup. Bruitage : pop."
+    },
+    {
+     "dit": "Puis il vérifie les onze autres.",
+     "cap": "Puis il vérifie les *onze autres*.",
+     "image": "Même cadrage en accéléré : les crevettes volent une par une dans sa bouche, joues de plus en plus gonflées, sourcils toujours froncés. Bruitage : rafale de pops."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Au deuxième feu, il aspire le fromage comme un spaghetti.",
+     "cap": "Au deuxième feu, il *aspire le fromage* comme un spaghetti.",
+     "image": "Au feu suivant, Gaspard aspire un très long fil de fromage qui part de la pizza et lui fouette le nez à la fin. Bruitage : long slurp, puis petit claquement."
+    },
+    {
+     "dit": "Il ne reste qu'un rond de pâte tout nu.",
+     "cap": "Il ne reste qu'un rond de pâte *tout nu*.",
+     "image": "Vue de dessus du carton : un simple disque de pâte pâle, vide, qui frissonne. Gaspard le regarde, horrifié. Bruitage : vent et criquet."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Trop tard, il est déjà arrivé.",
+     "cap": "*Trop tard*, il est déjà arrivé.",
+     "image": "Gaspard, de dos, minuscule devant une très grande porte violette, le carton tremblant dans les pattes. Bruitage : sonnette."
+    },
+    {
+     "dit": "La porte grince, et un énorme bouledogue apparaît.",
+     "cap": "La porte grince, et un *énorme bouledogue* apparaît.",
+     "image": "Contre-plongée : la porte s'ouvre, Monsieur Grobill remplit tout le cadre, puis on découvre ses pantoufles lapin. Son ombre recouvre Gaspard. Bruitage : grincement, puis pouet des pantoufles."
+    },
+    {
+     "dit": "Où est ma garniture, gronde Monsieur Grobill.",
+     "cap": "Où est *ma garniture*, gronde Monsieur Grobill.",
+     "image": "Gros plan : Monsieur Grobill tient la pâte nue devant son visage, les joues qui tremblent de colère. Le souffle fait voler la casquette de Gaspard. Bruitage : grognement."
+    },
+    {
+     "dit": "Gaspard répond, très digne, c'est une pizza invisible, monsieur.",
+     "cap": "Gaspard répond, très digne, c'est une *pizza invisible*, monsieur.",
+     "image": "Plan moyen : Gaspard remet sa casquette et présente la pâte vide d'un geste de grand serveur, une goutte de sueur sur le front. Bruitage : petite cloche de restaurant."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Un fil de fromage pend encore au menton de Gaspard.",
+     "cap": "Un *fil de fromage* pend encore au menton de Gaspard.",
+     "image": "Très gros plan sur le menton de Gaspard : un fil de fromage se balance. Le regard de Monsieur Grobill le suit de gauche à droite. Bruitage : tic-tac de pendule."
+    },
+    {
+     "dit": "Et là, Gaspard lâche un rot parfum crevette.",
+     "cap": "Et là, Gaspard lâche un *rot parfum crevette*.",
+     "image": "Gaspard gonfle comme un ballon, puis un nuage rose en forme de crevette sort de sa bouche et décoiffe Monsieur Grobill. Il se couvre la bouche des deux pattes. Bruitage : énorme rot avec écho."
+    },
+    {
+     "dit": "Le bouledogue sort son téléphone et appelle la patronne.",
+     "cap": "Le bouledogue sort son téléphone et *appelle la patronne*.",
+     "image": "Monsieur Grobill appuie d'un gros doigt sur un minuscule téléphone, sans quitter Gaspard des yeux. Gaspard devient tout blanc. Bruitage : bips de touches."
+    },
+    {
+     "dit": "Derrière Gaspard, une sonnerie retentit, elle est déjà là.",
+     "cap": "Derrière Gaspard, une sonnerie retentit, *elle est déjà là*.",
+     "image": "Gaspard se fige, oreilles dressées. Derrière lui, la silhouette de Madame Bertille se dessine, lunettes brillantes, téléphone qui sonne dans une aile, rouleau levé dans l'autre. Zoom brutal. Bruitage : sonnerie, puis coup de tonnerre."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Tape un si Gaspard avoue tout.",
+     "cap": "Tape *un* si Gaspard *avoue tout*.",
+     "image": "Moitié gauche de l'écran sur fond bleu, grand chiffre 1 : Gaspard à genoux, larmes en fontaine, tend une queue de crevette. Bruitage : violon triste."
+    },
+    {
+     "dit": "Tape deux si Gaspard s'enfuit en scooter.",
+     "cap": "Tape *deux* si Gaspard *s'enfuit* en scooter.",
+     "image": "Moitié droite de l'écran sur fond orange, grand chiffre 2 : Gaspard file sur son scooter dans un nuage de poussière, casquette au vent. Bruitage : moteur qui pétarade et crissement de pneus."
+    }
+   ]
+  }
+ ],
+ "resume": "Gaspard, chat livreur très sérieux, promet à sa patronne Madame Bertille de livrer une pizza géante intacte, mais il mange les douze crevettes et tout le fromage aux feux rouges. Devant le client, Monsieur Grobill, il prétend que c'est une pizza invisible, puis se trahit avec un fil de fromage et un rot parfum crevette. Le bouledogue appelle la patronne, dont le téléphone sonne juste derrière Gaspard. Le public choisit s'il avoue tout ou s'il s'enfuit en scooter.",
+ "faits": [
+  "Gaspard est un chat livreur de pizzas, réputé le plus sérieux de la ville.",
+  "Sa patronne est Madame Bertille, une oie qui tient la pizzeria.",
+  "Gaspard a juré que pas une miette ne manquerait.",
+  "La pizza avait quatre fromages et douze crevettes : Gaspard a mangé toute la garniture en deux feux rouges.",
+  "Il ne restait que la pâte nue à la livraison.",
+  "Le client est Monsieur Grobill, un énorme bouledogue en pantoufles lapin.",
+  "Gaspard a prétendu que c'était une pizza invisible.",
+  "Gaspard se déplace sur un scooter rouge à coffre jaune.",
+  "À la fin, Madame Bertille est juste derrière Gaspard, devant la porte de Monsieur Grobill."
+ ],
+ "legende": "Il devait juste livrer la pizza. Il a tout « vérifié » en route 🍕🐱 Il avoue ou il s'enfuit ? Tape 1 ou 2, c'est toi qui décides de la suite !",
+ "hashtags": "#chat #pizza #dessinanime #humour #histoire #animation",
+ "epingle": "1 = Gaspard avoue tout 😿 2 = Gaspard s'enfuit en scooter 🛵 Le choix le plus tapé décide de l'épisode 2 !",
+ "vote": {
+  "un": "Il avoue",
+  "deux": "Il s'enfuit"
+ }
+}
