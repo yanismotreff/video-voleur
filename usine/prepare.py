@@ -11,6 +11,7 @@ if mode in ('kit', 'page'):
     spec = {}
     if (skill/'build.py').exists():
         m = importlib.util.spec_from_file_location('build', skill/'build.py'); b = importlib.util.module_from_spec(m); m.loader.exec_module(b); spec = dict(b.DEFAULTS)
+        if demo: spec.update({'graph': {'label': 'Abonnés', 'values': [0, 4, 9, 22, 41, 78, 100], 'final': 100, 'suffix': 'K'}, 'map-route': {'destination': 'La boulangerie', 'minutes': 12, 'distance': 2.8}}.get(skill.name, {}))
         if demo and hasattr(b, 'check'): b.check(spec)
     if demo: html = (skill/'template.html').read_text()
     elif mode == 'page': html = f.read_text()
