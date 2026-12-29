@@ -51,6 +51,6 @@ console.log(`${total} images en ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 if (!apercu) {
   const out = path.join(RACINE, ep, `scene${num}.mp4`), d = duree;
   execFileSync('ffmpeg', ['-nostdin', '-v', 'error', '-y', '-framerate', FPS, '-i', path.join(D, '%05d.jpg'), ...(infos.fichier ? ['-ss', infos.debut, '-t', d, '-i', path.join(RACINE, infos.fichier)] : ['-f', 'lavfi', '-t', d, '-i', 'anullsrc=r=48000:cl=stereo']),
-    '-c:v', 'libx264', '-r', SORTIE, '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-af', `apad,atrim=0:${d}`, '-ar', '48000', '-ac', '2', '-c:a', 'aac', '-b:a', '192k', '-t', d, '-movflags', '+faststart', out], { stdio: 'inherit' });
+    '-c:v', 'libx264', '-vf', `fps=${SORTIE},tpad=stop_mode=clone:stop_duration=1`, '-frames:v', Math.round(duree * SORTIE), '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-af', `apad,atrim=0:${d}`, '-ar', '48000', '-ac', '2', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], { stdio: 'inherit' });
   fs.rmSync(D, { recursive: true }); console.log(out);
 }

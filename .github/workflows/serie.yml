@@ -8,7 +8,6 @@ on:
     - { cron: "17 1 * * *", timezone: "Europe/Paris" }   # la nuit
   workflow_dispatch:
     inputs:
-      vote: { description: "Vote gagnant de l'épisode d'avant", required: true, default: "au hasard", type: choice, options: ["au hasard", "1", "2"] }
       voix: { description: "Voix", required: true, default: elevenlabs, type: choice, options: [elevenlabs, gratuite] }
 permissions: { contents: read }
 concurrency: { group: serie, cancel-in-progress: false }
@@ -47,10 +46,9 @@ jobs:
       - name: Inventer et mettre en scène l'épisode
         id: histoire
         if: steps.cles.outputs.go == 'true'
-        env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", MODELE_HISTOIRE: "${{ vars.MODELE_HISTOIRE }}", VOTE: "${{ inputs.vote }}" }
+        env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", MODELE_HISTOIRE: "${{ vars.MODELE_HISTOIRE }}" }
         run: |
-          case "$VOTE" in 1|2) ;; *) VOTE=$(( RANDOM % 2 + 1 ));; esac
-          node studio/histoire.mjs suivant --vote "$VOTE" | tee /tmp/histoire.txt; test "${PIPESTATUS[0]}" -eq 0
+          node studio/histoire.mjs suivant | tee /tmp/histoire.txt; test "${PIPESTATUS[0]}" -eq 0
           { echo '## Le texte'; echo; cat /tmp/histoire.txt; } >> "$GITHUB_STEP_SUMMARY"
       - name: Garder l'histoire
         if: steps.cles.outputs.go == 'true'
