@@ -198,6 +198,10 @@
     vendeur: {forme: 'rond', skin: '#e8b48c', skinD: '#b98360', poil: '#7a4426', iris: '#4a5a3a', cheveux: 'chauve', oeil: 12, sourcilW: 9, barbe: true,
       toon: {top: 'shirt', shirt: '#d9574a', shirtD: '#a83a30', legs: 'pants', pants: '#5a4a3a', num: null, build: 1.2}},
   };
+  // partie 2 : le balayeur jeune (inventeur) et le juge
+  LOOKS.jeune = Object.assign({}, LOOKS.balayeur, {poil: '#6b3f22', moustache: '#6b3f22', toon: Object.assign({}, LOOKS.balayeur.toon, {pants: '#6d6256'})});
+  LOOKS.juge = {forme: 'ovale', skin: '#d9a57e', skinD: '#ad7a56', poil: '#b9bcc6', sourcil: '#6f727d', iris: '#4a5f7a', cheveux: 'court', oeil: 13.5, sourcilW: 9,
+    toon: {top: 'shirt', shirt: '#3b3548', shirtD: '#282333', legs: 'pants', pants: '#3b3548', shoe: '#2b2533', shoeD: '#5a5266', num: null, build: 1.12}};
   const PASS = [['#e0b089', '#b98360', '#5a3a22', 'court', '#4fb3a5', '#37807a', '#5a4a6a'], ['#8a5a3c', '#6a3f28', '#231820', 'long', '#e8c341', '#b8952a', '#7a3a4a'], ['#f3cba8', '#cf9a78', '#c9702a', 'long', '#c9577c', '#96385a', '#3f5a7a'],
     ['#c58c62', '#9c6844', '#33272e', 'court', '#6b8fd6', '#4a69a6', '#5a5048'], ['#f0c9ab', '#c8957a', '#d9c08a', 'court', '#8a5ab0', '#653d86', '#4a5a4a'], ['#6e4630', '#4e2f1f', '#1f161c', 'chauve', '#d97a3a', '#a85622', '#3a4a6a']];
   const passant = i => { const [skin, skinD, poil, cheveux, shirt, shirtD, pants] = PASS[i % PASS.length]; return {forme: i % 2 ? 'ovale' : 'rond', skin, skinD, poil, cheveux, oeil: 12, toon: {top: i % 3 ? 'shirt' : 'tee', shirt, shirtD, legs: 'pants', pants, num: null, trim: shirtD, build: .95 + (i % 3) * .1}}; };
@@ -223,7 +227,9 @@
         this.trous = [tn.nLeg, tn.fLeg].map(l => { const p = G(l.g); path(p, 'M-16,-9 L-6,-14 L4,-10 L15,-12 L17,8 L6,13 L-5,9 L-16,12 Z', L.skin, 3.5 * trait); line(p, 'M-13,-2 H13 M-11,5 H12', '#dfeaf8', 2.5); return p; });
         this.taches = [tn.nLeg, tn.fLeg].map(l => ell(l.g, 0, 0, 7, 4, '#a08c68', 0));
       }
-      if (look === 'balayeur') {
+      if (look === 'jeune') this.tete.rides.style.display = 'none';
+      if (look === 'juge') { path(T, 'M-62,0 H62 L96,150 H-96 Z', '#3b3548', 6 * trait); line(T, 'M-30,10 L-44,140 M20,10 L30,140', '#282333', 6); path(T, 'M-10,-172 H22 L30,-104 H8 L4,-112 L0,-104 H-20 Z', '#fbf8f1', 5 * trait); line(T, 'M5,-168 V-114', '#c9c4b8', 4); }
+      if (look === 'balayeur' || look === 'jeune') {
         tn.tor.shirt.setAttribute('fill', '#46a85c'); tn.tor.shade.setAttribute('fill', '#2f7d42');
         line(T, 'M4,-150 V4', OL, 4.5 * trait); for (const y of [-120, -80, -40]) ell(T, 14, y, 4.5, 4.5, '#ffe08a', 2.5 * trait);
         path(T, 'M22,-62 h26 v26 h-26 Z', '#3a9450', 4 * trait);
@@ -419,5 +425,68 @@
   const brique = (g, x, y, w, h, c, c2) => { rect(g, x, y, w, h, c, 8); let d = ''; for (let j = 0, yy = y + 50; yy < y + h; yy += 50, j++) { d += `M${x},${yy} H${x + w} `; for (let xx = x + (j % 2 ? 50 : 100); xx < x + w; xx += 100) d += `M${xx},${yy - 50} v50 `; } line(g, d, c2, 5); };
   const etincelles = (g, pts, coul = '#fff') => { const els = pts.map(() => path(g, 'M0,-26 Q3,-3 26,0 Q3,3 0,26 Q-3,3 -26,0 Q-3,-3 0,-26 Z', coul, 0)); return (t, k = 1) => els.forEach((e, i) => tf(e, pts[i][0], pts[i][1], k * (pts[i][2] || 1) * Math.max(0, Math.sin(t * 4 + i * 2.1)), t * 40)); };
 
-  window.Commun = {OL, E, G, path, line, rect, ell, tf, show, clip, clamp, lerp, n, EX, Tete, LOOKS, passant, Perso, Coffre, billet, liasse, Valise, balai, Main, MAINS, lampe, roue, Camion, Voiture, CamionFace, plaid, fond, store, marche, nuages, cabane, matelas, nuage, lune, brique, etincelles};
+  // ------------------------------------------------------------------ ajouts de la partie 2
+  // veste bleu marine ouverte par-dessus le sweat orange (fin de l'histoire)
+  const veste = p => {
+    const M = '#24407e', D = '#182c5a', T = p.torse, q = p.trait;
+    for (const a of [p.tn.nArm, p.tn.fArm]) { a.fU.setAttribute('stroke', M); a.fF.setAttribute('stroke', M); a.sh.setAttribute('stroke', D); a.cuff.setAttribute('stroke', '#f58220'); }
+    p.pieces.forEach(x => { x.style.visibility = 'hidden'; });
+    path(T, 'M-58,-176 L-24,-184 L-14,-120 L-22,10 H-60 C-74,-50 -76,-110 -66,-160 Z', M, 6 * q); path(T, 'M62,-172 L32,-184 L28,-120 L34,10 H60 C78,-50 80,-110 70,-158 Z', M, 6 * q);
+    path(T, 'M-40,-184 L-22,-186 L-10,-118 L-34,-138 Z M44,-184 L30,-186 L24,-118 L48,-138 Z', D, 4.5 * q);
+    return p;
+  };
+  // la serrure inventée : plaque de laiton 120 x 160 centrée en (0,0), pêne qui sort à droite
+  class Serrure {
+    constructor(parent, trait = 1) {
+      const g = this.g = G(parent), q = trait;
+      this.halo = ell(g, 0, 0, 150, 150, '#fff3a8', 0, {opacity: 0});
+      this.pene = G(g); rect(this.pene, 20, -26, 62, 52, '#dfe5ee', 6 * q, {rx: 6}); line(this.pene, 'M58,-14 H72', '#fff', 6 * q);
+      rect(g, -60, -80, 120, 160, '#ffc93a', 7 * q, {rx: 16}); rect(g, -46, -66, 92, 132, '#f0a92a', 4 * q, {rx: 10});
+      for (const [x, y] of [[-50, -70], [50, -70], [-50, 70], [50, 70]]) ell(g, x, y, 5, 5, '#8a5a14', 0);
+      this.roue = G(g); let d = ''; for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, r = i % 4 < 2 ? 38 : 29; d += `${i ? 'L' : 'M'}${n(Math.cos(a) * r)},${n(Math.sin(a) * r)} `; } path(this.roue, d + 'Z', '#ffe58a', 4 * q);
+      path(g, 'M0,-20 a13,13 0 0,1 8,23 L13,28 H-13 L-8,3 A13,13 0 0,1 0,-20 Z', OL, 0);
+      line(g, 'M-44,-48 Q-42,-62 -24,-62', '#fff', 7 * q, {opacity: .9});
+    }
+    set(x, y, s = 1, rot = 0, {pene = 1, eclat = 0} = {}) { tf(this.g, x, y, s, rot); tf(this.pene, (pene - 1) * 50, 0); tf(this.roue, 0, 0, 1, pene * 90); this.halo.setAttribute('opacity', n(eclat * 5) / 10); return this; }
+  }
+  // sous le pont de pierre : sol à y = 1120, arche ouverte sur le fleuve
+  const PONT = {matin: ['#ffb98a', '#ffe9c4', '#b3a493', '#8d7f70', '#86bccb', '#c2ae8e', '#e0a58c'], nuit: ['#101a44', '#33478a', '#474a72', '#30325a', '#23386e', '#3a3a5c', '#1b2550'], soleil: ['#63c6f2', '#d9f4ff', '#d8c3a0', '#b39b78', '#4fb3d8', '#e3cb98', '#a9d2b0']};
+  const sousPont = (g, svg, mode) => {
+    const [c1, c2, p, pd, eau, sol, loin] = PONT[mode];
+    rect(g, -500, -500, 2080, 1700, p, 0);
+    let d = ''; for (let j = 0, y = -480; y < 1120; y += 90, j++) { d += `M-500,${y} H1580 `; for (let x = -500 + (j % 2) * 80; x < 1580; x += 160) d += `M${x},${y} v90 `; } line(g, d, pd, 5);
+    const A = 'M90,1130 V740 A450,430 0 0,1 990,740 V1130 Z', o = G(g, {'clip-path': clip(svg, A)});
+    rect(o, 0, 200, 1080, 950, FX.lin(svg, [[0, c1], [1, c2]]), 0);
+    if (mode === 'nuit') { FX.stars(o, 60, 1080, 900, 5); lune(o, 760, 520, 60); } else ell(o, mode === 'matin' ? 720 : 300, mode === 'matin' ? 800 : 520, 74, 74, mode === 'matin' ? '#fff1b8' : '#ffe25a', 6);
+    FX.skyline(o, 60, 1020, 960, loin, 9, 60, 220, mode === 'nuit' ? '#ffd27a' : '#fff3c8');
+    rect(o, 0, 960, 1080, 200, eau, 6); const v = line(o, 'M120,1000 q30,-12 60,0 t60,0 M420,1040 q30,-12 60,0 t60,0 t60,0 M740,1000 q30,-12 60,0 t60,0 M160,1080 q30,-12 60,0 t60,0', '#fff', 7, {opacity: .55});
+    window.Short.ups.push(t => v.setAttribute('transform', `translate(${n(Math.sin(t * 1.3) * 26)},0)`));
+    let vs = ''; for (let i = 0; i <= 12; i++) { const a = Math.PI * (1 + i / 12); vs += `M${n(540 + Math.cos(a) * 450)},${n(740 + Math.sin(a) * 430)} L${n(540 + Math.cos(a) * 530)},${n(740 + Math.sin(a) * 510)} `; }
+    line(g, 'M10,1130 V740 A530,510 0 0,1 1070,740 V1130', OL, 6); line(g, vs, OL, 5); line(g, 'M90,1130 V740 A450,430 0 0,1 990,740 V1130', OL, 9);
+    rect(g, -500, 1120, 2080, 1300, sol, 0); line(g, 'M-500,1120 H1580', OL, 8); line(g, 'M60,1190 h130 M420,1230 h180 M790,1180 h140 M-60,1300 h200 M640,1330 h220', pd, 6);
+  };
+  // salle du tribunal : boiseries, colonnes, dallage
+  const salle = (g, svg, sol = 1180) => {
+    fond(g, svg, [[0, '#a8583a'], [.6, '#c9804e'], [1, '#8a4630']]);
+    for (let x = -460; x < 1500; x += 250) { rect(g, x, 330, 200, sol - 430, '#b5683f', 6); rect(g, x + 28, 360, 144, sol - 490, '#a65a36', 4); }
+    for (const x of [-60, 1020]) { rect(g, x, 120, 120, sol - 120, '#efe0c0', 7); line(g, `M${x + 34},130 V${sol} M${x + 62},130 V${sol} M${x + 90},130 V${sol}`, '#cdb88e', 6); }
+    rect(g, -500, sol - 90, 2080, 90, '#7a3a26', 7); rect(g, -500, sol, 2080, 1200, '#d8b88a', 7);
+    line(g, `M100,${sol} L-160,1960 M400,${sol} L300,1960 M700,${sol} L780,1960 M980,${sol} L1240,1960 M-500,${sol + 90} H1580 M-500,${sol + 230} H1580`, '#b08c5c', 5);
+  };
+  const caisse = (g, x, y, w, h, c = '#c8955a') => { const q = G(g); rect(q, x - w / 2, y - h, w, h, c, 7); line(q, `M${x - w / 2},${n(y - h * .66)} h${w} M${x - w / 2},${n(y - h * .33)} h${w}`, '#8a5a2c', 5); rect(q, x - w / 2, y - h, 24, h, '#dcae74', 5); rect(q, x + w / 2 - 24, y - h, 24, h, '#dcae74', 5); return q; };
+  const pain = (g, trait = 1) => { const q = G(g); path(q, 'M-70,18 Q-86,-26 -40,-32 H44 Q86,-28 70,18 Q0,32 -70,18 Z', '#dd9a4a', 6 * trait); line(q, 'M-34,-20 l14,22 M0,-22 l14,22 M34,-20 l12,20', '#ffe0a0', 7 * trait); return q; };
+  const marteau = parent => { const g = G(parent); line(g, 'M0,0 V-130', OL, 26); line(g, 'M0,0 V-130', '#a5673a', 14); rect(g, -70, -190, 140, 72, '#8a4a26', 7, {rx: 12}); rect(g, -52, -192, 18, 76, '#ffc93a', 4); rect(g, 34, -192, 18, 76, '#ffc93a', 4); return g; };
+  // le dessin de la serrure : feuille jaunie 520 x 640 centrée en (0,0), signature illisible en bas
+  const feuille = (parent, trait = 1) => {
+    const g = G(parent), q = trait, b = '#3d5a9a';
+    path(g, 'M-260,-316 L-90,-322 L60,-314 L258,-320 L262,-60 L254,120 L262,316 L40,322 L-150,314 L-262,320 L-256,60 L-264,-120 Z', '#f6e2a8', 8 * q);
+    line(g, 'M-258,-106 H258 M-258,108 H258 M0,-316 V316', '#d9bd78', 5 * q);
+    rect(g, -120, -230, 200, 280, 'none', 9 * q, {stroke: b, rx: 24}); ell(g, -20, -100, 62, 62, 'none', 8 * q, {stroke: b}); ell(g, -20, -100, 40, 40, 'none', 5 * q, {stroke: b, 'stroke-dasharray': '12 9'});
+    path(g, 'M-20,-128 a17,17 0 0,1 10,30 L-4,-64 H-36 L-30,-98 A17,17 0 0,1 -20,-128 Z', b, 0); rect(g, 80, -130, 80, 60, 'none', 8 * q, {stroke: b});
+    line(g, 'M-190,-230 V50 M-202,-230 h24 M-202,50 h24 M190,-150 l30,-30 h20 M-120,84 H80 M-120,72 v24 M80,72 v24', '#b5382c', 5 * q); line(g, 'M130,-20 h90 M130,6 h70 M130,32 h84 M-230,-280 h130 M-230,-258 h90', '#7a6a4a', 5 * q);
+    line(g, 'M-40,226 q18,-60 34,-18 t24,-8 q10,-30 20,4 t22,-2 t20,2 q14,-46 26,-6 t30,-4 l52,-14 M-50,252 Q80,236 210,246', OL, 7 * q); line(g, 'M70,280 l10,-16 l8,18 M100,264 l-6,18 M112,280 q10,-24 18,-2 M144,264 v18 M158,280 q8,-22 18,-4 M188,264 l-4,18', OL, 5 * q);
+    return g;
+  };
+
+  window.Commun = {veste, Serrure, sousPont, salle, caisse, pain, marteau, feuille,OL, E, G, path, line, rect, ell, tf, show, clip, clamp, lerp, n, EX, Tete, LOOKS, passant, Perso, Coffre, billet, liasse, Valise, balai, Main, MAINS, lampe, roue, Camion, Voiture, CamionFace, plaid, fond, store, marche, nuages, cabane, matelas, nuage, lune, brique, etincelles};
 })();
