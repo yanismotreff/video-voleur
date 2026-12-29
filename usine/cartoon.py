@@ -59,7 +59,7 @@ elif quoi == 'images':
     ts = sys.argv[4:]; [float(t) for t in ts]; rendu('still', *ts); [shutil.copy(E/f'stills/t{t}.png', Path(sys.argv[3])/f'image-{t}.png') for t in ts]
 elif quoi == 'video':
     out = Path(sys.argv[3]).resolve(); maitre = E/'out/maitre.mp4'; rendu('full', env={**os.environ, 'OUT': str(maitre), 'WORKERS': os.environ.get('WORKERS', '4')})
-    lance('ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', maitre, '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out)          # une version légère, facile à télécharger
+    lance('ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', maitre, '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', '20', '-maxrate', '6M', '-bufsize', '12M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out)          # une version légère, facile à télécharger
     I = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-show_entries', 'stream=codec_type,width,height,r_frame_rate,nb_read_packets,duration', '-of', 'json', str(out)], capture_output=True, text=True, check=True).stdout)['streams']; v = next(s for s in I if s['codec_type'] == 'video'); a = next((s for s in I if s['codec_type'] == 'audio'), None)
     tot = json.loads((E/'timeline.json').read_text())['total']; pb = []
     if (v['width'], v['height'], v['r_frame_rate']) != (1080, 1920, '30/1'): pb.append('mauvais format')
