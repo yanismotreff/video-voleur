@@ -1,0 +1,78 @@
+name: Fabriquer un épisode
+run-name: Fabriquer l'épisode ${{ inputs.episode }}
+on:
+  workflow_dispatch:
+    inputs:
+      episode: { description: "Numéro de l'épisode (exemple : 2)", required: true, default: "1", type: string }
+      vote: { description: "Le vote qui a gagné à l'épisode d'avant", required: true, default: "1", type: choice, options: ["1", "2"] }
+      images: { description: "Images calculées par seconde (15 = plus rapide)", required: true, default: "15", type: choice, options: ["15", "30"] }
+permissions: { contents: read }
+concurrency: { group: "episode-${{ inputs.episode }}", cancel-in-progress: true }
+env: { EP: "episode${{ inputs.episode }}", VOTE: "${{ inputs.vote }}", IPS: "${{ inputs.images }}" }
+jobs:
+  preparer:
+    name: Vérifier la voix
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - name: Installer ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+      - name: Vérifier et caler les six scènes
+        run: node studio/prepare.mjs "$EP" "$VOTE"
+      - uses: actions/upload-artifact@v7
+        with: { name: calage, path: "episode*/*.json", retention-days: 3 }
+  scene:
+    name: Scène ${{ matrix.scene }}
+    needs: preparer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { scene: [1, 2, 3, 4, 5, 6] } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - uses: actions/download-artifact@v8
+        with: { name: calage }
+      - name: Installer le navigateur et ffmpeg
+        run: |
+          npm ci --no-audit --no-fund
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          npx playwright-core install --with-deps chromium
+      - name: Fabriquer la scène
+        run: node studio/rendu.mjs "$EP" "${{ matrix.scene }}"
+      - uses: actions/upload-artifact@v7
+        with: { name: "scene${{ matrix.scene }}", path: "episode*/scene${{ matrix.scene }}.mp4", retention-days: 3, compression-level: 0, if-no-files-found: error }
+  assembler:
+    name: Coller les six scènes
+    needs: scene
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - name: Installer ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+      - uses: actions/download-artifact@v8
+        with: { path: recu }
+      - name: Coller les scènes avec la voix
+        run: |
+          cp recu/calage/"$EP"/*.json "$EP"/ 2>/dev/null || cp recu/calage/*.json "$EP"/
+          find recu -name 'scene*.mp4' -exec cp {} "$EP"/ \;
+          node studio/assemble.mjs "$EP"
+      - name: Contrôler la vidéo
+        run: node studio/verifie.mjs "$EP"
+      - name: Planche d'images pour relire vite
+        run: ffmpeg -nostdin -v error -y -i "$EP/$EP.mp4" -vf "fps=1/2.5,scale=216:-1,tile=8x5" -frames:v 1 "$EP/planche.jpg"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.EP }}
+          path: |
+            ${{ env.EP }}/${{ env.EP }}.mp4
+            ${{ env.EP }}/planche.jpg
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
