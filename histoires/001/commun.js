@@ -164,6 +164,35 @@ window.Commun = S => {
         else pa(g, 'M-51,-4 C-62,-78 60,-82 51,-6 Q42,-36 14,-38 Q-20,-36 -34,-44 Q-46,-26 -51,-4Z', c, 6);
       }, torse: () => {},
     }),
+    // --- partie 2
+    yanisFin: () => { const L = LOOKS.yanis({}); return Object.assign({}, L, {
+      toon: Object.assign({}, L.toon, { top: 'shirt', shirt: '#22306b', shirtD: '#151e48', pants: '#4a5570', shoe: '#ffffff', shoeD: '#ffb066', sole: '#e8343d' }), veste: true, orteil: false, hanche: null,
+      torse: (g, o) => { if (o.dos) { li(g, 'M0,-150 V6', '#151e48', 5); return; } pa(g, 'M-34,-186 Q0,-150 34,-186 L40,10 L-40,10Z', '#f47b20', 5); li(g, 'M-28,-182 Q0,-148 28,-182', '#ffb066', 6); for (const s of [-1, 1]) pa(g, `M${s * 34},-190 L${s * 66},-150 L${s * 50},-136 L${s * 58},-122 L${s * 36},-50 L${s * 30},-120Z`, '#33458f', 5); },
+    }); },
+    avocate: () => ({
+      toon: { skin: '#7d4c31', skinD: '#5a3220', top: 'shirt', shirt: '#332b42', shirtD: '#1f1929', num: null, legs: 'pants', pants: '#1f1929', shoe: '#3a2f4a', shoeD: '#1f1929', sole: '#0b0810', hairStyle: 'bald', build: .92, scale: .98 },
+      iris: '#3a2012', sourcil: 7, gros: 1.1, jupe: ['#332b42', .92], veste: true,
+      coif: g => { el(g, 0, -82, 34, 29, '#241820', 6); li(g, 'M-24,-90 q12,12 24,0 t24,0 M-26,-76 q13,12 26,0 t26,0 M-14,-102 q8,8 14,0 t14,0', '#6b4a52', 4); pa(g, 'M-52,2 C-60,-78 60,-78 52,2 Q44,-34 18,-44 Q-6,-34 -30,-40 Q-46,-26 -52,2Z', '#241820', 6); li(g, 'M-40,-30 Q-26,-54 -8,-60 M-22,-40 Q-8,-54 2,-60 M4,-42 Q8,-54 8,-62 M26,-42 Q22,-54 16,-60 M42,-26 Q36,-48 24,-56', '#6b4a52', 4); el(g, -49, 22, 6, 6, '#ffc83a', 3); },
+      torse: g => { li(g, 'M-34,-150 L-30,6 M34,-150 L30,6', '#1f1929', 5); pa(g, 'M-15,-180 H15 L24,-92 L8,-98 L0,-86 L-8,-98 L-24,-92Z', '#fbf8f1', 5); li(g, 'M-6,-168 L-9,-106 M6,-168 L9,-106', '#cfc8d8', 4); },
+    }),
+    juge: () => ({
+      toon: { skin: '#f2cfb2', skinD: '#cf9f80', top: 'shirt', shirt: '#2f2838', shirtD: '#1c1724', num: null, legs: 'pants', pants: '#1c1724', shoe: '#3a2f4a', shoeD: '#1c1724', sole: '#0b0810', hairStyle: 'bald', build: 1.12, scale: 1 },
+      iris: '#4a7a8a', sourcil: 7, coulSourcil: '#9a9ca8', gros: .84, jupe: ['#2f2838', .95], lunettes: '#e8242e', rides: true, veste: true,
+      coif: g => { pa(g, 'M-50,14 Q-70,-8 -56,-32 Q-54,-66 -24,-70 Q-4,-86 22,-72 Q54,-68 56,-34 Q68,-10 50,14 Q52,-20 34,-34 Q12,-26 -8,-40 Q-26,-24 -42,-22 Q-50,-8 -50,14Z', '#c3c6d0', 6); li(g, 'M-44,-34 Q-34,-58 -10,-58 M-6,-66 Q18,-66 34,-46 M-56,-8 q-2,-10 4,-16', '#8f92a0', 4); },
+      torse: g => { pa(g, 'M-54,-172 L-22,-188 L-14,8 L-48,8Z M54,-172 L22,-188 L14,8 L48,8Z', '#d42a34', 5); pa(g, 'M-14,-180 H14 L22,-104 H-22Z', '#fbf8f1', 5); li(g, 'M-5,-168 V-114 M6,-168 V-114', '#cfc8d8', 4); },
+    }),
+    rose: () => ({
+      toon: { skin: '#f8d6bd', skinD: '#dba384', top: 'shirt', shirt: '#2f9d5c', shirtD: '#1f7441', num: null, legs: 'pants', pants: '#8a5a3c', shoe: '#7a2f24', shoeD: '#561c14', sole: '#3a120c', hairStyle: 'bald', build: .92, scale: .94 },
+      iris: '#3f8a4a', sourcil: 6, coulSourcil: '#a8431f', gros: 1.12, joues: '#f59a86', jupe: ['#2f9d5c', .8], veste: true,
+      coif: g => { el(g, -6, -84, 32, 28, '#d3592a', 6); li(g, 'M-26,-86 q18,-20 36,-2 q-6,18 -20,8', '#8f3214', 4); pa(g, 'M-52,14 C-64,-78 62,-82 52,6 Q46,-30 16,-46 Q-8,-22 -40,-18 Q-46,0 -52,14Z', '#d3592a', 6); li(g, 'M-42,-24 Q-26,-54 8,-60 M-24,-30 Q-4,-44 12,-58 M44,-22 Q38,-46 22,-56', '#8f3214', 4); },
+      torse: g => { pa(g, 'M-30,-186 Q0,-140 30,-186 L42,-168 Q0,-118 -42,-168Z', '#fbf3e4', 5); li(g, 'M-28,-172 Q-14,-110 0,-96 Q14,-110 28,-172', '#5a3822', 4); re(g, -15, -98, 30, 34, '#2a2333', 5, 5); el(g, 0, -62, 19, 8, '#bfe6f5', 5); li(g, 'M-44,-8 H48', '#1f7441', 9); },
+    }),
+    avocat: () => ({
+      toon: { skin: '#f0cfae', skinD: '#c79a78', top: 'shirt', shirt: '#2b2536', shirtD: '#191420', num: null, legs: 'pants', pants: '#191420', shoe: '#f0a02a', shoeD: '#c97a14', sole: '#7a4a0a', hairStyle: 'bald', build: 1.18, scale: .9 },
+      iris: '#3a3040', sourcil: 8, gros: .88, jupe: ['#2b2536', .8], veste: true,
+      coif: g => { pa(g, 'M-51,6 C-62,-76 58,-84 51,2 Q46,-26 30,-34 Q0,-20 -20,-44 Q-40,-34 -51,6Z', '#1f1826', 6); li(g, 'M-34,-46 Q-6,-66 26,-54 M-40,-30 Q-30,-46 -18,-50', '#564862', 4); },
+      torse: g => { el(g, 2, -52, 62, 74, '#fbf8f1', 6); pa(g, 'M-13,-180 H13 L22,-100 H-22Z', '#fbf8f1', 5); li(g, 'M-4,-168 V-112 M6,-168 V-112', '#cfc8d8', 4); },
+    }),
   };
 
   // position debout neutre et poses en plus de Toon.P
@@ -179,6 +208,7 @@ window.Commun = S => {
       [...h.brows, h.nose, h.mouth, h.teeth, h.tongue, ...h.tears, ...h.drops].forEach(e => e.remove());
       if (L.anguleux || o.dos || L.ombre) h.cheek.remove();
       if (o.dos && h.beard) { h.beard.remove(); h.stache.remove(); }
+      if (L.veste && m.tor.collar) m.tor.collar.remove();
       if (L.noeud) { m.tor.tie.remove(); m.tor.collar.remove(); }
       if (o.dos) { if (m.tor.tie) m.tor.tie.remove(); if (m.tor.collar) m.tor.collar.remove(); h.earIn.remove(); }
       // habits ajoutés
@@ -192,7 +222,7 @@ window.Commun = S => {
       if (L.echarpe && !o.sansEcharpe) { this.pan = G(this.gE); pa(this.pan, 'M-15,0 L15,0 L18,104 L-14,104Z', '#dd2c36', 5); li(this.pan, 'M-13,24 H15 M-13,52 H16 M-13,80 H16', '#a81722', 6); li(this.pan, 'M-10,106 v13 M-1,106 v13 M8,106 v13 M16,106 v13', '#dd2c36', 6); pa(this.gE, 'M-46,-10 Q0,20 46,-10 L50,16 Q0,48 -50,16Z', '#dd2c36', 6); li(this.gE, 'M-26,4 l-4,20 M0,10 v20 M26,4 l4,20', '#a81722', 6); }
       if (L.noeud) { pa(this.gE, 'M0,0 L-40,-22 Q-46,0 -40,22Z M0,0 L40,-22 Q46,0 40,22Z', '#2fa84f', 6); el(this.gE, 0, 0, 11, 13, '#1f7a38', 5); }
       if (L.orteil) this.ort = [m.fLeg, m.nLeg].map(l => { const g = G(l.g); el(g, 0, 0, 15, 12, '#17111b', 0); const d = G(g); el(d, 4, 0, 13, 9, '#bd8250', 4); el(d, 10, -2, 4, 4, '#f3cfae', 0); return [g, d]; });
-      if (type === 'badaud') { this.idx = G(m.nArm.g); li(this.idx, '', OL, 25); li(this.idx, '', m.o.skin, 14); }
+      if (type === 'badaud' || type === 'juge') { this.idx = G(m.nArm.g); li(this.idx, '', OL, 25); li(this.idx, '', m.o.skin, 14); }
       if (L.bague) { this.bag = G(m.nArm.g); el(this.bag, 0, 0, 7, 12, '#ffc83a', 4); }
       this.gV = G(h.g); if (!o.dos) this.visage();
       this.gC = G(h.g); L.coif(this.gC, o);
@@ -207,7 +237,7 @@ window.Commun = S => {
       if (L.rides) this.rid = li(g, 'M-24,-38 Q0,-43 24,-38 M-18,-46 Q0,-50 18,-46 M-39,6 l-7,5 M-39,11 l-6,8 M39,6 l7,5 M39,11 l6,8 M-25,20 Q-31,30 -27,40 M25,20 Q31,30 27,40', '#c08f70', 3);
       if (L.anguleux) this.rid = li(g, 'M-34,16 L-20,34 M35,16 L23,34 M-13,18 q-5,3 -8,2 M15,18 q5,3 8,2', '#5a3a4a', 3.5, { opacity: .38 });
       this.yx = [0, 1].map(() => ({ w: el(g, 0, 0, 1, 1, L.ombre ? '#fff6c8' : '#fdfbf5', 4), i: el(g, 0, 0, 1, 1, L.iris, 0), p: el(g, 0, 0, 1, 1, OL, 0), s: el(g, 0, 0, 3 * k, 3 * k, '#fff', 0), l: li(g, '', OL, 5.5) }));
-      if (L.lunettes) this.lun = li(g, '', '#3a2c22', 4.5);
+      if (L.lunettes) this.lun = li(g, '', L.lunettes === true ? '#3a2c22' : L.lunettes, L.lunettes === true ? 4.5 : 7);
       this.so = [0, 1].map(() => L.pointu ? pa(g, '', '#17111b', 3) : li(g, '', L.coulSourcil ? OL : '#17111b', L.sourcil + (L.coulSourcil ? 6 : 0)));
       if (L.coulSourcil) this.so2 = [0, 1].map(() => li(g, '', L.coulSourcil, L.sourcil));
       if (L.ombre) this.so.forEach(e => vis(e, false));
@@ -280,7 +310,7 @@ window.Commun = S => {
         st(e.w, { cx: X, cy: ey, rx: W, ry: H }); st(e.i, { cx: px, cy: py, rx: ir * w2[i], ry: Math.min(ir, H * .93) }); st(e.p, { cx: px, cy: py, rx: ir * .55 * w2[i], ry: Math.min(ir * .55, H * .8) }); st(e.s, { cx: px + 3, cy: py - Math.min(4, H * .4) });
         e.l.setAttribute('d', F.o < .95 ? `M${n1(X - W - 1)},${n1(ey - H * .55)} Q${n1(X)},${n1(ey - H * 1.25)} ${n1(X + W + 1)},${n1(ey - H * .55)}` : '');
       });
-      if (this.lun) { const r = 21; this.lun.setAttribute('d', ex.map((X, i) => `M${n1(X - r * w2[i])},${ey} a${n1(r * w2[i])},${r} 0 1,0 ${n1(2 * r * w2[i])},0 a${n1(r * w2[i])},${r} 0 1,0 ${n1(-2 * r * w2[i])},0`).join(' ') + ` M${n1(ex[0] - r)},${ey} L-48,-6`); }
+      if (this.lun) { vis(this.lun, !p.sansLun); const r = 21; this.lun.setAttribute('d', ex.map((X, i) => `M${n1(X - r * w2[i])},${ey} a${n1(r * w2[i])},${r} 0 1,0 ${n1(2 * r * w2[i])},0 a${n1(r * w2[i])},${r} 0 1,0 ${n1(-2 * r * w2[i])},0`).join(' ') + ` M${n1(ex[0] - r)},${ey} L-48,-6`); }
       this.so.forEach((b, i) => {
         const X = ex[i], y = ey - 17 * k - Math.max(0, F.o - 1) * 9 - (i ? (F.asy || 0) : 0), w = 13 * k * w2[i], q = i ? -1 : 1, yo = n1(y + F.bo), yi = n1(y + F.bi);
         const d = L.pointu ? `M${n1(X + w * q)},${yi + 4} L${n1(X - w * q * .5)},${yo - 9} L${n1(X - w * q * 1.5)},${yo + 3} L${n1(X - w * q * .4)},${yo} Z` : `M${n1(X - w * q)},${yo} Q${n1(X)},${n1((yo + yi) / 2 - 4)} ${n1(X + w * q)},${yi}`;
@@ -407,10 +437,10 @@ window.Commun = S => {
   // grande main pour les gros plans, doigts vers la droite, poignet en (0,0)
   function main(g, o = {}) {
     const r = G(g), pe = o.peau || '#f0dcc2', om = o.peauD || '#c9a888', ferme = o.ferme;
-    pa(r, 'M-900,-92 H-40 V92 H-900Z', o.manche || '#56307c', 9); if (o.poignet) re(r, -62, -84, 50, 168, o.poignet, 8, 10);
+    if (o.nu) pa(r, 'M-1200,-64 H20 V64 H-1200Z', pe, 14); else pa(r, 'M-900,-92 H-40 V92 H-900Z', o.manche || '#56307c', 9); if (o.poignet) re(r, -62, -84, 50, 168, o.poignet, 8, 10);
     const D = ferme ? [[96, -58, 150, -52], [104, -18, 160, -14], [104, 22, 156, 24], [96, 60, 142, 58]] : [[100, -62, 250, -78], [112, -22, 290, -26], [110, 20, 276, 28], [96, 60, 224, 80]];
     const d = D.map(([a, b, x, y]) => `M${a},${b} L${x},${y}`).join(' '), P = 'M-14,-66 Q40,-92 104,-80 Q126,0 104,80 Q40,92 -14,66Z';
-    li(r, d, OL, 56); pa(r, P, OL, 14); li(r, 'M30,-70 Q80,-130 150,-118', OL, 56); li(r, d, pe, 40); pa(r, P, pe, 0); li(r, 'M30,-66 Q80,-128 150,-118', pe, 40);
+    li(r, d, OL, 56); pa(r, P, OL, 14); li(r, 'M30,-70 Q80,-130 150,-118', OL, 56); li(r, d, pe, 40); pa(r, P, pe, 0); if (o.nu) re(r, -60, -57, 90, 114, pe, 0); li(r, 'M30,-66 Q80,-128 150,-118', pe, 40);
     li(r, D.slice(0, 3).map(([a, b]) => `M${a - 8},${b + 20} h34`).join(' '), om, 5); if (o.rides) li(r, 'M10,-30 q20,8 40,0 M6,0 q24,8 46,0 M12,28 q20,8 38,0 M170,-32 v18 M180,-32 v18 M170,16 v16 M180,16 v16', om, 5);
     if (o.bague) { const x = ferme ? 122 : 176; pa(r, `M${x},-48 h26 v44 h-26Z`, '#ffc83a', 7); el(r, x + 13, -26, 20, 20, '#ffde7a', 6); el(r, x + 13, -26, 9, 9, '#7a1f3d', 4); }
     return r;
@@ -472,6 +502,88 @@ window.Commun = S => {
     const q = FX.rnd(seed), L = [...Array(9)].map(() => [(q() - .5) * 2, -q(), 26 + q() * 34]), A = T(at), e = L.map(l => el(g, 0, 0, l[2], l[2], col, 5));
     c.on(t => { const k = (t - A) / dur, on = k >= 0 && k < 1; e.forEach((p, i) => { vis(p, on); if (on) { const l = L[i], z = eout(k); tf(p, x + l[0] * 170 * s * z, y + l[1] * 120 * s * z, s * (.4 + z) * (1 - k * .5)); p.style.opacity = 1 - k * k; } }); });
   }
+  // ------------------------------------------------------------------ partie 2 : décors et accessoires
+  const ATEL = {
+    vieux: { mur: ['#35424e', '#5b6b70', '#414a50'], br: '#2c3740', sol: ['#5f4d42', '#2a201f'], bois: '#7a5230', boisD: '#54361f', vit: '#9cc0c8', out: '#8c98a5' },
+    nuit: { mur: ['#1c2340', '#323a5e', '#262b48'], br: '#171c35', sol: ['#3a3040', '#17121f'], bois: '#6a452c', boisD: '#432a1c', vit: '#46609c', out: '#66708a' },
+    sepia: { mur: ['#d9ac6c', '#f3d9a2', '#cf9c5a'], br: '#b98a4c', sol: ['#b07a40', '#6a421e'], bois: '#9a6530', boisD: '#6d431c', vit: '#fff3cc', out: '#7a6a58' },
+    neuf: { mur: ['#ffd98c', '#ffe9b8', '#ffc873'], br: '#efb868', sol: ['#c9844a', '#7d4a28'], bois: '#b8743a', boisD: '#855024', vit: '#a5e0f5', out: '#5c7a94' },
+  };
+  // atelier : murs de brique, fenêtre (rendue pour y mettre un ciel), outils au mur
+  function atelier(g, svg, mode = 'vieux', o = {}) {
+    const p = ATEL[mode], y = o.y || 1080, q = FX.rnd(8); re(g, -600, -400, 2300, y + 400, lin(svg, ...p.mur), 0);
+    let d = ''; for (let i = 0; i < 90; i++) { const X = -500 + Math.floor(q() * 20) * 100, Y = -100 + Math.floor(q() * 28) * 42; if (Y < y - 50) d += `M${X},${Y} h84 v34 h-84Z `; } li(g, d, p.br, 5, { opacity: .7 });
+    let fen = null; if (o.fenetre !== 0) { const [fx, fy, fw, fh] = o.fenetre || [360, 380, 360, 330]; const D = `M${fx},${fy} h${fw} v${fh} h${-fw}Z`; pa(g, D, p.vit, 0); fen = G(g, { 'clip-path': clip(svg, D) }); pa(g, D, 'none', 14); li(g, `M${fx + fw / 2},${fy} v${fh} M${fx},${fy + fh / 2} h${fw}`, OL, 9); re(g, fx - 24, fy + fh, fw + 48, 24, p.bois, 7, 4); if (mode === 'vieux' || mode === 'nuit') li(g, `M${fx},${fy + 90} l70,30 l-20,60 M${fx + 70},${fy + 120} l60,-40`, '#e8f4f5', 4, { opacity: .7 }); }
+    for (const [X, Y] of o.etageres || [[-60, 520], [800, 500]]) {
+      re(g, X, Y, 340, 22, p.bois, 7, 4); re(g, X, Y + 190, 340, 22, p.bois, 7, 4);
+      for (let i = 0; i < 5; i++) { const x = X + 34 + i * 62, h = 40 + q() * 60; if (i % 2) re(g, x, n1(Y - h), 40, n1(h), [p.out, p.boisD, '#b8863a'][Math.floor(q() * 3)], 5, 5); else { el(g, x + 20, Y - 27, 26, 26, '#c9973a', 5); el(g, x + 20, Y - 27, 9, 9, p.boisD, 4); } }
+      const ou = `M${X + 40},${Y + 34} v90 m-18,0 h36 M${X + 120},${Y + 34} v110 M${X + 200},${Y + 34} v70 m-20,0 q20,40 40,0 M${X + 280},${Y + 34} v100`; li(g, ou, OL, 17); li(g, ou, p.out, 8);
+    }
+    re(g, -600, y, 2300, 1200, lin(svg, ...p.sol), 0); li(g, `M-600,${y} H1700`, OL, 8); let e = ''; for (let i = -10; i <= 10; i++) e += `M${540 + i * 90},${y} L${540 + i * 330},${y + 900} `; li(g, e, p.boisD, 5, { opacity: .5 });
+    return { fen, p };
+  }
+  function etabli(g, x, y, w, h, col = '#7a5230', colD = '#54361f') { const r = G(g); for (const X of [x + 24, x + w - 74]) re(r, X, y + 30, 50, h - 30, colD, 8); re(r, x - 20, y, w + 40, 52, col, 8, 6); li(r, `M${x + 30},${y + 18} h${n1(w * .4)} M${x + w * .55},${y + 32} h${n1(w * .3)}`, colD, 5); return r; }
+  function tribunal(g, svg, o = {}) {
+    const y = o.y || 1060; re(g, -700, -400, 2500, y + 400, lin(svg, '#4a2230', '#96503a', '#743828'), 0);
+    for (let x = -650; x < 1750; x += 200) { re(g, x, 340, 168, y - 560, 'none', 0, 6, { stroke: '#5a2824', 'stroke-width': 8 }); re(g, x, y - 180, 168, 150, 'none', 0, 6, { stroke: '#5a2824', 'stroke-width': 8 }); }
+    for (const x of [-320, 0, 960, 1280]) { re(g, x, 200, 110, y - 200, lin(svg, '#f3dcb4', '#d9b27e'), 8); li(g, `M${x + 32},260 V${y - 60} M${x + 62},260 V${y - 60}`, '#b98a58', 6); re(g, x - 20, y - 50, 150, 50, '#e8c796', 8); }
+    if (o.balance !== 0) { const b = G(g, { transform: `translate(540,${o.by || 470})` }), D = 'M0,-90 V140 M-110,-50 H110 M-110,-50 l-40,100 M-110,-50 l40,100 M110,-50 l-40,100 M110,-50 l40,100 M-50,140 H50'; el(b, 0, 40, 180, 180, '#7a3a2c', 8); li(b, D, OL, 20); li(b, D, '#ffc83a', 10); for (const s of [-1, 1]) pa(b, `M${s * 110 - 48},50 h96 q-10,44 -48,44 q-38,0 -48,-44Z`, '#ffc83a', 6); }
+    re(g, -700, y, 2500, 1100, lin(svg, '#d9a76a', '#8a5530'), 0); li(g, `M-700,${y} H1800`, OL, 8); let d = ''; for (let i = -9; i < 10; i += 2) d += `M${540 + i * 100},${y} L${640 + i * 100},${y} L${540 + (i + 1) * 340},${y + 800} L${540 + i * 340},${y + 800}Z `; pa(g, d, '#b57a44', 0, { opacity: .55 });
+  }
+  // haut pupitre de la juge ; (x, y) = bas au milieu
+  function pupitre(g, x, y, w = 560, h = 330) { const r = G(g, { transform: `translate(${x},${y})` }); re(r, -w / 2, -h, w, h, '#7a3a24', 9); for (let i = 0; i < 3; i++) re(r, n1(-w / 2 + 26 + i * (w - 26) / 3), -h + 74, n1((w - 26) / 3 - 26), h - 110, '#8f4a2e', 6, 6); re(r, -w / 2 - 26, -h - 14, w + 52, 50, '#a8603a', 9, 8); return r; }
+  // public : têtes simples en [x, y, taille] ; mode(t) = calme | oh | pleure
+  function gens(c, g, L, mode = () => 'calme') {
+    const q = FX.rnd(17), P1 = ['#f0c8a0', '#8a5a3c', '#d9a074', '#5e3a26', '#f5d6b8'], H = ['#3a2416', '#8a4a22', '#1f1826', '#c9a24a', '#9a9ca8'], V = ['#3a8a7a', '#c9553a', '#4a62a8', '#d9a23a', '#7a4a8a', '#5a9a4a'];
+    const A = L.map(([x, y, s = 1], n) => {
+      const r = G(g), i = (n * 3 + 1) % 5, h = (n * 2 + Math.floor(q() * 2)) % 5; pa(r, 'M-72,190 V74 Q-66,34 0,32 Q66,34 72,74 V190Z', V[(n * 5 + Math.floor(n / 6)) % 6], 6); el(r, 0, 0, 44, 48, P1[i], 6); pa(r, q() < .5 ? 'M-46,2 C-56,-70 56,-70 46,2 Q30,-30 0,-28 Q-30,-28 -46,2Z' : 'M-46,40 C-70,-80 70,-80 46,40 Q50,-26 6,-30 Q-40,-28 -46,40Z', H[h], 5);
+      const y1 = [el(r, -15, 0, 6, 7, OL, 0), el(r, 17, 0, 6, 7, OL, 0)], oh = G(r), ca = li(r, 'M-10,24 Q1,28 12,24', OL, 5), pl = G(r); for (const X of [-15, 17]) { el(oh, X, -2, 12, 14, '#fff', 4); el(oh, X, -2, 4, 4, OL, 0); } el(oh, 1, 27, 10, 14, '#3a0d14', 4);
+      li(pl, 'M-22,0 q7,7 14,0 M10,0 q7,7 14,0 M-10,28 Q1,18 12,28', OL, 5); const la = li(pl, 'M-16,10 V30 M18,10 V30', '#8fd3ff', 7, { 'stroke-dasharray': '12 9' });
+      return { r, x, y, s, f: q() * 6, y1, oh, ca, pl, la };
+    });
+    c.on(t => A.forEach(a => { const m = mode(t), up = m === 'oh' ? 26 + 20 * Math.abs(sin(t * 9 + a.f)) : m === 'pleure' ? 4 * sin(t * 12 + a.f) : 5 * sin(t * 2.4 + a.f); tf(a.r, a.x, a.y - up * a.s, a.s, a.s, sin(t * 1.6 + a.f) * 3); vis(a.oh, m === 'oh'); vis(a.ca, m === 'calme'); vis(a.pl, m === 'pleure'); a.y1.forEach(e => { vis(e, m === 'calme'); e.setAttribute('ry', (t + a.f) % 3 < .1 ? 1 : 7); }); a.la.setAttribute('stroke-dashoffset', n1(-t * 60)); }));
+  }
+  function bougie(g) {
+    const r = G(g), ha = el(r, 0, -120, 150, 150, '#ffb347', 0, { opacity: .22 }); re(r, -20, -74, 40, 78, '#fbf3e4', 6, 6); pa(r, 'M-40,0 H40 L30,18 H-30Z', '#c9973a', 6); li(r, 'M0,-76 v-12', OL, 5);
+    const f = G(r); pa(f, 'M0,-62 Q30,-22 0,0 Q-30,-22 0,-62Z', '#ff9a1f', 5); pa(f, 'M0,-36 Q14,-14 0,-2 Q-14,-14 0,-36Z', '#ffe98a', 0); const fu = li(r, '', '#c9ccd2', 7, { opacity: .8 });
+    return { g: r, set(x, y, s, t, on = 1) { tf(r, x, y, s, s); vis(f, on > .05); ha.setAttribute('opacity', ((.2 + .04 * sin(t * 13)) * on).toFixed(3)); f.setAttribute('transform', `translate(0,-86) rotate(${n1(sin(t * 9) * 7)}) scale(${((.9 + .12 * sin(t * 17)) * on).toFixed(3)})`); fu.setAttribute('d', on > .05 ? '' : `M0,-92 q${n1(18 * sin(t * 4))},-26 0,-50 t0,-50 t0,-50`); } };
+  }
+  // roue dentée centrée en (0, 0)
+  function engrenage(g, r0, n, col = '#e2ae3a', colD = '#8a5f14') {
+    const r = G(g), w = Math.PI / n; let d = ''; for (let i = 0; i < n; i++) for (const [k, m] of [[-.55, .84], [-.36, 1.06], [.36, 1.06], [.55, .84]]) { const a = i / n * Math.PI * 2 + k * w; d += (d ? 'L' : 'M') + n1(cos(a) * r0 * m) + ',' + n1(sin(a) * r0 * m); }
+    const e = Math.min(7, r0 * .11 + 2); pa(r, d + 'Z', col, e); el(r, 0, 0, r0 * .58, r0 * .58, colD, e * .7); el(r, 0, 0, r0 * .42, r0 * .42, col, 0); el(r, 0, 0, r0 * .16, r0 * .16, '#2a2333', e * .7); li(r, `M${n1(r0 * .28)},0 h${n1(r0 * .2)}`, colD, e); return r;
+  }
+  // la fameuse serrure de laiton, 200 de large, centrée
+  function serrure(g) {
+    const r = G(g), an = 'M-54,-70 V-110 A54,54 0 0,1 54,-110 V-70'; li(r, an, OL, 38); li(r, an, '#dfe5ec', 22); re(r, -100, -74, 200, 164, '#e2ae3a', 8, 22); re(r, -84, -58, 168, 132, '#c48f22', 5, 14); const a = G(r), b = G(r); engrenage(a, 40, 9, '#ffd667'); engrenage(b, 27, 7, '#f0bd4a'); pa(r, 'M-14,58 L-8,40 a13,13 0 1,1 16,0 L14,58Z', '#2a2333', 5); li(r, 'M-90,-40 V-56 Q-88,-64 -76,-64', '#fff3c4', 6);
+    return { g: r, set(x, y, s, t, rot = 0) { tf(r, x, y, s, s, rot); a.setAttribute('transform', `translate(-34,-12) rotate(${n1(t * 70)})`); b.setAttribute('transform', `translate(33,-26) rotate(${n1(-t * 90 + 20)})`); } };
+  }
+  // plan bleu de la serrure, centré, signé en bas
+  function planBleu(g, w = 640, h = 480) {
+    const r = G(g), k = w / 640; pa(r, `M${-w / 2},${-h / 2} q${w / 4},-14 ${w / 2},0 t${w / 2},0 L${w / 2 + 6},${h / 2} q${-w / 4},16 ${-w / 2},2 t${-w / 2 - 10},0Z`, '#2f6fae', 8);
+    let d = ''; for (let x = -w / 2 + 40; x < w / 2; x += 40) d += `M${x},${-h / 2 + 12} V${h / 2 - 12} `; for (let y = -h / 2 + 40; y < h / 2; y += 40) d += `M${-w / 2 + 10},${y} H${w / 2 - 10} `; li(r, d, '#5b94cc', 2.5);
+    pa(r, `M${-w / 2 + 4},${h / 2 - 6} l0,-70 q40,30 90,72Z M${w / 2},${-h / 2 + 4} l-80,0 q50,30 82,80Z`, '#d9b878', 0, { opacity: .75 });
+    const z = G(r, { transform: `translate(${-w * .19},${-h * .06}) scale(${1.25 * k})` }); li(z, 'M-54,-60 V-86 A54,54 0 0,1 54,-86 V-60 M-34,-60 V-84 A34,34 0 0,1 34,-84 V-60 M-90,-60 H90 V84 H-90Z M-62,10 a34,34 0 1,0 68,0 a34,34 0 1,0 -68,0 M20,-10 a22,22 0 1,0 44,0 a22,22 0 1,0 -44,0', '#f2f8ff', 6);
+    li(r, `M${w * .2},${-h * .28} h${w * .2} M${w * .2},${-h * .2} h${w * .15} M${w * .2},${-h * .12} h${w * .22}`, '#f2f8ff', 6);
+    tx(r, '12 mai 1996', w * .27, h * .08, 42 * k, '#ffe08a'); tx(r, 'Anselme Tavernel', w * .13, h * .36, 70 * k, '#fff'); li(r, `M${-w * .16},${h * .42} q${w * .14},-14 ${w * .28},0 t${w * .28},-6`, '#ffe08a', 7); return r;
+  }
+  // atelier vu de dehors, (x, y) = bas au milieu, toit entre y-590 et y-420 ; neuf = repeint et fleuri
+  function facade(g, svg, x, y, neuf) {
+    const r = G(g, { transform: `translate(${x},${y})` }), c = neuf ? '#f08a5a' : '#8f4a3a', d = neuf ? '#d96f42' : '#6d342a'; re(r, -400, -430, 800, 430, c, 9); const q = FX.rnd(4); let b = ''; for (let i = 0; i < 34; i++) b += `M${-380 + Math.floor(q() * 11) * 66},${-400 + Math.floor(q() * 12) * 30} h50 v22 h-50Z `; li(r, b, d, 5);
+    pa(r, 'M-450,-420 L-330,-590 H330 L450,-420Z', neuf ? '#3f8fb0' : '#4a4055', 9); li(r, 'M-390,-470 H390 M-350,-530 H350', neuf ? '#2f7290' : '#352d40', 6);
+    for (const X of [-330, 170]) {
+      re(r, X, -330, 160, 170, neuf ? '#c5f0ff' : '#e8b45a', 9); li(r, `M${X + 80},-330 v170 M${X},-245 h160`, OL, 7);
+      if (!neuf) li(r, `M${X + 10},-320 L${X + 150},-190 M${X + 4},-190 L${X + 154},-290`, '#6a4a30', 18);
+      else { re(r, X - 14, -160, 188, 34, '#7a4a2c', 7); for (let i = 0; i < 5; i++) { el(r, X + 10 + i * 35, -176, 17, 17, ['#ff5a7a', '#ffd23f', '#ff8fd0'][i % 3], 5); el(r, X + 10 + i * 35, -176, 5, 5, '#fff', 0); } }
+    }
+    re(r, -110, -300, 220, 300, neuf ? '#2fa88a' : '#5a3a2a', 9); li(r, 'M0,-300 V0', OL, 7); el(r, 22, -140, 9, 9, '#ffc83a', 4); return r;
+  }
+  // façade à colonnes et marches ; première marche en y
+  function marches(g, svg, y, ciel, pierre = ['#f3e3c4', '#d9bf94', '#b8986c']) {
+    re(g, -600, -400, 2300, 2700, lin(svg, ...ciel), 0); const t = G(g); pa(t, 'M-120,470 L540,250 L1200,470Z', pierre[0], 9); re(t, -120, 470, 1320, 60, pierre[1], 9); re(t, -80, 530, 1240, y - 530, pierre[2], 0);
+    re(t, 415, 680, 250, y - 680, '#5a3324', 9); li(t, `M540,680 V${y}`, OL, 7); for (const x of [-60, 180, 790, 1030]) { re(t, x, 530, 110, y - 530, lin(svg, pierre[0], pierre[1]), 8); li(t, `M${x + 34},560 V${y - 30} M${x + 70},560 V${y - 30}`, pierre[2], 6); }
+    for (let i = 0; i < 12; i++) re(g, -200 - i * 60, y + i * 74, 1480 + i * 120, 82, i % 2 ? pierre[1] : pierre[0], 8); return t;
+  }
   const W = Toon.P;
-  return { E, G, pa, li, el, re, tx, tf, vis, clip, lin, hexmix, lerp, n1, OL, p01, so, si, chute, mel, plan, mot, Perso, pigeon, mouche, araignee, coffre, billet, mallette, balai, sandwich, diable, camion, voiture, main, salle, poussiere, lustre, chaise, rue, RUES, cabine, volant, eclats, nuage, JAUNE, JAUNE2, ST, P: W };
+  return { E, G, pa, li, el, re, tx, tf, vis, clip, lin, hexmix, lerp, n1, OL, p01, so, si, chute, mel, plan, mot, Perso, pigeon, mouche, araignee, coffre, billet, mallette, balai, sandwich, diable, camion, voiture, main, salle, poussiere, lustre, chaise, rue, RUES, cabine, volant, eclats, nuage, atelier, etabli, tribunal, pupitre, gens, bougie, engrenage, serrure, planBleu, facade, marches, JAUNE, JAUNE2, ST, P: W };
 };
