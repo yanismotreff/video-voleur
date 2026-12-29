@@ -8,6 +8,12 @@ from pathlib import Path
 import numpy as np
 SKILL = Path(os.environ.get('SKILL', '/tmp/cartoon-shorts')); SR = 44100
 quoi, D = sys.argv[1], Path(sys.argv[2]).resolve(); W = Path('/tmp/cartoon')/D.parent.name/D.name; E = W/'episodes/ep'; H = json.loads((D/'histoire.json').read_text()); T = json.loads((D/'temps.json').read_text())
+COMPTEUR = '''function compteur(S) {                         // la somme file vers sa nouvelle valeur ; vert quand elle monte, rouge quand elle baisse
+  const el = document.getElementById('argent'), tx = el.querySelector('span'), [depart, M] = window.ARGENT, P = M.map(([i, v]) => [S.T('L' + i + '%55'), v]);
+  S.ups.push((t) => { let base = depart, v = depart, age = 9, sens = 0; for (const [q, n] of P) if (t >= q) { const k = Math.min(1, (t - q) / .9); v = base + (n - base) * (1 - (1 - k) ** 3); sens = Math.sign(n - base); age = t - q; base = n; }
+    tx.textContent = Math.round(v).toLocaleString('fr-FR').replace(/\\s/g, '\\u00a0') + '\\u00a0€'; el.style.background = age < 1.3 ? (sens > 0 ? '#7be08a' : '#ff8a80') : '#fbf3e4'; el.style.transform = 'translateX(-50%) scale(' + (1 + .22 * Math.exp(-5 * age) * Math.cos(14 * age)).toFixed(3) + ')'; });
+}
+'''
 def stop(m): print('ERREURS\n' + m); sys.exit(1)
 def lance(*c, **k):
     r = subprocess.run([str(x) for x in c], cwd=W if W.exists() else None, capture_output=True, text=True, **k); s = r.stdout + r.stderr
@@ -33,7 +39,12 @@ if (D/'scenes/son.json').exists():
     try: son = json.loads((D/'scenes/son.json').read_text())
     except ValueError as e: stop(f'son.json : {e}')
 cfg = {'title': H['titre'], 'lang': 'fr', 'voice': {'engine': 'file', 'dir': 'rec'}, 'fallback': {'engine': 'file', 'dir': 'rec'}, 'lead': .15, 'gap': .1, 'scene_gap': .12, 'end_hold': 1.6, 'music_gain': .3, 'fx_gain': .45, 'amb_gain': .3}
-cfg.update({k: son[k] for k in ('score', 'sfx', 'amb', 'no_whoosh') if k in son}); cfg.setdefault('score', [['0', 'groove', .7]]); cfg['lines'] = L; ecrit(E/'short.json', json.dumps(cfg, ensure_ascii=False, indent=1))
+cfg.update({k: son[k] for k in ('score', 'sfx', 'amb', 'no_whoosh') if k in son}); cfg.setdefault('score', [['0', 'groove', .7]])
+M, a = [], H.get('argent_depart')                                                # le compteur d'argent : [phrase, somme]
+if a is not None:
+    for i, p in enumerate(p for s in H['scenes'] for p in s['plans']):
+        if p['argent'] != a: M.append([i, p['argent']]); cfg['sfx'] = cfg.get('sfx', []) + [[f'L{i}%55', 'ding' if p['argent'] > a else 'plop', .5]]; a = p['argent']
+cfg['lines'] = L; ecrit(E/'short.json', json.dumps(cfg, ensure_ascii=False, indent=1))
 tete = re.search(r'<style>.*?</style>', (SKILL/'examples/comic/short.html').read_text(), re.S)[0]; orig = E/'gabarit.html'
 if not orig.exists(): shutil.copy(E/'short.html', orig)
 page = re.sub(r'<style>.*?</style>', lambda m: tete, orig.read_text(), count=1, flags=re.S)
@@ -41,6 +52,11 @@ if H.get('vote'):                                                             # 
     bloc = ''.join(f'<div class="a vote12" style="left:{x}px;width:440px;top:190px;text-align:center" data-k="pop@L{l}" data-on="L{l}..s{len(H["scenes"])}e"><div class="boom" style="font-size:230px;color:{c}">{q}</div><span class="pill" style="font-size:50px">{html.escape(m)}</span></div>' for x, l, q, m, c in ((80, n-2, 1, H['vote']['un'], '#ffb81c'), (560, n-1, 2, H['vote']['deux'], '#4fb3ff')))
     page = page.replace('<div id="flash">', bloc + '\n  <div id="flash">', 1)
 page = page.replace('<script src="scenes.js">', '<script src="commun.js"></script>\n<script src="scenes.js">', 1)
+if H.get('argent_depart') is not None:
+    page = page.replace('<div id="flash">', '<div id="argent"><i>€</i><span></span></div>\n  <div id="flash">', 1).replace('</style>', '''#argent{position:absolute;left:50%;top:176px;transform:translateX(-50%);display:flex;align-items:center;gap:20px;height:112px;padding:0 38px 0 14px;border:8px solid var(--ink);border-radius:60px;background:#fbf3e4;color:var(--ink);font:400 72px/1 var(--title);white-space:nowrap;box-shadow:0 9px 0 rgba(0,0,0,.45);z-index:5}
+#argent i{width:80px;height:80px;border-radius:50%;background:var(--gold);border:6px solid var(--ink);display:grid;place-items:center;font:800 48px/1 var(--body)}
+</style>''', 1).replace('<script src="scenes.js"></script>', '<script src="scenes.js"></script>\n<script>window.ARGENT = ' + json.dumps([H['argent_depart'], M]) + ';\n' + COMPTEUR + '</script>', 1).replace("buildEpisode(document.getElementById('world'), Short)", "{ await buildEpisode(document.getElementById('world'), Short); compteur(Short); }", 1)
+    if 'compteur(Short)' not in page or 'window.ARGENT' not in page: stop('le compteur ne se branche pas')
 ecrit(E/'short.html', page)
 S = D/'scenes'; js = S/'scenes.js'
 if quoi != 'reperes' and not js.exists(): stop('il manque scenes/scenes.js')

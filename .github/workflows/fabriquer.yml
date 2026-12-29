@@ -1,68 +1,44 @@
-name: "2. Fabriquer l'épisode suivant"
-run-name: "Fabriquer la suite : ${{ inputs.serie || 'la série en cours' }}"
-on:
-  workflow_dispatch:
-    inputs:
-      serie: { description: "Nom de la série (vide = la seule en cours)", required: false, type: string }
+name: "3. Fabriquer la suite"
+run-name: Fabriquer la prochaine partie
+on: { workflow_dispatch: {} }
 permissions: { contents: read }
-concurrency: { group: "fabriquer-${{ inputs.serie }}", cancel-in-progress: false }
+concurrency: { group: fabriquer, cancel-in-progress: false }
 jobs:
   ecrire:
-    name: Histoire et voix
+    name: Voix
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 30
     permissions: { contents: write }
-    outputs: { go: "${{ steps.fin.outputs.go }}", serie: "${{ steps.fin.outputs.serie }}", n: "${{ steps.fin.outputs.n }}", dossier: "${{ steps.fin.outputs.dossier }}", dessine: "${{ steps.fin.outputs.dessine }}" }
+    outputs: { go: "${{ steps.e.outputs.go }}", id: "${{ steps.q.outputs.id }}", partie: "${{ steps.q.outputs.partie }}", dossier: "${{ steps.q.outputs.dossier }}", dessine: "${{ steps.q.outputs.dessine }}", titre: "${{ steps.q.outputs.titre }}" }
     steps:
       - uses: actions/checkout@v7
         with: { ref: main }
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
-      - name: Où en est-on ?
+      - name: Quelle partie ?
         id: q
-        env: { SERIE: "${{ inputs.serie }}" }
-        run: node usine/histoire.mjs etat "$SERIE"
-      - name: Vérifier les clés
+        run: node usine/jour.mjs etat
+      - name: Vérifier la clé
         id: e
-        env: { GO: "${{ steps.q.outputs.go }}", BC: "${{ steps.q.outputs.claude }}", BE: "${{ steps.q.outputs.eleven }}", C: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", E: "${{ secrets.ELEVENLABS_API_KEY }}" }
+        env: { GO: "${{ steps.q.outputs.go }}", DESSINE: "${{ steps.q.outputs.dessine }}", C: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
         run: |
-          manque() { GO=false; echo "::warning::En attente : ajoute le secret $1."; echo "## En attente : il manque le secret $1" >> "$GITHUB_STEP_SUMMARY"; }
-          if [ "$GO" = true ]; then [ "$BC" != true ] || [ -n "$C" ] || manque CLAUDE_CODE_OAUTH_TOKEN; [ "$BE" != true ] || [ -n "$E" ] || manque ELEVENLABS_API_KEY; fi
+          if [ "$GO" = true ] && [ "$DESSINE" != true ] && [ -z "$C" ]; then GO=false; echo "::warning::En attente : ajoute le secret CLAUDE_CODE_OAUTH_TOKEN."; echo "## En attente : il manque le secret CLAUDE_CODE_OAUTH_TOKEN" >> "$GITHUB_STEP_SUMMARY"; fi
           echo "go=$GO" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v7
         if: steps.e.outputs.go == 'true'
         with: { python-version: "3.12" }
-      - name: Installer les outils
+      - name: Fabriquer la voix gratuite
         if: steps.e.outputs.go == 'true'
-        env: { VOIX: "${{ steps.q.outputs.voix }}", BC: "${{ steps.q.outputs.claude }}" }
+        env: { PIPER_VOIX: /tmp/piper/voix.onnx, D: "${{ steps.q.outputs.dossier }}" }
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
-          pip install -q numpy
-          if [ "$BC" = true ]; then npm install -g --silent @anthropic-ai/claude-code; fi
-          if [ "$VOIX" = gratuite ]; then pip install -q piper-tts==1.9.3; mkdir -p /tmp/piper; for x in onnx onnx.json; do curl -sSfL --retry 3 -o "/tmp/piper/voix.$x" "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/tom/medium/fr_FR-tom-medium.$x"; done; fi
-      - name: Inventer l'histoire
-        if: steps.e.outputs.go == 'true'
-        env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", MODELE_HISTOIRE: "${{ vars.MODELE_HISTOIRE }}", SERIE: "${{ steps.q.outputs.serie }}" }
-        run: node usine/histoire.mjs ecrire "$SERIE"
-      - name: Garder l'histoire
-        if: steps.e.outputs.go == 'true'
-        run: |
-          git config user.name "Studio automatique"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add series; git diff --cached --quiet || git commit -qm "Histoire"; for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done; test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)" || git merge-base --is-ancestor HEAD origin/main
-      - name: Fabriquer la voix
-        if: steps.e.outputs.go == 'true'
-        env: { ELEVENLABS_API_KEY: "${{ secrets.ELEVENLABS_API_KEY }}", ELEVENLABS_VOIX: "${{ vars.ELEVENLABS_VOIX }}", ELEVENLABS_VOICE_ID: "${{ vars.ELEVENLABS_VOICE_ID }}", PIPER_VOIX: /tmp/piper/voix.onnx, D: "${{ steps.q.outputs.dossier }}", VOIX: "${{ steps.q.outputs.voix }}" }
-        run: python usine/voix.py "$D" "$VOIX"
+          pip install -q numpy piper-tts==1.9.3; mkdir -p /tmp/piper; for x in onnx onnx.json; do curl -sSfL --retry 3 -o "/tmp/piper/voix.$x" "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/tom/medium/fr_FR-tom-medium.$x"; done
+          python usine/voix.py "$D" gratuite
       - name: Garder la voix
         if: steps.e.outputs.go == 'true'
         run: |
           git config user.name "Studio automatique"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add series; git diff --cached --quiet || git commit -qm "Voix"; for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done; test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)" || git merge-base --is-ancestor HEAD origin/main
-      - name: Résumer pour la suite
-        id: fin
-        if: steps.e.outputs.go == 'true'
-        env: { SERIE: "${{ steps.q.outputs.serie }}" }
-        run: node usine/histoire.mjs etat "$SERIE"
+          git add histoires; git diff --cached --quiet || git commit -qm "Voix"; for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done; git fetch -q origin main; git merge-base --is-ancestor HEAD origin/main
   dessiner:
     name: Animer les scènes
     needs: ecrire
@@ -76,11 +52,11 @@ jobs:
         with: { node-version: 22 }
       - run: bash usine/installe.sh && npm install -g --silent @anthropic-ai/claude-code
       - name: Animer
-        env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", MODELE_DESSIN: "${{ vars.MODELE_DESSIN }}", SERIE: "${{ needs.ecrire.outputs.serie }}", D: "${{ needs.ecrire.outputs.dossier }}" }
+        env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", MODELE_DESSIN: "${{ vars.MODELE_DESSIN }}", D: "${{ needs.ecrire.outputs.dossier }}" }
         run: |
-          node usine/dessine.mjs "$SERIE" "$D"
-          if grep -rqF -- "$CLAUDE_CODE_OAUTH_TOKEN" series; then echo "::error::une clé se trouvait dans les fichiers, rien n'est gardé"; exit 1; fi
-          mkdir -p /tmp/envoi && tar cf /tmp/envoi/scenes.tar "$D/scenes" "series/$SERIE/commun.js"
+          node usine/dessine.mjs "$D"
+          if grep -rqF -- "$CLAUDE_CODE_OAUTH_TOKEN" histoires; then echo "::error::une clé se trouvait dans les fichiers, rien n'est gardé"; exit 1; fi
+          mkdir -p /tmp/envoi && tar cf /tmp/envoi/scenes.tar "$D/scenes" "$(dirname "$D")/commun.js"
       - uses: actions/upload-artifact@v7
         with: { name: dessins, path: /tmp/envoi/scenes.tar, retention-days: 1, if-no-files-found: error }
   garder:
@@ -101,9 +77,9 @@ jobs:
         with: { name: dessins, path: /tmp/recu }
       - id: s
         run: |
-          if [ -f /tmp/recu/scenes.tar ]; then if tar tf /tmp/recu/scenes.tar | grep -vE '^series/[a-z0-9-]+/(ep[0-9]+/scenes/((commun|scenes)\.js|son\.json)?|commun\.js)$'; then echo "::error::fichier inattendu"; exit 1; fi; tar xf /tmp/recu/scenes.tar; fi
+          if [ -f /tmp/recu/scenes.tar ]; then if tar tf /tmp/recu/scenes.tar | grep -vE '^histoires/[0-9]+/(p[0-9]/scenes/((commun|scenes)\.js|son\.json)?|commun\.js)$'; then echo "::error::fichier inattendu"; exit 1; fi; tar xf /tmp/recu/scenes.tar; fi
           git config user.name "Studio automatique"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add series; git diff --cached --quiet || git commit -qm "Scènes animées"; for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done; test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)" || git merge-base --is-ancestor HEAD origin/main
+          git add histoires; git diff --cached --quiet || git commit -qm "Scènes animées"; for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done; test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)" || git merge-base --is-ancestor HEAD origin/main
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   rendre:
     name: Fabriquer la vidéo
@@ -130,8 +106,8 @@ jobs:
     if: "!cancelled() && needs.rendre.result == 'success'"
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    permissions: { contents: write }
-    env: { SERIE: "${{ needs.ecrire.outputs.serie }}", N: "${{ needs.ecrire.outputs.n }}", D: "${{ needs.ecrire.outputs.dossier }}", GH_TOKEN: "${{ github.token }}" }
+    permissions: { contents: write, actions: write }
+    env: { ID: "${{ needs.ecrire.outputs.id }}", K: "${{ needs.ecrire.outputs.partie }}", D: "${{ needs.ecrire.outputs.dossier }}", TITRE: "${{ needs.ecrire.outputs.titre }}", GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v7
         with: { ref: main }
@@ -141,12 +117,16 @@ jobs:
         with: { name: video, path: recu }
       - name: Ranger la vidéo dans les brouillons
         run: |
-          jq -r '"**Légende :** \(.legende)\n\n**Hashtags :** \(.hashtags)\n\n**Commentaire à épingler :** \(.epingle)\n\n**Résumé :** \(.resume)"' "$D/histoire.json" > /tmp/notes.md
-          mv recu/video.mp4 "$SERIE-$N.mp4"; T="$SERIE-$N"; gh release delete "$T" --yes 2>/dev/null || true
-          gh release create "$T" --draft --title "$(jq -r .titre "series/$SERIE/serie.json"), épisode $N : $(jq -r .titre "$D/histoire.json")" --notes-file /tmp/notes.md "$SERIE-$N.mp4" recu/planche.png
+          jq -r '"**Légende :** \(.legende)\n\n**Hashtags :** \(.hashtags)\n\n**Commentaire à épingler :** \(.epingle)"' "$D/histoire.json" > /tmp/notes.md
+          T="histoire-$ID-partie-$K"; mv recu/video.mp4 "$T.mp4"; gh release delete "$T" --yes 2>/dev/null || true
+          gh release create "$T" --draft --title "$TITRE" --notes-file /tmp/notes.md "$T.mp4" recu/planche.png
           echo "La vidéo est rangée ici : https://github.com/$GITHUB_REPOSITORY/releases" >> "$GITHUB_STEP_SUMMARY"
       - name: Retenir où on en est
+        id: f
         run: |
-          node usine/histoire.mjs fini "$SERIE" "$N"
+          node usine/jour.mjs fini "$ID" "$K"
           git config user.name "Studio automatique"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add series; git diff --cached --quiet || git commit -qm "Épisode terminé"; for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done; test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)" || git merge-base --is-ancestor HEAD origin/main
+          git add histoires; git diff --cached --quiet || git commit -qm "Partie terminée"; for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done; git fetch -q origin main; git merge-base --is-ancestor HEAD origin/main
+      - name: Lancer la partie suivante
+        if: steps.f.outputs.encore == 'true'
+        run: gh workflow run fabriquer.yml

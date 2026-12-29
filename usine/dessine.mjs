@@ -1,6 +1,6 @@
-// Claude dessine les scènes d'un épisode, dans un dossier à part.   node usine/dessine.mjs <série> <dossier de l'épisode>
+// Claude dessine les scènes d'un épisode, dans un dossier à part.   node usine/dessine.mjs histoires/001/p1
 import fs from 'node:fs'; import path from 'node:path'; import { spawnSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
-const R = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), SKILL = process.env.SKILL || '/tmp/cartoon-shorts', [serie, dossier] = process.argv.slice(2), D = path.join(R, dossier), A = '/tmp/atelier/episode', commun = path.join(R, 'series', serie, 'commun.js'), GARDE = ['commun.js', 'scenes.js', 'son.json'];
+const R = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), SKILL = process.env.SKILL || '/tmp/cartoon-shorts', dossier = process.argv[2], D = path.join(R, dossier), A = '/tmp/atelier/episode', commun = path.join(path.dirname(D), 'commun.js'), GARDE = ['commun.js', 'scenes.js', 'son.json'];
 fs.rmSync(A, { recursive: true, force: true }); fs.mkdirSync(path.join(A, 'scenes'), { recursive: true }); for (const f of fs.readdirSync(D)) if (/^(histoire\.json|temps\.json|voix\d+\.mp3)$/.test(f)) fs.copyFileSync(path.join(D, f), path.join(A, f));
 fs.copyFileSync(path.join(R, 'usine/GUIDE.md'), path.join(A, 'GUIDE.md')); fs.cpSync(SKILL, path.join(A, 'skill'), { recursive: true, filter: (f) => !/\/(\.git|tests)(\/|$)/.test(f) }); if (fs.existsSync(commun)) fs.copyFileSync(commun, path.join(A, 'scenes/commun.js'));
 const bin = '/tmp/outils', py = `exec env -u CLAUDE_CODE_OAUTH_TOKEN timeout 580 /usr/bin/python3 "${R}/usine/cartoon.py"`; fs.mkdirSync(bin, { recursive: true });
@@ -9,10 +9,10 @@ const env = { ...process.env, PATH: `${bin}:${process.env.PATH}`, BASH_DEFAULT_T
 fs.writeFileSync(path.join(A, 'reperes.txt'), rep.stdout); const fin = Date.now() + 110 * 60000; let suite = '';
 for (let essai = 1; essai <= 3; essai++) {
   const r = spawnSync('claude', ['-p', '--output-format', 'json', '--restricted', '--strict-mcp-config', '--tools', 'Read,Write,Edit,Glob,Grep,Bash', '--allowedTools', 'Read,Write,Edit,Glob,Grep,Bash(apercu),Bash(apercu *)', '--model', env.MODELE_DESSIN || 'opus'], { cwd: A, env, encoding: 'utf8', maxBuffer: 1 << 26, timeout: Math.max(60000, fin - Date.now()), stdio: ['pipe', 'pipe', 'inherit'], input: `Lis GUIDE.md et suis-le : dessine tout l'épisode décrit par histoire.json, contrôle-le et corrige-le.${suite}` });
-  let o = {}; try { o = JSON.parse(r.stdout); } catch { } console.log(`essai ${essai} : ${String(o.result || r.error || 'pas de réponse').slice(0, 800)}`);
+  let o = {}; try { o = JSON.parse(r.stdout); } catch { } if (o.usage && process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `Dessin, essai ${essai} : ${Math.round((o.duration_ms || 0) / 60000)} minutes, ${o.num_turns} étapes, ${(o.usage.output_tokens || 0).toLocaleString('fr-FR')} jetons écrits, valeur ${(o.total_cost_usd || 0).toFixed(2)} $ (compris dans l'abonnement).\n\n`); console.log(`essai ${essai} : ${String(o.result || r.error || 'pas de réponse').slice(0, 800)}`);
   if (o.is_error && /limit|quota|auth|token|login/i.test(o.result || '')) { console.log(`::error::Claude n'a pas pu dessiner : ${String(o.result).slice(0, 200)}`); break; }
   const v = spawnSync('apercu', [], { env, encoding: 'utf8' });
   if (!v.status) { fs.mkdirSync(path.join(D, 'scenes'), { recursive: true }); for (const f of GARDE) if (fs.existsSync(path.join(A, 'scenes', f))) fs.copyFileSync(path.join(A, 'scenes', f), path.join(D, 'scenes', f)); if (fs.existsSync(path.join(D, 'scenes/commun.js'))) fs.copyFileSync(path.join(D, 'scenes/commun.js'), commun); console.log('Les dessins marchent.'); process.exit(0); }
   console.log(v.stdout); suite = `\n\nUn premier essai existe déjà dans scenes/. Il a encore ces erreurs, corrige-les :\n${(v.stdout || '').slice(-2500)}`; if (Date.now() > fin - 5 * 60000) break;
 }
-console.log("::error::Les scènes n'ont pas pu être dessinées. L'histoire et la voix sont gardées : relance « 2. Fabriquer l'épisode suivant »."); process.exit(1);
+console.log("::error::Les scènes n'ont pas pu être dessinées. L'histoire et la voix sont gardées : relance « 3. Fabriquer la suite »."); process.exit(1);

@@ -1,0 +1,322 @@
+{
+ "titre": "Le coffre à dix euros, partie 2",
+ "partie": 2,
+ "sur": 2,
+ "personnages": "YANIS : homme de 30 ans, grand et costaud, larges épaules, peau mate, cheveux noirs bouclés en bataille, courte barbe, grands yeux marron expressifs. Salopette de travail bleue, tee-shirt orange, gants de cuir à la ceinture, baskets blanches trouées au gros orteil. À la toute fin seulement : veste bleu nuit portée sur le même tee-shirt orange, baskets neuves. \nANSELME TAVERNEL : homme de 75 ans, petit, maigre et voûté, peau claire et ridée, moustache blanche en brosse, crâne chauve avec deux touffes blanches sur les côtés, petites lunettes rondes. Blouse grise de balayeur, écharpe rouge tricotée, vieux balai en bois. Dans le retour en arrière : 45 ans, moustache et cheveux bruns, tablier de cuir, même écharpe rouge. \nCORVANE : homme de 60 ans, très grand et mince, visage anguleux, teint pâle, cheveux gris plaqués en arrière, sourcils noirs pointus. Costume violet foncé, cravate noire, bague dorée, mallette noire. Dans le retour en arrière : 30 ans, cheveux noirs, même silhouette, gilet violet. \nLE COMMISSAIRE-PRISEUR : homme de 50 ans, rond, joues rouges, noeud papillon vert, veste à carreaux beige, petit marteau en bois. \nL'AVOCATE : femme de 35 ans, peau noire, cheveux tressés en chignon, robe noire d'avocate, dossier jaune sous le bras. \nLA JUGE : femme de 60 ans, cheveux gris courts, lunettes rouges, robe noire et rouge. \nROSE : visible seulement en photo ou en souvenir, femme de 45 ans, chignon roux, robe verte, loupe d'horlogère autour du cou. \nLES DEUX FOUILLEURS : silhouettes en manteau noir et bonnet, un grand et un petit, visages dans l'ombre. \nLE COFFRE : cube d'acier de la taille d'une petite machine à laver, couvert de rouille orange, coin gauche cabossé, grosse molette ronde en laiton, porte à droite. \nLE CAMION : vieux camion de déménagement jaune délavé, un phare de travers, sans aucune inscription.",
+ "argent_depart": 54,
+ "scenes": [
+  {
+   "plans": [
+    {
+     "dit": "Un coffre vide, deux millions refusés, et un vieil homme disparu.",
+     "cap": "Un coffre vide, *deux millions refusés*, et un vieil homme *disparu*.",
+     "image": "Trois cases de bande dessinée qui claquent l'une après l'autre : le coffre ouvert, la mallette refermée, le balai cassé d'Anselme. Bruitage : trois coups de tambour.",
+     "argent": 54
+    },
+    {
+     "dit": "Yanis est enfermé avec l'homme qui veut tout prendre.",
+     "cap": "Yanis est *enfermé* avec l'homme qui veut tout prendre.",
+     "image": "Salle des ventes sombre. Corvane avance, son ombre géante couvre Yanis, dos collé au coffre sur son chariot. Bruitage : plancher qui grince.",
+     "argent": 54
+    },
+    {
+     "dit": "Alors il saute sur son chariot, avec le coffre, et dévale la rampe.",
+     "cap": "Alors il *saute sur son chariot*, avec le coffre, et dévale la rampe.",
+     "image": "Yanis, agrippé au coffre sur le chariot, descend à toute vitesse la rampe de livraison, cheveux au vent, cri muet. Corvane tend le bras trop tard. Bruitage : roues, sifflement.",
+     "argent": 54
+    },
+    {
+     "dit": "La porte de livraison vole en éclats.",
+     "cap": "La porte de livraison *vole en éclats*.",
+     "image": "Extérieur : la porte en bois explose, le chariot jaillit en l'air dans la lumière du matin, planches partout. Bruitage : fracas de bois.",
+     "argent": 54
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Yanis cherche Anselme partout, et ses derniers euros partent en essence.",
+     "cap": "Yanis cherche Anselme partout, et ses *derniers euros* partent en essence.",
+     "image": "Station-service : Yanis, visage inquiet, donne ses derniers billets d'une main et tient le pistolet à essence de l'autre. Le coffre attend sur le siège passager. Bruitage : pompe, caisse.",
+     "argent": 0
+    },
+    {
+     "dit": "Le soir, le réservoir est vide, et lui aussi.",
+     "cap": "Le soir, le réservoir est *vide*, et lui aussi.",
+     "image": "Bord d'un canal au coucher du soleil. Le camion fume et s'arrête, Yanis pose le front sur le volant, épuisé. Bruitage : moteur qui tousse puis s'éteint.",
+     "argent": 0
+    },
+    {
+     "dit": "C'est là qu'il voit des dizaines de pigeons sur un vieil atelier.",
+     "cap": "C'est là qu'il voit des *dizaines de pigeons* sur un vieil atelier.",
+     "image": "Yanis relève la tête : à travers le pare-brise, un atelier abandonné en briques au toit entièrement couvert de pigeons. Bruitage : roucoulements.",
+     "argent": 0
+    },
+    {
+     "dit": "Les miettes !",
+     "cap": "*Les miettes* !",
+     "image": "Très gros plan : les yeux de Yanis s'illuminent, une miette de pain se reflète dedans. Un pigeon picore sur le capot. Bruitage : petite clochette.",
+     "argent": 0
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Anselme est là, caché sous un établi, mort de peur.",
+     "cap": "Anselme est là, caché sous un établi, *mort de peur*.",
+     "image": "Atelier poussiéreux plein de vieux outils. Yanis soulève une bâche : Anselme est recroquevillé sous l'établi, lunettes de travers, tremblant. Bruitage : dents qui claquent.",
+     "argent": 0
+    },
+    {
+     "dit": "Yanis lui tend la moitié du sandwich.",
+     "cap": "Yanis lui tend *la moitié du sandwich*.",
+     "image": "Gros plan sur la grande main de Yanis qui tend une moitié de sandwich écrasé, et la main ridée qui avance doucement. Bruitage : papier froissé.",
+     "argent": 0
+    },
+    {
+     "dit": "Alors le vieil homme se met à pleurer, et il raconte.",
+     "cap": "Alors le vieil homme *se met à pleurer*, et il raconte.",
+     "image": "Les deux assis par terre contre l'établi, éclairés par une bougie. Une larme coule dans la moustache d'Anselme, Yanis pose la main sur son épaule. Bruitage : reniflement.",
+     "argent": 0
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Il y a trente ans, il a inventé la serrure la plus sûre du monde.",
+     "cap": "Il y a trente ans, il a inventé *la serrure la plus sûre du monde*.",
+     "image": "Retour en arrière aux teintes sépia. Le même atelier, tout neuf : Anselme jeune, tablier de cuir, lève fièrement une serrure en laiton scintillante. Rose applaudit. Bruitage : engrenages.",
+     "argent": 0
+    },
+    {
+     "dit": "Son associé, Corvane, l'homme en costume, la lui a volée.",
+     "cap": "Son associé, Corvane, l'homme en costume, *la lui a volée*.",
+     "image": "Sépia, nuit. Corvane jeune, gilet violet, glisse la serrure sous son manteau et sort sur la pointe des pieds. Anselme dort sur l'établi. Bruitage : pas feutrés.",
+     "argent": 0
+    },
+    {
+     "dit": "Corvane a bâti un empire, et Anselme a fini balayeur.",
+     "cap": "Corvane a bâti *un empire*, et Anselme a fini *balayeur*.",
+     "image": "Image coupée en deux : en haut, Corvane au sommet d'une tour violette ; en bas, Anselme qui balaie le trottoir à son pied. Bruitage : tonnerre, coup de balai.",
+     "argent": 0
+    },
+    {
+     "dit": "La seule preuve, ce sont ses plans signés, enfermés dans ce coffre.",
+     "cap": "La *seule preuve*, ce sont ses plans signés, enfermés dans ce coffre.",
+     "image": "Retour au présent. Anselme, bougie à la main, pose sa paume sur le coffre rouillé, regard plein d'espoir. Bruitage : flamme, note douce.",
+     "argent": 0
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Yanis baisse les yeux : mais Anselme, le coffre est vide.",
+     "cap": "Yanis baisse les yeux : mais Anselme, *le coffre est vide*.",
+     "image": "Yanis ouvre la porte du coffre, tête baissée. L'intérieur est nu et noir. Anselme se penche pour voir. Bruitage : grincement long.",
+     "argent": 0
+    },
+    {
+     "dit": "Le vieil homme s'effondre.",
+     "cap": "Le vieil homme *s'effondre*.",
+     "image": "Anselme tombe à genoux devant le coffre ouvert, écharpe rouge au sol. La bougie s'éteint. Bruitage : souffle, choc sourd.",
+     "argent": 0
+    },
+    {
+     "dit": "Il reste ton nom gravé, dit Yanis, et on va se battre.",
+     "cap": "Il reste *ton nom gravé*, dit Yanis, et *on va se battre*.",
+     "image": "Yanis relève Anselme par la main et montre le nom gravé qui brille sur l'acier. Regard déterminé, contre-plongée héroïque. Bruitage : tambour qui monte.",
+     "argent": 0
+    },
+    {
+     "dit": "Pour payer l'avocate, il vend son camion trois mille euros.",
+     "cap": "Pour payer l'avocate, il *vend son camion* trois mille euros.",
+     "image": "Yanis tient une liasse et tapote une dernière fois le capot du camion jaune, dont le phare de travers semble pleurer. Bruitage : clés qui tintent.",
+     "argent": 3000
+    },
+    {
+     "dit": "L'avocate payée, il n'a plus ni argent ni toit.",
+     "cap": "L'avocate payée, il n'a plus *ni argent ni toit*.",
+     "image": "Nuit de pluie. Yanis et Anselme assis sur le coffre, sous un seul parapluie troué, devant la porte du bureau de l'avocate. Bruitage : pluie, goutte sur le nez.",
+     "argent": 0
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Au tribunal, Corvane arrive avec douze avocats.",
+     "cap": "Au tribunal, Corvane arrive avec *douze avocats*.",
+     "image": "Grande salle de tribunal en bois. Corvane entre, sourire hautain, suivi d'une file d'avocats identiques en robe noire, comme des pingouins. Bruitage : pas cadencés.",
+     "argent": 0
+    },
+    {
+     "dit": "Un nom gravé, ça ne prouve rien, ricanent-ils.",
+     "cap": "Un nom gravé, *ça ne prouve rien*, ricanent-ils.",
+     "image": "Trois avocats penchés sur le nom gravé avec une loupe, qui ricanent la main devant la bouche. L'avocate de Yanis serre son dossier jaune. Bruitage : ricanements.",
+     "argent": 0
+    },
+    {
+     "dit": "La juge fait ouvrir le coffre devant tout le monde.",
+     "cap": "La juge fait *ouvrir le coffre* devant tout le monde.",
+     "image": "Le coffre au centre de la salle. La juge pointe le doigt, Yanis tourne la molette, une goutte de sueur au front. Bruitage : molette, grincement.",
+     "argent": 0
+    },
+    {
+     "dit": "Vide.",
+     "cap": "*Vide*.",
+     "image": "Plan depuis l'intérieur du coffre : les visages de Yanis, d'Anselme et de la juge se penchent, déçus. Une mouche passe. Bruitage : écho, mouche.",
+     "argent": 0
+    },
+    {
+     "dit": "La juge va classer l'affaire.",
+     "cap": "La juge va *classer l'affaire*.",
+     "image": "La juge, visage navré, commence à refermer lentement un gros dossier. Au premier plan, flou, Anselme ferme les yeux. Bruitage : battements de coeur.",
+     "argent": 0
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Corvane éclate de rire, et il tape du poing sur le coffre.",
+     "cap": "Corvane éclate de rire, et il *tape du poing* sur le coffre.",
+     "image": "Corvane, tête renversée, rit à pleines dents et abat son poing à la bague dorée sur le dessus du coffre. Bruitage : gros bong métallique.",
+     "argent": 0
+    },
+    {
+     "dit": "Clic.",
+     "cap": "*Clic*.",
+     "image": "Très gros plan en coupe de l'intérieur du coffre : un minuscule engrenage de laiton saute d'un cran, étincelle. Bruitage : un clic net dans le silence.",
+     "argent": 0
+    },
+    {
+     "dit": "Personne n'a rien entendu, sauf Yanis.",
+     "cap": "Personne n'a rien entendu, *sauf Yanis*.",
+     "image": "La foule s'agite, floue et grise. Yanis seul en couleur, figé, une oreille qui frémit. Bruitage : brouhaha étouffé.",
+     "argent": 0
+    },
+    {
+     "dit": "Attendez, crie-t-il, et il colle son oreille contre l'acier.",
+     "cap": "*Attendez*, crie-t-il, et il colle son oreille contre l'acier.",
+     "image": "Yanis glisse à genoux et plaque sa joue contre le coffre, doigt levé pour demander le silence. Corvane cesse de rire. Bruitage : glissade, petit tic-tac.",
+     "argent": 0
+    },
+    {
+     "dit": "Il pousse doucement, et le fond du coffre se soulève.",
+     "cap": "Il pousse doucement, et *le fond du coffre se soulève*.",
+     "image": "Gros plan : deux doigts de Yanis appuient au fond du coffre, la plaque pivote, une lumière dorée s'en échappe. Bruitage : engrenages en cascade.",
+     "argent": 0
+    },
+    {
+     "dit": "Un double fond !",
+     "cap": "Un *double fond* !",
+     "image": "Toute la salle se lève d'un bond, bouches ouvertes. Les lunettes rouges de la juge sautent de son nez. Bruitage : grand oh de foule.",
+     "argent": 0
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Dedans, il y a les plans, datés et signés Anselme Tavernel.",
+     "cap": "Dedans, il y a *les plans*, datés et *signés Anselme Tavernel*.",
+     "image": "Yanis déroule à bout de bras un grand plan bleu jauni avec le dessin de la serrure, la signature bien visible en bas. Bruitage : papier déroulé, accord triomphal.",
+     "argent": 0
+    },
+    {
+     "dit": "Et un petit mot de Rose, sa femme disparue.",
+     "cap": "Et un petit mot de *Rose*, sa femme disparue.",
+     "image": "Anselme, mains tremblantes, tient une petite feuille pliée et une photo de Rose, chignon roux et robe verte. Bruitage : boîte à musique.",
+     "argent": 0
+    },
+    {
+     "dit": "Je les ai cachés pour toi, mon amour, ne renonce jamais.",
+     "cap": "Je les ai cachés pour toi, mon amour, *ne renonce jamais*.",
+     "image": "Souvenir sépia : Rose, loupe d'horlogère au cou, glisse les plans dans le double fond et le referme avec un clin d'oeil tendre. Bruitage : boîte à musique, clic doux.",
+     "argent": 0
+    },
+    {
+     "dit": "Toute la salle pleure, même un avocat de Corvane.",
+     "cap": "Toute la salle pleure, *même un avocat de Corvane*.",
+     "image": "Un des avocats en noir se mouche bruyamment dans la cravate de Corvane, furieux. Bruitage : coup de trompette du nez.",
+     "argent": 0
+    },
+    {
+     "dit": "Corvane est condamné, et il doit tout rembourser.",
+     "cap": "Corvane est *condamné*, et il doit *tout rembourser*.",
+     "image": "La juge, debout, pointe Corvane du doigt. Il rétrécit dans son costume devenu trop grand, sourcils tombants. Bruitage : coup de gong, ballon qui se dégonfle.",
+     "argent": 0
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Anselme partage avec Yanis, comme un sandwich : un million chacun.",
+     "cap": "Anselme partage avec Yanis, *comme un sandwich* : *un million* chacun.",
+     "image": "Marches du tribunal au soleil. Anselme coupe en deux un chèque géant et tend une moitié à Yanis, qui a les larmes aux yeux. Bruitage : papier, rire, tintement.",
+     "argent": 1000000
+    },
+    {
+     "dit": "Ensemble, ils ouvrent leur fabrique de serrures.",
+     "cap": "Ensemble, ils ouvrent *leur fabrique* de serrures.",
+     "image": "Le vieil atelier repeint et fleuri. Yanis et Anselme coupent un ruban rouge, les pigeons s'envolent du toit. Bruitage : ciseaux, battements d'ailes.",
+     "argent": 1000000
+    },
+    {
+     "dit": "Yanis y met presque tout, et travaille jour et nuit.",
+     "cap": "Yanis y met *presque tout*, et travaille jour et nuit.",
+     "image": "Intérieur de l'atelier : Yanis, joue noircie, assemble une serrure à l'établi. Par la fenêtre, soleil et lune défilent en accéléré. Bruitage : marteau, engrenages.",
+     "argent": 100000
+    },
+    {
+     "dit": "Cinq ans plus tard, sa fortune atteint douze millions.",
+     "cap": "Cinq ans plus tard, sa fortune atteint *douze millions*.",
+     "image": "Plan large : une grande usine moderne, une file de camions jaunes en sort. Yanis, veste bleu nuit sur tee-shirt orange, sourit au premier plan. Bruitage : klaxons joyeux.",
+     "argent": 12000000
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Alors il rachète la salle des ventes, pour deux millions.",
+     "cap": "Alors il *rachète la salle des ventes*, pour deux millions.",
+     "image": "Salle des ventes. Yanis entre, le commissaire-priseur, rouge de honte, lui remet un trousseau de clés en s'inclinant trop bas. Bruitage : clés, noeud papillon qui saute.",
+     "argent": 10000000
+    },
+    {
+     "dit": "Au mur, son vieux billet est toujours épinglé.",
+     "cap": "Au mur, son *vieux billet* est toujours épinglé.",
+     "image": "Gros plan sur le billet de dix euros poussiéreux, punaisé au même endroit. Yanis souffle dessus, sourire ému. Bruitage : souffle, petite cloche.",
+     "argent": 10000000
+    },
+    {
+     "dit": "Yanis l'encadre, juste au-dessus du coffre.",
+     "cap": "Yanis *l'encadre*, juste au-dessus du coffre.",
+     "image": "Yanis accroche un cadre doré avec le billet au-dessus du coffre, rouillé et cabossé mais éclairé comme une oeuvre d'art. Bruitage : petit coup de marteau.",
+     "argent": 10000000
+    },
+    {
+     "dit": "Et chaque soir, il partage encore son sandwich avec Anselme.",
+     "cap": "Et chaque soir, il *partage encore son sandwich* avec Anselme.",
+     "image": "Mêmes marches qu'au début, lumière orange. Yanis donne la plus grosse moitié à Anselme, entouré de pigeons dodus. Bruitage : roucoulements, rires.",
+     "argent": 10000000
+    },
+    {
+     "dit": "Dix euros pour un coffre vide : la meilleure affaire de sa vie.",
+     "cap": "*Dix euros* pour un coffre vide : la *meilleure affaire* de sa vie.",
+     "image": "Dernier plan : le billet encadré et le coffre dans la salle paisible. Un pigeon se pose sur le coffre, tapote du bec, clin d'oeil. Fondu. Bruitage : clic final.",
+     "argent": 10000000
+    }
+   ]
+  }
+ ],
+ "legende": "Un coffre vide, un vieil homme disparu et un procès perdu d'avance. Yanis a tout misé sur un nom gravé dans la rouille. Partie 2 sur 2, la fin de l'histoire.",
+ "hashtags": "#histoire #suspense #dessinanime #amitie #bandedessinee",
+ "epingle": "Qui avait deviné ce que cachait le coffre ? Raconte-moi le moment où tu as compris."
+}

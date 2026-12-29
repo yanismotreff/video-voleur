@@ -1,0 +1,38 @@
+name: "1. Raconter une nouvelle histoire"
+run-name: Nouvelle histoire
+on:
+  workflow_dispatch:
+    inputs:
+      idee: { description: "Une idée à suivre (vide = l'usine invente). Avec une idée, l'histoire est acceptée d'avance.", required: false, type: string }
+permissions: { contents: write, issues: write }
+concurrency: { group: histoires, cancel-in-progress: false }
+jobs:
+  ecrire:
+    name: Inventer l'histoire
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - name: Vérifier la clé
+        id: c
+        env: { C: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
+        run: |
+          if [ -n "$C" ]; then echo go=true >> "$GITHUB_OUTPUT"; npm install -g --silent @anthropic-ai/claude-code; else echo "::warning::En attente : ajoute le secret CLAUDE_CODE_OAUTH_TOKEN."; echo "## En attente : il manque le secret CLAUDE_CODE_OAUTH_TOKEN" >> "$GITHUB_STEP_SUMMARY"; fi
+      - id: h
+        if: steps.c.outputs.go == 'true'
+        env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", MODELE_HISTOIRE: "${{ vars.MODELE_HISTOIRE }}", IDEE: "${{ inputs.idee }}" }
+        run: node usine/jour.mjs ecrire
+      - name: Garder
+        if: steps.h.outputs.nouvelle == 'true'
+        run: |
+          git config user.name "Studio automatique"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add histoires; git diff --cached --quiet || git commit -qm "Nouvelle histoire"; for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done; git fetch -q origin main; git merge-base --is-ancestor HEAD origin/main
+      - name: Prévenir
+        if: steps.h.outputs.nouvelle == 'true'
+        env: { GH_TOKEN: "${{ github.token }}", N: "${{ steps.h.outputs.id }}" }
+        run: |
+          { cat /tmp/histoire.md; echo; echo; echo "Pour répondre : https://github.com/$GITHUB_REPOSITORY/actions/workflows/decision.yml, bouton Run workflow. Sans réponse à 22 h, la vidéo se fait quand même."; } > /tmp/message.md
+          gh issue create --title "Histoire $N à lire" --body-file /tmp/message.md

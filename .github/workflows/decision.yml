@@ -1,0 +1,30 @@
+name: "2. Accepter ou refuser l'histoire"
+run-name: "Réponse : ${{ inputs.reponse }}"
+on:
+  workflow_dispatch:
+    inputs:
+      reponse: { description: "Ta réponse", required: true, type: choice, default: "oui, fabrique-la", options: ["oui, fabrique-la", "non, écris-en une autre"] }
+permissions: { contents: write, actions: write, issues: write }
+concurrency: { group: histoires, cancel-in-progress: false }
+jobs:
+  noter:
+    name: Noter la réponse
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - id: d
+        env: { R: "${{ inputs.reponse }}" }
+        run: node usine/jour.mjs decision "${R%%,*}"
+      - name: Garder
+        run: |
+          git config user.name "Studio automatique"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add histoires; git diff --cached --quiet || git commit -qm "Réponse à l'histoire"; for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done; git fetch -q origin main; git merge-base --is-ancestor HEAD origin/main
+      - name: Lancer la suite
+        env: { GH_TOKEN: "${{ github.token }}", R: "${{ inputs.reponse }}", N: "${{ steps.d.outputs.id }}" }
+        run: |
+          I=$(gh issue list --state open --json number,title --jq ".[]|select(.title==\"Histoire $N à lire\")|.number" | head -1); [ -z "$I" ] || gh issue close "$I" --comment "Réponse : $R"
+          case "$R" in oui*) gh workflow run fabriquer.yml;; *) gh workflow run histoire.yml;; esac
