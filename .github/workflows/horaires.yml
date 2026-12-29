@@ -1,0 +1,22 @@
+name: "Horaires (automatique)"
+run-name: Horaires
+on:
+  schedule:
+    - { cron: "17 7 * * *", timezone: "Europe/Paris" }
+    - { cron: "17 14 * * *", timezone: "Europe/Paris" }
+    - { cron: "17 19 * * *", timezone: "Europe/Paris" }
+    - { cron: "17 1 * * *", timezone: "Europe/Paris" }
+permissions: { contents: read, actions: write }
+jobs:
+  lancer:
+    name: Lancer les séries prévues à cette heure
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - env: { GH_TOKEN: "${{ github.token }}", HEURE: "${{ github.event.schedule }}" }
+        run: |
+          node usine/histoire.mjs dues "$HEURE" > /tmp/dues; while read -r s; do [ -z "$s" ] || { echo "$s"; gh workflow run fabriquer.yml -f serie="$s"; }; done < /tmp/dues

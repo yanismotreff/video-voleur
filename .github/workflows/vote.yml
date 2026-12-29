@@ -1,23 +1,26 @@
-name: Entrer le vote
-run-name: Vote ${{ inputs.choix }} ${{ inputs.reponse }}
+name: "3. Entrer le vote"
+run-name: "Vote : ${{ inputs.choix }} ${{ inputs.reponse }}"
 on:
   workflow_dispatch:
     inputs:
-      choix: { description: "Quel choix a gagné ?", required: true, default: "1", type: choice, options: ["1", "2", "aucun des deux (j'écris la réponse en dessous)"] }
-      reponse: { description: "Pour un jeu : la réponse gagnante (sinon, laisse vide)", required: false, type: string }
+      choix: { description: "Le choix gagnant", required: true, type: choice, default: "1", options: ["1", "2"] }
+      reponse: { description: "Ou une autre réponse gagnante, en quelques mots (vide sinon)", required: false, type: string }
+      serie: { description: "Nom de la série (vide = la seule en cours)", required: false, type: string }
 permissions: { contents: write }
-concurrency: { group: vote, cancel-in-progress: false }
+concurrency: { group: reglages, cancel-in-progress: false }
 jobs:
-  vote:
-    name: Noter le vote
+  noter:
+    name: Noter
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with: { ref: main }
-      - name: Noter le vote
-        env: { CHOIX: "${{ inputs.choix }}", REPONSE: "${{ inputs.reponse }}" }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - env: { CHOIX: "${{ inputs.choix }}", REPONSE: "${{ inputs.reponse }}", SERIE: "${{ inputs.serie }}" }
+        run: node usine/histoire.mjs vote
+      - name: Garder
         run: |
-          node studio/histoire.mjs vote
           git config user.name "Studio automatique"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add votes.json; git diff --cached --quiet || git commit -qm "Vote du public"; git pull -q --rebase origin main; git push -q origin HEAD:main
+          git add series; git diff --cached --quiet || git commit -qm "Vote du public"; for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done; test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)" || git merge-base --is-ancestor HEAD origin/main

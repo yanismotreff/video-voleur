@@ -1,0 +1,26 @@
+name: "4. Arrêter ou reprendre une série"
+run-name: "${{ inputs.action }} ${{ inputs.serie }}"
+on:
+  workflow_dispatch:
+    inputs:
+      action: { description: "Que faire ?", required: true, type: choice, options: ["arrêter", "reprendre"] }
+      serie: { description: "Nom de la série (obligatoire pour reprendre)", required: false, type: string }
+      rythme: { description: "Rythme, si tu reprends", required: true, type: choice, default: "garder le même", options: ["garder le même", "quand je clique", "1 par jour (19 h)", "2 par jour (14 h et 19 h)", "4 par jour (7 h, 14 h, 19 h, 1 h)"] }
+permissions: { contents: write }
+concurrency: { group: reglages, cancel-in-progress: false }
+jobs:
+  noter:
+    name: Noter
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - env: { ACTION: "${{ inputs.action }}", SERIE: "${{ inputs.serie }}", RYTHME: "${{ inputs.rythme }}" }
+        run: node usine/histoire.mjs statut
+      - name: Garder
+        run: |
+          git config user.name "Studio automatique"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add series; git diff --cached --quiet || git commit -qm "Réglage de la série"; for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done; test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)" || git merge-base --is-ancestor HEAD origin/main
