@@ -30,7 +30,7 @@ jobs:
           echo "Durée utilisée : $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$RUNNER_TEMP/voix/voix.wav") s"
           ffmpeg -hide_banner -i "$RUNNER_TEMP/voix/voix.wav" -af volumedetect -f null - 2>&1 | grep -oE "(mean|max)_volume.*"
       - name: Installer Pocket TTS
-        run: pip install -q --no-cache-dir pocket-tts==4.0.1 --extra-index-url https://download.pytorch.org/whl/cpu
+        run: pip install -q --no-cache-dir pocket-tts==4.0.1 'tokenizers<1' --extra-index-url https://download.pytorch.org/whl/cpu
       - name: Cloner la voix et lire les scènes
         env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
         run: python usine/test_voix.py "$RUNNER_TEMP/voix/voix.wav" histoires/001/p2 "$RUNNER_TEMP/voix/mp3"
