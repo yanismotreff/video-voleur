@@ -1,23 +1,26 @@
 # L'usine à vidéos
 
-Tout se passe sur GitHub, dans l'onglet **Actions**. Rien ne tourne sur ton ordinateur.
+Chaque histoire raconte un homme parti de zéro qui devient riche. Elle est complète, coupée en 2 parties d'environ 2 minutes (parfois 3), avec un compteur d'argent en haut de l'image. Tout se fabrique sur GitHub, avec `cartoon-shorts`, le look « comic » et une voix gratuite.
 
-| Bouton | À quoi il sert |
-|---|---|
-| **1. Nouvelle vidéo ou série** | Donner un titre et un sujet. La première vidéo part tout de suite. |
-| **2. Fabriquer l'épisode suivant** | Fabriquer la suite. |
-| **3. Entrer le vote** | Écrire le choix gagnant du public. Sans vote, l'usine prend l'option la plus drôle. |
-| **4. Arrêter ou reprendre une série** | Mettre une série en pause ou la relancer. |
+## Les boutons (onglet Actions, puis « Run workflow »)
 
-Aucun horaire automatique : une vidéo part seulement quand on clique. Les vidéos finies sont rangées dans **Releases**, en brouillon. Rien n'est publié sur TikTok.
+1. **Raconter une nouvelle histoire** : l'usine invente une histoire et la range dans l'onglet Issues. Si tu lui donnes une idée, l'histoire est acceptée d'avance.
+2. **Accepter ou refuser l'histoire** : « oui » lance la fabrication, « non » fait écrire une autre histoire.
+3. **Fabriquer la suite** : fabrique la prochaine partie, puis les suivantes. À relancer aussi après une panne.
 
-Style : [cartoon-shorts](https://github.com/Matteoikarieth96/cartoon-shorts-skill) (licence MIT), toujours en look « comic ». Voix : ElevenLabs.
+Les vidéos finies sont dans l'onglet Releases, en brouillon. Rien n'est publié sur TikTok.
 
-## Les deux clés (Settings > Secrets and variables > Actions)
-- `CLAUDE_CODE_OAUTH_TOKEN` : Claude invente l'histoire et dessine. On l'obtient avec `claude setup-token`.
-- `ELEVENLABS_API_KEY` : la voix.
+## La clé
+
+Un seul secret est nécessaire : `CLAUDE_CODE_OAUTH_TOKEN` (Settings, Secrets and variables, Actions). On l'obtient avec `claude setup-token`.
+
+## Les horaires
+
+Ils sont éteints. Ils attendent dans `usine/en-attente/horaires.yml` : histoire à 18 h, fabrication à 22 h sans réponse.
 
 ## Les dossiers
-- `usine/` : le programme. `series/` : les histoires, voix et dessins.
-- `anciens-styles/` : les 15 autres styles et les horaires, retirés du menu.
-- `studio/`, `episode1/`, `episode2/`, `textes/`, `serie.json` : la série « Le voleur » et sa 3D, terminée.
+
+- `histoires/` : les histoires, et `liste.json`, la liste de celles déjà faites ou refusées, pour ne jamais se répéter.
+- `usine/` : les programmes.
+- `anciens-styles/` : les anciens styles et la série du chat livreur.
+- `studio/`, `episode1/`, `episode2/`, `textes/` : la série du voleur.
