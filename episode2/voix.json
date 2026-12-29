@@ -1,32 +1,32 @@
 {
  "1": {
-  "fichier": null,
+  "fichier": "episode2/voix1.mp3",
   "debut": 0,
-  "fin": 10.021
+  "fin": 10.51
  },
  "2": {
-  "fichier": null,
+  "fichier": "episode2/voix2.mp3",
   "debut": 0,
-  "fin": 8.555
+  "fin": 12.1
  },
  "3": {
-  "fichier": null,
+  "fichier": "episode2/voix3.mp3",
   "debut": 0,
-  "fin": 9.569
+  "fin": 10.96
  },
  "4": {
-  "fichier": null,
+  "fichier": "episode2/voix4.mp3",
   "debut": 0,
-  "fin": 7.879
+  "fin": 11.43
  },
  "5": {
-  "fichier": null,
+  "fichier": "episode2/voix5.mp3",
   "debut": 0,
-  "fin": 9.611
+  "fin": 12.58
  },
  "6": {
-  "fichier": null,
+  "fichier": "episode2/voix6.mp3",
   "debut": 0,
-  "fin": 8.724
+  "fin": 17.1
  }
 }
