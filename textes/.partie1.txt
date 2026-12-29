@@ -1,0 +1,165 @@
+# 2 | Mon chat m'a dénoncé
+canard: sur l'armoire du commissariat, tourné à gauche
+S1 (si 1 a gagné) | Je mange la baguette, de la farine partout. Le brigadier est derrière la vitre.
+Vous avez voté un. J'ai mangé la preuve. Elle était délicieuse. Le brigadier Ficelle est entré. Il a regardé les miettes. Il a dit : « Le voleur a bon appétit. »
+S1 (si 2 a gagné) | Je pose la baguette sur le bureau du brigadier. Il me passe les menottes.
+Vous avez voté deux. J'ai rapporté la baguette à la police. Le brigadier Ficelle l'a regardée. Il m'a regardé. Il a dit : « Le voleur rend toujours ce qu'il vole. »
+S2 | Le chat sous la lampe, avec son nœud papillon. À côté de lui, un pigeon en cravate.
+Il restait mon témoin : Préfet, mon chat. Cette fois, il est venu avec son avocat. C'est un pigeon. Il ne parle pas non plus, mais il facture.
+S3 | Le brigadier montre des dessins au chat : un poisson, une chaise, le maire. Le chat bâille.
+Le brigadier a posé une question simple : « Qui est le voleur ? » Le chat a regardé le plafond. Il a regardé le mur. Il a regardé ses croquettes. Longtemps.
+S4 | Gros plan. La patte se lève très lentement. Elle me désigne.
+Et puis, tout doucement, Préfet a levé la patte. J'ai souri. J'étais sauvé. La patte a tourné. Et elle s'est arrêtée. Sur moi.
+S5 | Le brigadier tamponne un dossier. Je proteste. Le chat reçoit une croquette sous la table.
+J'ai crié : « Il montre la fenêtre, derrière moi ! » Le brigadier a noté : « Le suspect accuse une fenêtre. » Et sous la table, quelqu'un a donné une croquette au chat.
+S6 | « 1 » et « 2 » en très gros. Derrière moi, le chat compte ses croquettes.
+Alors, je fais quoi ? Un, je pardonne à mon chat. Deux, je le fais suivre. Écris un ou deux. Et cherche le canard. Lui, il n'a dénoncé personne.
+legende: Votre chat vous dénoncerait, lui aussi ? 1 ou 2 ? 🦆 Épisode 2/30
+epingle: 1 = je pardonne. 2 = je le fais suivre. Où est le canard ?
+
+# 3 | La liste des vols
+canard: derrière une enseigne sans R, tourné à gauche
+S1 (si 1 a gagné) | Je serre le chat dans mes bras. Il regarde ailleurs.
+Vous avez voté un. J'ai pardonné à mon chat. Je lui ai fait un câlin. Il a regardé sa montre. Mon chat a une montre. Ce n'est pas moi qui la lui ai offerte.
+S1 (si 2 a gagné) | Je suis le chat dans la rue, caché derrière un journal. Il me salue.
+Vous avez voté deux. J'ai suivi mon chat toute la nuit. Il a tourné à gauche. Puis à gauche. Puis à gauche. Puis à gauche. Je crois qu'il m'a vu.
+S2 | Ma chambre couverte de papiers et de fils rouges.
+J'ai décidé d'enquêter moi-même. J'ai noté tous les vols sur un mur. Les baguettes. Les chaussures gauches. L'eau des fleurs. Avec du fil rouge. Beaucoup de fil rouge.
+S3 | Je récite la liste au brigadier, très fier. Il s'arrête d'écrire.
+J'ai tout récité au brigadier, par cœur, dans l'ordre. J'étais fier. Il a posé son stylo. Il a dit : « Seul le voleur connaît aussi bien la liste. »
+S4 | Le brigadier regarde le fil rouge.
+Il a demandé : « Et le fil rouge ? » J'ai dit : « Je l'ai acheté. » Il a dit : « On en a volé hier. » Je ne savais même pas que ça se volait.
+S5 | La nuit, les enseignes s'éteignent. Au matin : BOULANGE IE, F OMAGE IE.
+Et la même nuit, le voleur a recommencé. Il n'a pris qu'une seule chose. La lettre R. Sur toutes les enseignes. On achète maintenant son pain à la boulange-ie.
+S6 | Un grand « ? » clignote au-dessus d'une vitrine vide.
+Quel sera le prochain objet volé ? Écris ta réponse. La plus drôle sera vraiment volée dans l'épisode quatre. Et cherche le canard. Il n'a pas de R, lui. Il est tranquille.
+legende: Devinez le prochain objet volé. Le plus drôle sera volé pour de vrai. 🦆 Épisode 3/30
+epingle: Quel sera le prochain objet volé ? La réponse la plus drôle gagne.
+
+# 4 | Le piège
+canard: dans le sac de farine, tourné à gauche
+S1 | Une vitrine vide, un projecteur sur la place de l'objet. Remplacer [OBJET] par la réponse gagnante.
+Vous avez choisi. Cette nuit, le voleur a pris [OBJET]. Toute la ville est sous le choc. Et toute la ville me regarde, moi, comme si j'en avais besoin.
+S2 | Je dessine un plan compliqué : une corde, un seau, une baguette.
+Alors j'ai construit un piège. Une corde, un seau, et une baguette en appât. J'ai tout installé dans la boulangerie. C'était un plan parfait. J'avais même fait un dessin.
+S3 | Minuit. J'attends dans le noir. Je recule d'un pas. Clac.
+À minuit, j'attendais dans le noir. J'ai entendu un bruit. J'ai reculé d'un pas. Un seul. Et le piège a très bien fonctionné.
+S4 | Pendu par un pied, blanc de farine. La lumière s'allume. Madame Miche est en pyjama.
+Quand Madame Miche a allumé la lumière, j'étais pendu par un pied, couvert de farine, une baguette à la main. J'ai dit : « Je peux tout expliquer. » Je ne pouvais pas.
+S5 | Par la fenêtre, le magasin d'à côté se vide pendant qu'on m'accuse.
+Pendant ce temps, juste à côté, un autre magasin se vidait. Je l'ai montré du doigt. Tout le monde a regardé mon doigt. Personne n'a regardé le magasin.
+S6 | « 1 » et « 2 » en très gros, la tête en bas.
+Je suis toujours pendu. Je fais quoi ? Un, j'appelle à l'aide. Deux, je fais semblant d'être une baguette. Écris un ou deux. Vite. J'ai le sang à la tête.
+legende: 1 ou 2 ? Vite, il a la tête en bas. 🦆 Épisode 4/30
+epingle: 1 = j'appelle à l'aide. 2 = je suis une baguette.
+
+# 5 | Le mauvais côté
+canard: dans le reflet de la loupe, tourné à droite (près de l'image du voleur)
+S1 (si 1 a gagné) | Je crie. Toute la ville arrive, avec des appareils photo.
+Vous avez voté un. J'ai appelé à l'aide. Toute la ville est venue. Personne ne m'a détaché. Mais ils ont pris de très belles photos.
+S1 (si 2 a gagné) | Raide, sur l'étagère, entre deux baguettes. Un client me tâte.
+Vous avez voté deux. J'ai fait la baguette pendant trois heures. Un client m'a tâté. Il a dit : « Pas assez cuite. » Ça m'a fait de la peine.
+S2 | Une loupe sur la photo du voleur.
+Le lendemain, j'ai pris la photo du voleur. Je l'ai agrandie. Encore. Et encore. Même manteau. Même tête. Et là, j'ai vu un détail. Les boutons.
+S3 | Les deux manteaux côte à côte. Les boutons clignotent.
+Mon manteau se ferme d'un côté. Le sien se ferme de l'autre ! Ce n'est pas mon manteau. Ce n'est pas moi. J'avais enfin une preuve. Une vraie.
+S4 | Je cours dans la rue avec la photo géante, je renverse tout.
+J'ai couru jusqu'au commissariat. J'ai perdu une chaussure. La gauche, évidemment. J'ai posé la photo sur le bureau. J'ai dit : « Regardez les boutons ! »
+S5 | Le brigadier regarde longtemps. Très longtemps. Il sort un deuxième dossier.
+Le brigadier a regardé la photo. Il a regardé mon manteau. Il a pris son temps. Puis il a dit : « Donc, vous avez deux manteaux. »
+S6 | Lui et moi, côte à côte, avec un chronomètre.
+Regarde bien. À gauche, moi. À droite, lui. Il y a trois différences. Trouve-les et écris-les. Moi, je n'en ai trouvé qu'une, et elle m'a coûté cher.
+legende: Trois différences. Vous avez dix secondes. 🦆 Épisode 5/30
+epingle: Quelles sont les 3 différences entre lui et moi ?
+a-prevoir: les boutons, plus deux différences à dessiner (une mèche, une poche)
+
+# 6 | Le voleur le plus célèbre
+canard: sur une banderole, tourné à gauche
+S1 | Mon visage sur les journaux, les tasses, un gâteau.
+Je suis devenu le voleur le plus célèbre de la région. Je n'ai jamais rien volé. Ma tête est dans le journal. Sur des tasses. Et sur un gâteau. Assez ressemblant.
+S2 | Des touristes font la queue devant ma maison.
+Des touristes visitent ma maison. Le guide dit : « Et ici, il prépare ses coups. » C'est ma salle de bains. J'étais dedans.
+S3 | Une rue de commerces vexés, bras croisés.
+Mais tout le monde n'est pas content. Certains magasins n'ont jamais été volés. Et ils sont vexés. Très vexés. Le marchand de clous ne me dit plus bonjour.
+S4 | Des banderoles « NOUS AUSSI ! ». Des portes grandes ouvertes.
+Ils ont accroché des banderoles : « Nous aussi ! » Ils laissent leur porte ouverte. Le marchand de clous a même mis des flèches. Personne n'est venu.
+S5 | Le marchand pousse des clous dans mes poches. Le brigadier arrive.
+Alors il a rempli mes poches de clous, en cachette. Et il a crié : « Au voleur ! » Il pleurait de joie. Le brigadier m'a arrêté. Tout le monde a applaudi.
+S6 | « 1 » et « 2 » en très gros. Une foule avec des stylos.
+Il y a cent personnes devant ma porte. Je fais quoi ? Un, je signe des autographes. Deux, je me cache. Écris un ou deux. Le canard, lui, se cache déjà.
+legende: Célèbre, mais innocent. 1 ou 2 ? 🦆 Épisode 6/30
+epingle: 1 = autographes. 2 = je me cache.
+
+# 7 | Le concours de sosies
+canard: sur la table du jury, tourné à gauche (à droite dès que le gagnant monte sur scène)
+S1 (si 1 a gagné) | Je signe. Le brigadier compare les signatures.
+Vous avez voté un. J'ai signé cent autographes. Le brigadier les a tous gardés. Il a dit : « Merci. Cent aveux signés, je n'avais jamais eu ça. »
+S1 (si 2 a gagné) | Caché dans une armoire. Un touriste y est déjà.
+Vous avez voté deux. Je me suis caché dans mon armoire. Il y avait déjà deux touristes. Ils avaient payé un supplément.
+S2 | Monsieur Virgule sur une estrade, trop souriant.
+Alors le maire a eu une idée. Monsieur Virgule sourit toujours quand il a une idée. Il a organisé un concours. Un concours de sosies. De moi.
+S3 | Vingt personnes avec mon manteau et ma coiffure ratée.
+Vingt personnes sont venues avec mon manteau. Et ma coupe de cheveux. Exprès. Je me suis inscrit aussi. Pour une fois, j'étais sûr de gagner.
+S4 | Le podium. Je suis sur la troisième marche.
+J'ai fini troisième. Le jury a dit que je manquais de naturel. La deuxième, c'était la dame de la poste. Et le premier me ressemblait vraiment beaucoup.
+S5 | Le gagnant salue et disparaît. La coupe aussi. Tous les regards vers moi.
+Il a salué. Il a pris la coupe. Et il a disparu. Avec les rideaux. Tout le monde s'est tourné vers moi. J'ai dit : « Mais je suis troisième ! »
+S6 | Trois « moi » alignés, avec A, B et C.
+Un seul de ces trois-là, c'est moi. A, B ou C ? Écris ta réponse. Et dépêche-toi. Le brigadier aussi est en train de choisir.
+legende: Lequel est le vrai ? A, B ou C ? 🦆 Épisode 7/30
+epingle: A, B ou C ? Réponse dans l'épisode 8.
+a-prevoir: indice pour trouver le vrai : le côté des boutons
+
+# 8 | Toute la ville me regarde dormir
+canard: sur ma table de nuit, tourné à gauche
+S1 | Réponse du jeu : le bon « moi » fait un pas. Remplacer [LETTRE].
+La bonne réponse était [LETTRE]. Bravo. Le brigadier, lui, a arrêté les trois. Et aussi la dame de la poste. Par sécurité.
+S2 | Mon lit au milieu de la place. Des gradins autour.
+Pour savoir si je suis le voleur, il fallait me surveiller toute la nuit. Alors ils ont mis mon lit sur la place. Avec des gradins. Et une buvette.
+S3 | La foule chuchote. Un enfant commente.
+Toute la ville m'a regardé dormir. Un monsieur commentait : « Il se tourne. Oh, quelle belle rotation ! » On m'a donné huit sur dix. J'ai perdu des points pour la bave.
+S4 | Le matin. Tout le monde applaudit. Je lève les bras.
+Au matin, rien n'avait été volé. Pas un magasin. Et tout le monde m'avait vu dormir. Innocent ! J'étais enfin innocent ! J'ai pleuré. Madame Miche aussi.
+S5 | La foule se retourne. À la place de la mairie, un grand vide.
+Et puis quelqu'un a demandé : « Où est la mairie ? » On s'est tous retournés. Il n'y avait plus de mairie. Le bâtiment. Entier. Avec le drapeau.
+S6 | « 1 » et « 2 » en très gros. Le brigadier regarde mon pyjama.
+Le brigadier a dit : « Il l'a volée en dormant. C'est du grand art. » Alors, je fais quoi ? Un, je cherche la mairie. Deux, je me recouche. Écris un ou deux.
+legende: On ne peut pas voler une mairie en dormant. Si ? 1 ou 2 ? 🦆 Épisode 8/30
+epingle: 1 = je cherche la mairie. 2 = je me recouche.
+
+# 9 | Rendez la mairie
+canard: posé au bord de la trappe, tourné à gauche
+S1 (si 1 a gagné) | Je cherche sous un banc, dans une boîte aux lettres.
+Vous avez voté un. J'ai cherché la mairie partout. Sous les bancs. Derrière les arbres. Dans une boîte aux lettres. On ne sait jamais.
+S1 (si 2 a gagné) | Je me recouche. On me réveille avec une trompette.
+Vous avez voté deux. Je me suis recouché. J'ai dormi quatre minutes. Le temps que toute la ville revienne, avec une trompette.
+S2 | La foule en colère, polie, avec des panneaux « RENDEZ-LA ».
+Les gens m'ont dit : « Rendez la mairie. » J'ai vidé mes poches devant eux. Il y avait un mouchoir et trois clous. Pas de mairie. Ils ont quand même pris les clous.
+S3 | Un carré de poussière au milieu de la place.
+Je suis allé voir l'endroit. Il restait un grand carré de poussière. Bien propre sur les bords. Et au milieu, quelque chose que personne n'avait vu. Une trappe.
+S4 | Gros plan sur la trappe et son cadenas à trois chiffres.
+J'ai crié : « J'ai trouvé une trappe ! » Le brigadier est arrivé. Il a dit : « Bizarre que vous l'ayez trouvée si vite. » Je n'aurai jamais raison avec lui.
+S5 | Un papier mouillé : pigeons, chaises, fenêtres.
+Sur la trappe, il y a un code à trois chiffres. Et un petit papier : « Comptez les pigeons, puis les chaises, puis les fenêtres. » Tout est caché dans cette vidéo.
+S6 | Le cadenas tourne tout seul. Un chronomètre.
+Trouve le code et écris-le. Trois chiffres. Remets la vidéo au début, je ne le dirai à personne. Et le canard ne compte pas comme un pigeon.
+legende: Pigeons, chaises, fenêtres : quel est le code ? 🦆 Épisode 9/30
+epingle: Quel est le code à 3 chiffres ?
+a-prevoir: décider le code avant de fabriquer les images, puis placer exactement ce nombre d'objets
+
+# 10 | L'escalier
+canard: sur la première marche tourné à gauche, puis en haut de l'escalier tourné à droite
+S1 | Le cadenas s'ouvre avec le bon code. Remplacer [CODE].
+Le code était [CODE]. Bravo. La trappe s'est ouverte. Il en est sorti un courant d'air, et une odeur de baguette. Beaucoup de baguettes.
+S2 | La foule recule d'un pas. Je suis seul devant le trou.
+Il y avait un escalier. J'ai demandé : « Qui vient avec moi ? » Toute la ville a reculé d'un pas. Mon chat a reculé de deux.
+S3 | Je descends. Un compteur de marches défile.
+J'ai descendu cent marches. Je les ai comptées. À la cinquantième, j'ai croisé une chaussure gauche. À la soixantième, encore une. J'étais sur la bonne route.
+S4 | L'escalier se met à remonter tout seul, sans tourner.
+Et après la centième marche, l'escalier s'est mis à remonter. Je n'avais pas fait demi-tour. J'ai monté cent marches. Et j'ai poussé une trappe.
+S5 | Ma ville en miroir. Tout est inversé, la lumière est rose.
+Je suis sorti dans ma ville. La même. Mais à l'envers. La boulangerie était à droite. L'horloge tournait à gauche. Et il y avait une mairie. La nôtre.
+S6 | Une affiche « RECHERCHÉ » avec ma tête. « 1 » et « 2 ».
+Sur le mur, une affiche : « Recherché ». Avec ma tête. Déjà ! Je viens d'arriver ! Alors, je fais quoi ? Un, j'avance. Deux, je redescends. Écris un ou deux.
+legende: Une autre ville. La même. À l'envers. 1 ou 2 ? 🦆 Épisode 10/30
+epingle: 1 = j'avance. 2 = je redescends.

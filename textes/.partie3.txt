@@ -1,0 +1,179 @@
+# 21 | Le bon de livraison
+canard: dans la gamelle de croquettes, tourné à gauche
+S1 | Le chat et le chien devant le brigadier, très dignes.
+On avait attrapé les voleurs. Mon chat et son chien. Mais un chat ne vole pas une mairie pour s'amuser. Quelqu'un leur donnait des ordres.
+S2 | Une poche secrète dans le manteau. Un papier plié.
+Dans la poche du manteau, j'ai trouvé un papier. Un bon de livraison. « Une mairie. Livraison de nuit. Attention, fragile. » Avec une date et un tampon.
+S3 | Un camion de croquettes. Le chat signe un reçu.
+Et en bas : « Payé en croquettes. Douze sacs. » Mon chat a baissé les yeux. Douze sacs ! Moi, il m'a dénoncé pour une seule croquette.
+S4 | Gros plan sur la signature : une grande virgule.
+En bas à droite, il y avait une signature. Une seule lettre. Même pas une lettre. Un petit signe. Avec une queue. Une virgule.
+S5 | J'imite la signature pour la montrer. Le brigadier me voit faire.
+J'ai voulu montrer la signature au brigadier. Je l'ai redessinée au tableau. En grand. Il a dit : « Vous l'imitez très bien. » J'aurais dû réfléchir avant.
+S6 | Une grande virgule sur fond noir.
+Une virgule. Réfléchis. Qui signe avec une virgule ? Écris son nom. Et cherche le canard. Il est tout près des croquettes. Il ne mange pas, il surveille.
+legende: Qui a signé ? ✍️ 🦆 Épisode 21/30
+epingle: Qui signe avec une virgule ?
+
+# 22 | La moustache
+canard: sur le bureau du maire, tourné à gauche ; dans l'autre mairie, tourné à droite
+S1 | Le portrait du maire. Le sourire brille.
+Monsieur Virgule. Notre maire. C'est lui qui signe avec une virgule. Vous l'aviez trouvé. Moi, j'ai mis un peu plus de temps. J'avais des excuses.
+S2 | L'autre maire, le même, avec une moustache.
+Avec l'autre moi, on est allés voir son maire. Même costume. Même sourire. Mais avec une moustache. Il a dit : « Je ne connais aucun Monsieur Virgule. »
+S3 | La moustache se décolle un peu. Il la recolle.
+Il s'appelle Monsieur Point-Virgule. Et quand il a éternué, sa moustache a bougé. Elle s'est déplacée sur sa joue. Il l'a remise. Comme si de rien n'était.
+S4 | Je cours dans la rue en criant. Les gens hochent la tête.
+Les deux villes ont le même maire ! Je l'ai crié partout. Dans la rue. Au café. À la boulangerie. J'ai dit : « C'est le même homme avec une moustache ! »
+S5 | La foule me regarde, puis regarde l'autre moi.
+Les gens m'ont regardé. Puis ils ont regardé l'autre moi. Ils ont dit : « C'est vous, le spécialiste des sosies. » Et quelqu'un a appelé le brigadier.
+S6 | « 1 » et « 2 ». Entre les deux, une moustache.
+Il me faut une preuve. Alors, je fais quoi ? Un, je dénonce le maire. Deux, je lui vole sa moustache. Ce serait mon premier vrai vol. Écris un ou deux.
+legende: Même maire, moustache en plus. 1 ou 2 ? 🦆 Épisode 22/30
+epingle: 1 = je le dénonce. 2 = je vole la moustache.
+
+# 23 | Une seule mairie
+canard: sur le toit de la mairie, tourné dans le sens où elle avance
+S1 (si 1 a gagné) | Je remplis un formulaire. Le guichetier est le maire.
+Vous avez voté un. J'ai dénoncé le maire. Il fallait remplir un formulaire. Et le remettre au maire. Il m'a remercié. Il a souri. Et il a mangé le formulaire.
+S1 (si 2 a gagné) | J'attrape la moustache. Il y en a une autre dessous.
+Vous avez voté deux. J'ai tiré sur la moustache. Elle est partie. Et dessous, il y avait une autre moustache. Cet homme a tout prévu.
+S2 | La nuit. La mairie bouge. On voit des roues.
+Alors j'ai surveillé la mairie. Toute la nuit. À trois heures douze, elle a bougé. J'ai regardé dessous. La mairie a des roulettes.
+S3 | Elle descend l'escalier, poussée par le chat et le chien.
+Il n'y a qu'une seule mairie. Pour deux villes. Le jour, elle est chez nous. La nuit, elle descend l'escalier. Marche par marche. Avec le drapeau.
+S4 | Je saute dans la mairie en marche.
+Il fallait le prouver. Alors j'ai sauté dedans. En marche. Je me suis caché sous un bureau. J'ai compté les marches. Cent. Puis cent. Et je me suis endormi.
+S5 | Au matin, les portes s'ouvrent. Toute l'autre ville est là.
+Au matin, on a ouvert la porte. Une mairie volée. Et moi, dedans, en train de dormir. J'ai dit : « Je peux tout expliquer. » Je ne peux jamais.
+S6 | La mairie au milieu de l'escalier. Une flèche à gauche, une à droite.
+Ce soir, où est la mairie ? Dans ma ville, à gauche ? Ou dans l'autre, à droite ? Écris gauche ou droite. Regarde bien le canard. Il le sait, lui.
+legende: Gauche ou droite ? 🏛️ 🦆 Épisode 23/30
+epingle: Où est la mairie ce soir ? Gauche ou droite.
+
+# 24 | Un seul exemplaire
+canard: caché avec le dossier, tourné à gauche
+S1 | La réponse : la mairie est à gauche. Les archives, la nuit.
+Elle était à gauche. Le canard regardait à gauche. Enfin, c'est un hasard. Pendant que la mairie roulait, j'ai fouillé les archives. À la lampe de poche.
+S2 | Un énorme dossier : ÉCONOMIES.
+Et j'ai trouvé un dossier. Il s'appelait « Économies ». Il pesait douze kilos. Dedans, il y avait une facture. Une seule mairie. Pour deux villes.
+S3 | Les objets défilent, un seul de chaque, qui passe d'une ville à l'autre.
+Le maire a tout acheté en un seul exemplaire. Un pont. Une horloge. Un stock de baguettes. Une paire de chaussures : la gauche pour nous, la droite pour eux.
+S4 | La carte des deux villes. Les objets circulent.
+Alors la nuit, tout circule. Ce qui est chez nous part chez eux. Et ce qui est chez eux revient. Ce n'est pas un voleur. C'est un livreur.
+S5 | Je me retourne deux secondes. Le bureau est vide.
+J'avais le dossier ! J'avais la preuve ! Je l'ai posé deux secondes pour applaudir. Quand je me suis retourné, il avait disparu. Et devine qui on accuse.
+S6 | Une pièce pleine de cachettes, un chronomètre.
+Le dossier est encore dans cette pièce. On le voit une seconde dans la vidéo. Où est-il ? Écris ta réponse. Et cherche le canard. Il est assis dessus.
+legende: Où est caché le dossier ? 📁 🦆 Épisode 24/30
+epingle: Où est le dossier ? Indice : cherchez le canard.
+a-prevoir: choisir la cachette et y poser aussi le canard
+
+# 25 | Personne ne le remarquera
+canard: sur la pile de feuilles, tourné à gauche
+S1 | Je soulève le canard. Le dossier est dessous.
+Vous l'avez retrouvé. Le dossier était sous le canard. J'ai dit merci au canard. Il n'a pas répondu. Il regardait à gauche, comme d'habitude.
+S2 | Je lis. Des photos de moi, à la poste, au marché.
+Dans le dossier, il y avait un chapitre sur moi. Soixante pages. « Le coupable idéal. » Avec des photos. Moi à la poste. Moi au marché. Moi avec ma coupe ratée.
+S3 | Le maire devant un tableau, avec des visages barrés.
+Le maire cherchait quelqu'un à accuser. Il a étudié toute la ville. Madame Miche ? Trop aimée. Le brigadier ? Trop occupé. Le pigeon ? Trop cher.
+S4 | Je tourne la dernière page, très lentement.
+Et à la dernière page, il a écrit pourquoi il m'a choisi. J'ai respiré. J'ai tourné la page. Il y avait une seule phrase.
+S5 | La phrase, seule. Je m'assois.
+« Personne ne le remarquera. » Voilà. C'est tout. Soixante pages pour ça. J'ai relu la phrase. L'autre moi l'a relue aussi. Il avait la même dans son dossier.
+S6 | « 1 » et « 2 » en très gros. Un petit violon.
+Je ne vais pas mentir. Ça m'a touché. Alors, dans quel état je suis ? Un, je suis vexé. Deux, je suis très vexé. Écris un ou deux. Moi, je te remarque.
+legende: Vexé ou très vexé ? 1 ou 2 ? 🦆 Épisode 25/30
+epingle: 1 = vexé. 2 = très vexé.
+
+# 26 | La grève
+canard: sur un piquet de grève, tourné vers l'escalier
+S1 (si 1 a gagné) | Je boude un peu, assis sur un banc.
+Vous avez voté un. J'étais vexé. J'ai boudé sur un banc. Quelqu'un s'est assis sur moi. Il a dit : « Pardon, je ne vous avais pas vu. »
+S1 (si 2 a gagné) | Je boude énormément, sous un nuage de pluie.
+Vous avez voté deux. J'étais très vexé. J'ai boudé toute la journée. Avec un petit nuage au-dessus de la tête. Personne ne l'a remarqué non plus.
+S2 | Le chat et le chien avec des pancartes.
+Et le même jour, tout s'est arrêté. Mon chat et le chien se sont assis dans l'escalier. Avec une pancarte. « En grève. » Bien écrite. Pour des pattes.
+S3 | L'escalier bouché par la mairie, le pont, les baguettes.
+Tout est resté coincé au milieu. La mairie. Le pont. Les baguettes. Une baignoire. Il n'y avait plus rien chez nous. Et plus rien chez eux.
+S4 | Les deux villes vides. Du vent.
+Deux villes complètement vides. Madame Miche vendait de l'air. Un euro le sac. Elle disait : « Il est de ce matin. »
+S5 | Deux brigadiers, deux paires de menottes.
+Et les deux villes m'ont accusé d'avoir tout volé. Une fois ici. Une fois là-bas. J'ai été arrêté en double. Le brigadier m'a fait un prix.
+S6 | Le chat et le chien négocient derrière une table.
+Le chat et le chien ont une seule demande. Laquelle ? Un, plus de croquettes. Deux, des vacances. Écris un ou deux. Leur avocat est le pigeon. Il est redoutable.
+legende: Que demandent-ils ? 1 ou 2 ? 🦆 Épisode 26/30
+epingle: 1 = plus de croquettes. 2 = des vacances.
+
+# 27 | Les deux villes se rencontrent
+canard: exactement au milieu de l'escalier, de face
+S1 (si 1 a gagné) | Une montagne de croquettes. Le chat reste assis dessus.
+Vous avez voté un. Ils ont eu plus de croquettes. Beaucoup plus. Maintenant, ils ne peuvent plus bouger. La grève continue. Mais allongée.
+S1 (si 2 a gagné) | Le chat et le chien en transat, lunettes noires.
+Vous avez voté deux. Ils ont eu des vacances. Ils les ont prises tout de suite. Au milieu de l'escalier. Avec un transat et un petit parasol.
+S2 | Les deux foules descendent, chacune de son côté.
+Alors les deux villes sont venues chercher leurs affaires. Tout le monde est descendu. Des deux côtés. Et tout le monde s'est retrouvé au milieu. Face à soi-même.
+S3 | Deux Madame Miche se disputent une baguette.
+Madame Miche a rencontré Madame Miche. Elles se sont disputées sur la recette. C'est la même recette. Son mari a trouvé qu'il y en avait beaucoup, d'un coup.
+S4 | Les deux brigadiers se passent les menottes l'un à l'autre.
+Le brigadier a rencontré le brigadier. Ils se sont trouvés suspects. Ils se sont interrogés. Ils se sont arrêtés. Je n'ai jamais été aussi heureux.
+S5 | Silence. Toutes les têtes tournent vers moi.
+Personne n'était d'accord sur rien. Et puis quelqu'un a dit : « Au fait, c'est la faute à qui ? » Et là, pour la première fois, ils sont tombés d'accord.
+S6 | Deux foules, un seul doigt. Un miroir face au spectateur.
+C'est moi. Évidemment, c'est moi. Et toi, si tu rencontrais ton double, tu lui dirais quoi ? Écris-le. Moi, je lui ai dit : « Cours. »
+legende: Que diriez-vous à votre double ? 🪞 🦆 Épisode 27/30
+epingle: Une phrase pour votre double ?
+
+# 28 | Mon grand procès
+canard: sur le pupitre du juge, tourné à gauche
+S1 | Le tribunal, dans l'escalier. Les deux villes sur les marches.
+Ils m'ont fait un procès. Un grand procès. Dans l'escalier. Une ville à gauche, une ville à droite. Et moi au milieu, sur une petite chaise.
+S2 | Le chat en robe de juge. Il s'endort.
+Le juge, c'est mon chat. J'ai protesté. On m'a dit : « Il est neutre. » Il a mis sa robe. Il a tourné trois fois sur lui-même. Et il s'est endormi.
+S3 | Les témoins défilent : Miche, le brigadier, le marchand de clous.
+Tout le monde a témoigné. Madame Miche a dit que j'étais gentil, mais louche. Le brigadier a montré son dossier. Le marchand de clous a crié : « Il m'a volé, moi aussi ! »
+S4 | Monsieur Virgule à la barre, un verre d'eau.
+Et puis Monsieur Virgule est venu. Il a souri à gauche. Il a mis sa moustache. Il a souri à droite. Il a dit : « Cet homme est coupable. » Et il a bu un verre d'eau.
+S5 | La moustache tombe. Plouf. Elle flotte.
+Et sa moustache est tombée. Dans le verre. Plouf. Elle flottait. Les deux villes ont regardé le verre. Puis le maire. Puis le verre. Le chat a ouvert un œil.
+S6 | Le marteau du juge, en suspens.
+C'est à toi de juger. Un, je suis innocent. Deux, je suis innocent, mais louche. Écris un ou deux. Et avant le verdict, il manque une dernière preuve.
+legende: Votre verdict ? 1 ou 2 ? ⚖️ 🦆 Épisode 28/30
+epingle: 1 = innocent. 2 = innocent mais louche.
+
+# 29 | Le secret du canard
+canard: au centre de l'image, enfin
+S1 (si 1 a gagné) | Le verdict : INNOCENT. Le brigadier lève la main.
+Vous avez voté un. Innocent ! Mais le brigadier a levé la main. Il a dit : « Il manque un témoin. Quelqu'un qui a tout vu. Depuis le début. »
+S1 (si 2 a gagné) | Le verdict : INNOCENT, MAIS LOUCHE. Le brigadier lève la main.
+Vous avez voté deux. Innocent, mais louche. Merci. Vraiment. Mais le brigadier a levé la main. Il a dit : « Il manque un témoin. Quelqu'un qui a tout vu. »
+S2 | Le canard sur la barre des témoins.
+Et on a appelé le canard. Le petit canard jaune. Il était là dans tous les épisodes. Tu l'as cherché vingt-huit fois. Mais as-tu remarqué où il regardait ?
+S3 | Toutes ses apparitions : à gauche, puis à droite.
+Dans ma ville, il regardait à gauche. Dans l'autre ville, il regardait à droite. Et près du voleur, à droite aussi. Toujours. Depuis le premier épisode.
+S4 | Une carte. Les regards se croisent sur l'escalier.
+On a tracé des lignes sur une carte. Elles se croisent toutes au même endroit. L'escalier ! Il montrait l'escalier depuis le début. Je suis innocent. Et il pouvait le prouver.
+S5 | Le brigadier retire sa casquette. Je soulève le canard. Un plan.
+Le brigadier a retiré sa casquette. Il m'a dit : « Pardon. » J'ai soulevé le canard pour l'embrasser. Et dessous, il y avait un plan. Avec trois portes.
+S6 | Le plan. La troisième porte clignote.
+Une porte chez moi. Une porte chez eux. Et une troisième, que personne ne connaît. Tu avais remarqué le sens du canard ? Écris oui ou non. Et sois honnête, il te regarde.
+legende: Aviez-vous remarqué le sens du canard ? 🦆 Épisode 29/30
+epingle: Oui ou non ? Allez revoir l'épisode 1.
+a-prevoir: vérifier le sens du canard dans tous les épisodes avant de publier celui-ci
+
+# 30 | Merci pour hier
+canard: devant la troisième porte, de dos
+S1 | Toute la ville m'applaudit. Des excuses en banderole.
+Toute la ville m'a demandé pardon. Il y avait une banderole. « Pardon ! » Avec un seul R. L'autre R est encore dans l'escalier.
+S2 | Chacun s'excuse : Miche, le brigadier, le maire en train de balayer l'escalier.
+Madame Miche m'a offert des baguettes à vie. Le brigadier m'a rendu mes trois clous. Et le maire balaye l'escalier. Deux cents marches. En un seul exemplaire.
+S3 | Adieu à l'autre moi, main droite, main gauche. Enfin réussi.
+J'ai dit au revoir à l'autre moi. On s'est serré la main. Du premier coup. Il m'a rendu mon mouchoir. Je lui ai laissé la plante.
+S4 | Je rentre chez moi. Sur le paillasson, une baguette qui fume.
+Et je suis rentré chez moi. Tranquille. Innocent. Devant ma porte, il y avait une baguette. Encore chaude. Avec un petit mot : « Merci pour hier. »
+S5 | Le chat, le chien et le maire sont à côté de moi. On se regarde.
+J'ai regardé mon chat. Il était à côté de moi. Le chien aussi. Le maire aussi. Alors, qui a posé la baguette ? Au bout de la rue, une porte était ouverte. La troisième.
+S6 | La troisième porte, une lumière. « 1 » et « 2 ». Une ombre. Coupure nette.
+Et quelqu'un a crié : « Au voleur ! » Avec ma voix. Alors, on fait quoi ? Un, on referme la porte. Deux, on fait une saison deux. Écris un ou deux. Le canard est déjà entré.
+legende: 1, on referme. 2, saison 2. 🚪🦆 Épisode 30/30
+epingle: 1 = on referme la porte. 2 = saison 2 !

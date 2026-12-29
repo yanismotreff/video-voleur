@@ -1,0 +1,8 @@
+{
+  "1": {"fichier": "voix/1.mp3", "debut": 0.06, "fin": 4.0},
+  "2": {"fichier": "voix/2.mp3", "debut": 0.03, "fin": 9.08},
+  "3": {"fichier": "voix/3.mp3", "debut": 0.05, "fin": 10.86},
+  "4": {"fichier": "voix/4.mp3", "debut": 0.06, "fin": 9.42},
+  "5": {"fichier": "voix/5.mp3", "debut": 0.05, "fin": 10.98},
+  "6": {"fichier": "voix/6.mp3", "debut": 0.04, "fin": 9.06}
+}

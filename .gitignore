@@ -1,0 +1,9 @@
+.env
+.env.*
+node_modules/
+.rendu/
+a_publier/
+*.mp4
+*.log
+studio/.rendu-avant.mjs
+__pycache__/
