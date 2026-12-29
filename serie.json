@@ -1,5 +1,5 @@
 {
- "dernier_episode": 1,
+ "dernier_episode": 2,
  "episodes": [
   {
    "n": 1,
@@ -10,10 +10,23 @@
     "deux": "POLICE"
    },
    "date": "2026-12-29"
+  },
+  {
+   "n": 2,
+   "titre": "Mon chat m'a dénoncé",
+   "resume": "J'ai rapporté la baguette à la police. Préfet, interrogé avec son avocat (le fruit, avec une cravate), a levé la patte et m'a désigné, moi. Le soir, sa gamelle débordait de croquettes de luxe que je n'ai pas achetées.",
+   "vote": {
+    "un": "PARDON",
+    "deux": "SUIVRE"
+   },
+   "date": "2026-12-29"
   }
  ],
  "faits": [
   "le voleur a volé les baguettes, les chaussures gauches et l'eau des fleurs",
-  "Madame Miche a caché son mari en me voyant"
+  "Madame Miche a caché son mari en me voyant",
+  "l'avocat de Préfet est un vrai avocat, le fruit, bien mûr, avec une petite cravate",
+  "Préfet répond avec les pattes : une pour oui, deux pour non",
+  "quelqu'un paie Préfet en croquettes de luxe"
  ]
 }
