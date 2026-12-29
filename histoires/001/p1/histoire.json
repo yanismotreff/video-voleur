@@ -2,27 +2,77 @@
  "titre": "Le coffre à dix euros, partie 1",
  "partie": 1,
  "sur": 2,
- "personnages": "YANIS : homme de 30 ans, grand et costaud, larges épaules, peau mate, cheveux noirs bouclés en bataille, courte barbe, grands yeux marron expressifs. Salopette de travail bleue, tee-shirt orange, gants de cuir à la ceinture, baskets blanches trouées au gros orteil. À la toute fin seulement : veste bleu nuit portée sur le même tee-shirt orange, baskets neuves. \nANSELME TAVERNEL : homme de 75 ans, petit, maigre et voûté, peau claire et ridée, moustache blanche en brosse, crâne chauve avec deux touffes blanches sur les côtés, petites lunettes rondes. Blouse grise de balayeur, écharpe rouge tricotée, vieux balai en bois. Dans le retour en arrière : 45 ans, moustache et cheveux bruns, tablier de cuir, même écharpe rouge. \nCORVANE : homme de 60 ans, très grand et mince, visage anguleux, teint pâle, cheveux gris plaqués en arrière, sourcils noirs pointus. Costume violet foncé, cravate noire, bague dorée, mallette noire. Dans le retour en arrière : 30 ans, cheveux noirs, même silhouette, gilet violet. \nLE COMMISSAIRE-PRISEUR : homme de 50 ans, rond, joues rouges, noeud papillon vert, veste à carreaux beige, petit marteau en bois. \nL'AVOCATE : femme de 35 ans, peau noire, cheveux tressés en chignon, robe noire d'avocate, dossier jaune sous le bras. \nLA JUGE : femme de 60 ans, cheveux gris courts, lunettes rouges, robe noire et rouge. \nROSE : visible seulement en photo ou en souvenir, femme de 45 ans, chignon roux, robe verte, loupe d'horlogère autour du cou. \nLES DEUX FOUILLEURS : silhouettes en manteau noir et bonnet, un grand et un petit, visages dans l'ombre. \nLE COFFRE : cube d'acier de la taille d'une petite machine à laver, couvert de rouille orange, coin gauche cabossé, grosse molette ronde en laiton, porte à droite. \nLE CAMION : vieux camion de déménagement jaune délavé, un phare de travers, sans aucune inscription.",
+ "personnages": "YANIS (héros) : homme de 28 ans, grand et mince, peau mate, cheveux noirs bouclés en bataille, grands yeux marron, courte barbe. Sweat à capuche orange usé avec une pièce bleue cousue au coude droit, jean troué au genou gauche, baskets blanches sales. À la fin de la partie 2 seulement : veste bleu marine propre par-dessus le même sweat orange.\nLE VIEUX BALAYEUR (ami) : homme de 75 ans, petit et voûté, peau claire et ridée, grosse moustache blanche, sourcils blancs épais, petites lunettes rondes. Gilet vert, casquette verte, pantalon gris, grand balai de paille à manche rouge.\nL'HOMME EN COSTUME (méchant) : homme de 50 ans, très grand, épaules carrées, menton pointu, peau claire, cheveux gris plaqués en arrière, fine moustache noire. Costume violet foncé, cravate jaune, gants noirs, chaussures vernies. Il roule dans une longue voiture noire.\nLE COFFRE (objet important) : petit coffre en métal carré, de la taille d'un gros carton, porté à deux bras. Rouille orange, poignée ronde en laiton sur la porte. À partir de la fin de la partie 1, une plaque dorée est visible sur le dessus, là où la rouille a été frottée ; le nom gravé reste illisible à l'image.\nLE CAMION : vieille camionnette bleu clair cabossée, un phare de travers, matelas et couverture à carreaux à l'arrière.\nFIGURANTS sans rôle : vendeur du marché en tablier gris, passants en silhouettes simples, juge en robe noire aux cheveux gris courts.",
  "argent_depart": 10,
  "scenes": [
   {
    "plans": [
     {
-     "dit": "Yanis a payé dix euros pour un coffre-fort vide.",
-     "cap": "Yanis a payé *dix euros* pour un coffre-fort *vide*.",
-     "image": "Salle des ventes. Gros plan : Yanis tend son billet de dix euros au-dessus du coffre rouillé grand ouvert et vide, une araignée en sort. Sourire gêné. Bruitage : grincement de porte.",
-     "argent": 0
+     "dit": "Yanis a payé dix euros pour un coffre vide.",
+     "cap": "Yanis a payé *dix euros* pour un *coffre vide*.",
+     "image": "Au marché, gros plan : Yanis tend son billet de dix euros au-dessus du coffre rouillé grand ouvert et vide. Il tient encore le billet. Bruit : grincement de la porte du coffre.",
+     "argent": 10
     },
     {
      "dit": "Le lendemain, on lui en offrait un million.",
      "cap": "Le lendemain, on lui en offrait *un million*.",
-     "image": "Rue, le matin. Corvane ouvre d'un coup sa mallette pleine de liasses, une lumière dorée éclaire le visage stupéfait de Yanis. Bruitage : claquement de mallette, tintement.",
+     "image": "Plan rapproché : deux mains gantées de noir ouvrent une valise pleine de billets devant Yanis, bouche bée, éclairé par une lueur dorée. Bruit : déclic de valise, roulement de tambour.",
+     "argent": 10
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Yanis est très pauvre et il dort dans son camion.",
+     "cap": "Yanis est *très pauvre* et il dort *dans son camion*.",
+     "image": "Matin gris, parking vide. Vue de l'arrière ouvert du camion bleu : Yanis grelotte sur son matelas, sous une couverture trop courte, les pieds dehors. Bruit : vent, dents qui claquent.",
+     "argent": 10
+    },
+    {
+     "dit": "Il n'a qu'un seul ami, le vieux balayeur.",
+     "cap": "Il n'a qu'un seul ami, *le vieux balayeur*.",
+     "image": "Dans la rue, plan moyen : le vieux balayeur lève sa casquette verte et sourit à Yanis, son balai à manche rouge à la main. Yanis lui fait signe. Bruit : balai sur le trottoir.",
+     "argent": 10
+    },
+    {
+     "dit": "Chaque matin, ils partagent un morceau de pain sous le pont.",
+     "cap": "Chaque matin, ils *partagent un morceau de pain* sous le pont.",
+     "image": "Sous un pont de pierre, au bord de l'eau : assis côte à côte sur une caisse, le vieux balayeur casse un pain en deux et tend le plus gros morceau à Yanis, ému. Bruit : pain qui craque, eau.",
+     "argent": 10
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Un jour, au marché, Yanis voit un vieux coffre rouillé.",
+     "cap": "Un jour, au marché, Yanis voit un *vieux coffre rouillé*.",
+     "image": "Marché aux vieux objets, plan large : Yanis s'arrête net devant une table où trône le petit coffre rouillé, entre une lampe et une chaise cassée. Bruit : foule.",
+     "argent": 10
+    },
+    {
+     "dit": "Il veut le réparer, puis le revendre pour manger.",
+     "cap": "Il veut *le réparer*, puis le revendre *pour manger*.",
+     "image": "Gros plan sur Yanis, main sur son ventre qui gargouille. Une bulle de pensée montre le coffre tout brillant, puis une assiette fumante. Bruit : ventre qui gargouille.",
+     "argent": 10
+    },
+    {
+     "dit": "Alors il donne ses dix derniers euros au vendeur.",
+     "cap": "Alors il donne ses *dix derniers euros* au vendeur.",
+     "image": "Très gros plan sur les mains : le billet de dix euros quitte les doigts de Yanis et glisse dans la main du vendeur en tablier gris. Bruit : caisse qui sonne.",
      "argent": 0
     },
     {
-     "dit": "Et le plus fou, c'est qu'il a dit non.",
-     "cap": "Et le plus fou, c'est qu'il a dit *non*.",
-     "image": "Plan serré sur Yanis, bras croisés devant le coffre, qui secoue la tête. Au second plan, la mâchoire de Corvane tombe. Bruitage : disque rayé.",
+     "dit": "Il ouvre le coffre : il n'y a rien dedans.",
+     "cap": "Il ouvre le coffre : *il n'y a rien dedans*.",
+     "image": "Vue depuis l'intérieur du coffre : la porte s'ouvre et le visage déçu de Yanis apparaît. Une petite araignée descend sur son fil. Bruit : long grincement.",
+     "argent": 0
+    },
+    {
+     "dit": "Tout le monde se moque de lui.",
+     "cap": "*Tout le monde* se moque de lui.",
+     "image": "Plan large en plongée : Yanis, tout petit, serre le coffre contre lui au milieu de passants pliés de rire qui le montrent du doigt. Bruit : rires de foule.",
      "argent": 0
     }
    ]
@@ -30,39 +80,21 @@
   {
    "plans": [
     {
-     "dit": "Tout commence dans une vieille salle des ventes.",
-     "cap": "Tout commence dans une *vieille salle des ventes*.",
-     "image": "Plan large de la salle des ventes poussiéreuse : estrade en bois, rangées de chaises, lustre de travers, le commissaire-priseur lève son marteau. Bruitage : coup de marteau.",
+     "dit": "Le lendemain, un homme en costume frappe à son camion.",
+     "cap": "Le lendemain, un *homme en costume* frappe à son camion.",
+     "image": "Parking, plan en contre-plongée : l'homme en costume violet, immense, frappe à la porte du camion avec son gant noir. Sa longue voiture noire est garée derrière. Bruit : trois coups secs.",
      "argent": 0
     },
     {
-     "dit": "Yanis est déménageur, et il dort dans son camion.",
-     "cap": "Yanis est déménageur, et il *dort dans son camion*.",
-     "image": "Le camion jaune garé la nuit sous un lampadaire. Par la vitre, Yanis est recroquevillé sous une couverture de déménagement, un carton pour oreiller. Bruitage : pluie.",
+     "dit": "L'homme en costume dit : je t'achète ce coffre un million d'euros.",
+     "cap": "L'homme en costume dit : je t'achète ce coffre *un million d'euros*.",
+     "image": "Plan moyen : l'homme en costume, sourire trop large, tend une valise ouverte pleine de billets. Dans l'autre main, il pointe le coffre posé derrière Yanis. Bruit : déclic de valise.",
      "argent": 0
     },
     {
-     "dit": "Ces dix euros, c'étaient ses tout derniers.",
-     "cap": "Ces dix euros, c'étaient ses *tout derniers*.",
-     "image": "Très gros plan : Yanis retourne ses deux poches vides, un bouton et une mouche en tombent. Air penaud. Bruitage : bouton qui roule.",
-     "argent": 0
-    },
-    {
-     "dit": "Le coffre est rouillé, cabossé, et il n'y a rien dedans.",
-     "cap": "Le coffre est rouillé, cabossé, et il n'y a *rien dedans*.",
-     "image": "Le coffre sur l'estrade, sous un projecteur. Yanis passe la tête à l'intérieur, un nuage de poussière s'échappe. Bruitage : écho, éternuement.",
-     "argent": 0
-    },
-    {
-     "dit": "Toute la salle éclate de rire.",
-     "cap": "Toute la salle *éclate de rire*.",
-     "image": "Rangée de spectateurs pliés de rire qui montrent Yanis du doigt, vus par-dessus son épaule. Bruitage : rires de foule.",
-     "argent": 0
-    },
-    {
-     "dit": "Le commissaire-priseur épingle même son billet au mur, pour se moquer.",
-     "cap": "Le commissaire-priseur *épingle même son billet au mur*, pour se moquer.",
-     "image": "Le commissaire-priseur, joues rouges, plante une punaise dans le billet de dix euros sur le mur en bois. Yanis, vexé, au second plan. Bruitage : toc de punaise.",
+     "dit": "Avec un million, Yanis aurait enfin une maison.",
+     "cap": "Avec un million, Yanis aurait *enfin une maison*.",
+     "image": "Gros plan sur les yeux brillants de Yanis. Dans une bulle de rêve, une petite maison chaude avec de la fumée qui sort de la cheminée. Bruit : petites clochettes.",
      "argent": 0
     }
    ]
@@ -70,73 +102,33 @@
   {
    "plans": [
     {
-     "dit": "Le soir, Yanis partage son sandwich avec Anselme, le vieux balayeur.",
-     "cap": "Le soir, Yanis *partage son sandwich* avec Anselme, le vieux balayeur.",
-     "image": "Marches derrière la salle des ventes, lumière orange du soir. Yanis coupe son sandwich en deux et tend la plus grosse moitié à Anselme, qui sourit. Bruitage : papier froissé.",
+     "dit": "Mais il regarde le coffre et il réfléchit.",
+     "cap": "Mais il regarde le coffre et *il réfléchit*.",
+     "image": "La bulle de rêve éclate. Yanis, de profil, se gratte la barbe en fixant le coffre posé sur le matelas. Bruit : bulle qui éclate, tic-tac.",
      "argent": 0
     },
     {
-     "dit": "Comme chaque soir, Anselme garde les miettes pour ses pigeons.",
-     "cap": "Comme chaque soir, Anselme garde les miettes pour *ses pigeons*.",
-     "image": "Gros plan sur les mains ridées d'Anselme qui glissent les miettes dans la poche de sa blouse. Un pigeon dodu attend à ses pieds. Bruitage : roucoulement.",
+     "dit": "Personne ne paie un million pour un coffre vide.",
+     "cap": "*Personne* ne paie un million pour un *coffre vide*.",
+     "image": "Image simple façon balance : d'un côté le coffre vide, de l'autre une montagne de billets. Yanis au milieu, sourcil levé, méfiant. Bruit : balance qui grince.",
      "argent": 0
     },
     {
-     "dit": "Mais en voyant le coffre, le vieil homme lâche son balai.",
-     "cap": "Mais en voyant le coffre, le vieil homme *lâche son balai*.",
-     "image": "Yanis montre fièrement le coffre sur son chariot. Anselme se fige, yeux immenses derrière ses lunettes, le balai tombe. Bruitage : bois qui claque au sol.",
+     "dit": "Ce coffre cache donc un secret, et Yanis veut le découvrir.",
+     "cap": "Ce coffre cache donc *un secret*, et Yanis veut *le découvrir*.",
+     "image": "Zoom lent sur le coffre dans l'ombre du camion, avec un gros point d'interrogation lumineux au-dessus. Yanis se penche vers lui, curieux. Bruit : note mystérieuse.",
      "argent": 0
     },
     {
-     "dit": "Il devient tout blanc et s'en va sans un mot.",
-     "cap": "Il devient *tout blanc* et s'en va *sans un mot*.",
-     "image": "Anselme s'éloigne de dos, voûté, serrant son écharpe rouge, son ombre s'allonge dans la ruelle. Yanis reste seul, sandwich en main. Bruitage : pas pressés.",
-     "argent": 0
-    }
-   ]
-  },
-  {
-   "plans": [
-    {
-     "dit": "Au matin, une longue voiture noire bloque le camion.",
-     "cap": "Au matin, une *longue voiture noire* bloque le camion.",
-     "image": "Rue au petit matin. Une interminable voiture noire freine juste devant le camion jaune, nez à nez. Bruitage : crissement de pneus.",
+     "dit": "Yanis dit : non, je garde mon coffre.",
+     "cap": "Yanis dit : *non*, je garde mon coffre.",
+     "image": "Plan rapproché : Yanis serre le coffre dans ses bras et repousse la valise du pied, l'air décidé. Bruit : valise qui se referme.",
      "argent": 0
     },
     {
-     "dit": "Un homme en costume descend, une mallette à la main.",
-     "cap": "Un *homme en costume* descend, une mallette à la main.",
-     "image": "Contre-plongée : Corvane sort de la voiture, costume violet foncé, mallette noire, bague qui brille. Bruitage : portière, pas secs.",
-     "argent": 0
-    },
-    {
-     "dit": "Il dit : un million d'euros pour votre coffre, tout de suite.",
-     "cap": "Il dit : *un million d'euros* pour votre coffre, tout de suite.",
-     "image": "Corvane se penche vers la fenêtre du camion et entrouvre la mallette, sourire figé. Des billets dépassent. Bruitage : clic de serrure.",
-     "argent": 0
-    },
-    {
-     "dit": "Yanis manque d'avaler sa brosse à dents.",
-     "cap": "Yanis manque d'*avaler sa brosse à dents*.",
-     "image": "Gros plan comique : Yanis au volant, bouche pleine de mousse, yeux exorbités, brosse à dents à moitié avalée. Bruitage : gloups.",
-     "argent": 0
-    },
-    {
-     "dit": "Puis il pose une question toute simple : pourquoi ?",
-     "cap": "Puis il pose une question toute simple : *pourquoi* ?",
-     "image": "Yanis, un reste de mousse au menton, penche la tête et lève un sourcil. Corvane de dos au premier plan. Bruitage : silence, une mouche.",
-     "argent": 0
-    },
-    {
-     "dit": "L'homme pâlit.",
-     "cap": "L'homme *pâlit*.",
-     "image": "Très gros plan sur Corvane : son visage passe du beige au gris, une goutte de sueur glisse le long de sa tempe. Bruitage : battement de coeur.",
-     "argent": 0
-    },
-    {
-     "dit": "Deux millions, dit-il, mais ne posez plus jamais cette question.",
-     "cap": "*Deux millions*, dit-il, mais ne posez *plus jamais* cette question.",
-     "image": "Corvane pose une seconde mallette sur la première, doigt levé, regard menaçant. Yanis recule sur son siège. Bruitage : choc sourd.",
+     "dit": "L'homme en costume devient rouge de colère.",
+     "cap": "L'homme en costume devient *rouge de colère*.",
+     "image": "Très gros plan sur l'homme en costume : visage rouge, moustache qui tremble, vapeur qui sort des oreilles. Bruit : sifflet de bouilloire.",
      "argent": 0
     }
    ]
@@ -144,21 +136,27 @@
   {
    "plans": [
     {
-     "dit": "Yanis regarde la mallette, puis ses chaussures trouées.",
-     "cap": "Yanis regarde la mallette, puis ses *chaussures trouées*.",
-     "image": "Plan en deux cases façon bande dessinée : en haut l'argent brillant, en bas l'orteil de Yanis qui dépasse de sa basket et remue. Bruitage : petit couinement.",
+     "dit": "La nuit suivante, un grand bruit réveille Yanis.",
+     "cap": "La nuit suivante, *un grand bruit* réveille Yanis.",
+     "image": "Nuit bleue, intérieur du camion : Yanis se redresse d'un coup sur son matelas, les cheveux dressés, les yeux énormes. Bruit : métal qui craque.",
      "argent": 0
     },
     {
-     "dit": "Et il refuse, sans même savoir pourquoi.",
-     "cap": "Et *il refuse*, sans même savoir pourquoi.",
-     "image": "Yanis, debout devant le coffre, referme la mallette du plat de la main, visage décidé mais un oeil inquiet. Bruitage : claquement net.",
+     "dit": "L'homme en costume est en train de voler le coffre !",
+     "cap": "L'homme en costume est en train de *voler le coffre* !",
+     "image": "Les portes arrière du camion sont grandes ouvertes sur la lune. L'homme en costume, silhouette menaçante, soulève le coffre à deux mains. Bruit : coup de tonnerre.",
      "argent": 0
     },
     {
-     "dit": "L'homme murmure : vous allez le regretter.",
-     "cap": "L'homme murmure : vous allez *le regretter*.",
-     "image": "Dans la voiture noire, la vitre teintée remonte lentement sur le regard glacial de Corvane. Yanis s'y reflète, tout petit. Bruitage : vitre électrique, tonnerre au loin.",
+     "dit": "Yanis lui arrache le coffre des mains.",
+     "cap": "Yanis lui *arrache* le coffre des mains.",
+     "image": "Plan d'action de côté : Yanis tire le coffre d'un coup sec. L'homme en costume tombe en arrière dans une flaque. Bruit : gros plouf.",
+     "argent": 0
+    },
+    {
+     "dit": "Il saute au volant et s'enfuit avec le coffre.",
+     "cap": "Il saute au volant et *s'enfuit* avec le coffre.",
+     "image": "Vue par le pare-brise : Yanis conduit, crispé, le coffre attaché avec la ceinture sur le siège d'à côté. Bruit : moteur qui tousse puis démarre.",
      "argent": 0
     }
    ]
@@ -166,163 +164,83 @@
   {
    "plans": [
     {
-     "dit": "Ce jour-là, Yanis porte un piano sur six étages pour soixante euros.",
-     "cap": "Ce jour-là, Yanis porte *un piano* sur six étages pour *soixante euros*.",
-     "image": "Cage d'escalier en spirale. Yanis, rouge et en sueur, porte un énorme piano sur son dos, trois billets coincés dans la poche de sa salopette. Bruitage : notes de piano à chaque marche.",
-     "argent": 60
+     "dit": "Une grosse voiture noire le poursuit dans la nuit.",
+     "cap": "Une *grosse voiture noire* le poursuit dans la nuit.",
+     "image": "Plan large sur une route sombre : le petit camion bleu file, la longue voiture noire juste derrière, phares comme des yeux méchants. Bruit : pneus qui crissent.",
+     "argent": 0
     },
     {
-     "dit": "Il attache le coffre sur le siège passager, avec la ceinture, et s'endort.",
-     "cap": "Il attache le coffre sur le siège passager, *avec la ceinture*, et s'endort.",
-     "image": "Cabine du camion la nuit. Le coffre est assis côté passager, ceinture bouclée et bonnet sur le dessus. Yanis dort bouche ouverte au volant. Bruitage : clic de ceinture, ronflement.",
-     "argent": 60
+     "dit": "Yanis éteint ses phares et se cache dans une petite rue.",
+     "cap": "Yanis éteint ses phares et *se cache* dans une petite rue.",
+     "image": "Ruelle très étroite, presque noire : le camion est serré entre deux murs. On ne voit que les yeux de Yanis derrière le volant. Bruit : cœur qui bat.",
+     "argent": 0
+    },
+    {
+     "dit": "La voiture noire passe sans le voir.",
+     "cap": "La voiture noire passe *sans le voir*.",
+     "image": "Vue depuis le fond de la ruelle : la voiture noire traverse le cadre à toute vitesse au bout de la rue. Yanis, au premier plan, retient son souffle. Bruit : voiture qui s'éloigne, soupir.",
+     "argent": 0
     }
    ]
   },
   {
    "plans": [
     {
-     "dit": "À trois heures du matin, un craquement le réveille.",
-     "cap": "À *trois heures du matin*, un craquement le réveille.",
-     "image": "Très gros plan sur l'oeil de Yanis qui s'ouvre d'un coup dans le noir bleuté de la cabine. Bruitage : craquement de métal.",
-     "argent": 60
+     "dit": "Yanis frotte la rouille du coffre avec sa manche.",
+     "cap": "Yanis *frotte la rouille* du coffre avec sa manche.",
+     "image": "Dans le camion, à la lueur d'une lampe de poche : Yanis frotte le dessus du coffre avec sa manche orange, la poussière vole. Bruit : frottement.",
+     "argent": 0
     },
     {
-     "dit": "Quelqu'un force l'arrière du camion.",
-     "cap": "Quelqu'un *force l'arrière* du camion.",
-     "image": "Extérieur nuit : deux silhouettes en manteau noir ouvrent les portes arrière du camion avec un pied-de-biche. Bruitage : métal tordu.",
-     "argent": 60
+     "dit": "Dessous, il découvre un nom écrit dans le métal.",
+     "cap": "Dessous, il découvre *un nom* écrit dans le métal.",
+     "image": "Très gros plan sur une plaque dorée qui apparaît sous la rouille, avec des lettres gravées floues qui brillent sous la lampe. Bruit : scintillement.",
+     "argent": 0
     },
     {
-     "dit": "Des lampes fouillent partout, sous les couvertures.",
-     "cap": "Des lampes *fouillent partout*, sous les couvertures.",
-     "image": "Intérieur de la remorque : deux faisceaux de lampe se croisent, les couvertures volent, un abat-jour tombe sur la tête du petit fouilleur. Bruitage : tissu, objets renversés.",
-     "argent": 60
+     "dit": "C'est le nom de son ami, le vieux balayeur !",
+     "cap": "C'est le nom de son ami, *le vieux balayeur* !",
+     "image": "Gros plan sur Yanis, stupéfait, qui laisse tomber sa lampe. Dans une bulle, le visage souriant du vieux balayeur avec sa casquette verte. Bruit : accord dramatique.",
+     "argent": 0
     },
     {
-     "dit": "Ses soixante euros sont là, bien en vue, et personne n'y touche.",
-     "cap": "Ses soixante euros sont là, bien en vue, et *personne n'y touche*.",
-     "image": "Gros plan : trois billets posés sur un carton, en pleine lumière d'une lampe. Une main gantée passe à côté sans les prendre. Bruitage : souffle, tic-tac.",
-     "argent": 60
-    },
-    {
-     "dit": "Une voix grogne : trouvez-moi ce coffre !",
-     "cap": "Une voix grogne : *trouvez-moi ce coffre* !",
-     "image": "Gros plan sur une radio grésillante dans la main du grand fouilleur. Derrière la petite vitre de la cabine, Yanis plaque sa main sur sa bouche. Bruitage : radio qui crache.",
-     "argent": 60
-    },
-    {
-     "dit": "Yanis écrase le klaxon, et les voleurs détalent.",
-     "cap": "Yanis *écrase le klaxon*, et les voleurs détalent.",
-     "image": "Yanis appuie des deux mains sur le klaxon. Dehors, les deux silhouettes s'enfuient, l'une avec l'abat-jour encore sur la tête. Bruitage : klaxon énorme.",
-     "argent": 60
+     "dit": "Son ami est peut-être en danger, alors Yanis court chez lui.",
+     "cap": "Son ami est peut-être *en danger*, alors Yanis court chez lui.",
+     "image": "Rue de nuit, plan de côté : Yanis court à toutes jambes, le coffre dans les bras, le visage inquiet. Bruit : pas rapides, souffle court.",
+     "argent": 0
     }
    ]
   },
   {
    "plans": [
     {
-     "dit": "Il démarre si fort que le coffre cogne la portière.",
-     "cap": "Il démarre si fort que le coffre *cogne la portière*.",
-     "image": "Cabine secouée : Yanis cramponné au volant, le coffre bascule dans sa ceinture et heurte la portière, étincelles. Bruitage : moteur, grand bong métallique.",
-     "argent": 60
+     "dit": "La porte est cassée et le balai est par terre.",
+     "cap": "La porte est *cassée* et le balai est *par terre*.",
+     "image": "Petite chambre sombre vue depuis l'entrée : la porte pend de travers, une chaise est renversée, le balai à manche rouge est au sol. Bruit : porte qui grince.",
+     "argent": 0
     },
     {
-     "dit": "Une plaque de rouille se décroche.",
-     "cap": "Une *plaque de rouille* se décroche.",
-     "image": "Gros plan au ralenti : une grande écaille orange se détache du coffre et se brise sur le tapis de sol. Bruitage : craquement, éclats.",
-     "argent": 60
+     "dit": "À côté, Yanis voit un gant de l'homme en costume.",
+     "cap": "À côté, Yanis voit *un gant de l'homme en costume*.",
+     "image": "Très gros plan : la main tremblante de Yanis ramasse un gant noir près du balai. Bruit : note grave.",
+     "argent": 0
     },
     {
-     "dit": "Dessous, il y a des lettres gravées.",
-     "cap": "Dessous, il y a des *lettres gravées*.",
-     "image": "Très gros plan sur l'acier mis à nu, des lettres encore illisibles brillent sous la lumière d'un lampadaire. Bruitage : note mystérieuse.",
-     "argent": 60
+     "dit": "Le vieux balayeur a disparu.",
+     "cap": "Le vieux balayeur *a disparu*.",
+     "image": "Plan large en plongée : Yanis seul au milieu de la chambre vide, le coffre à ses pieds, la casquette du vieux balayeur absente de son crochet. Bruit : silence, puis vent.",
+     "argent": 0
     },
     {
-     "dit": "Yanis frotte avec sa manche, et son coeur s'arrête.",
-     "cap": "Yanis frotte avec sa manche, et *son coeur s'arrête*.",
-     "image": "Yanis, camion arrêté, frotte l'acier puis se fige, bouche ouverte, visage éclairé par le plafonnier. Bruitage : frottement, puis silence total.",
-     "argent": 60
-    },
-    {
-     "dit": "C'est un nom : Anselme Tavernel.",
-     "cap": "C'est un nom : *Anselme Tavernel*.",
-     "image": "Plein cadre sur la gravure nette dans l'acier : ANSELME TAVERNEL. Zoom rapide. Bruitage : coup de tambour.",
-     "argent": 60
-    },
-    {
-     "dit": "Le vieux balayeur aux sandwichs !",
-     "cap": "Le *vieux balayeur* aux sandwichs !",
-     "image": "Bulle de souvenir au-dessus de Yanis : Anselme souriant, moustache pleine de miettes, son balai à la main. Yanis se tape le front. Bruitage : claque, roucoulement.",
-     "argent": 60
-    }
-   ]
-  },
-  {
-   "plans": [
-    {
-     "dit": "À l'aube, Yanis achète leur sandwich, six euros, et court le voir.",
-     "cap": "À l'aube, Yanis achète leur sandwich, *six euros*, et *court le voir*.",
-     "image": "Rue rose de l'aube. Yanis court, sandwich entre les dents, en poussant le coffre attaché sur son chariot de déménageur. Bruitage : roues sur les pavés.",
-     "argent": 54
-    },
-    {
-     "dit": "Dans la salle des ventes, plus personne.",
-     "cap": "Dans la salle des ventes, *plus personne*.",
-     "image": "Plan large : salle sombre et déserte, chaises renversées, un rayon de lumière sur la poussière. Yanis, tout petit à l'entrée. Bruitage : écho de pas.",
-     "argent": 54
-    },
-    {
-     "dit": "Par terre, il trouve un balai cassé en deux.",
-     "cap": "Par terre, il trouve un balai *cassé en deux*.",
-     "image": "Yanis à genoux ramasse les deux morceaux du balai d'Anselme, visage bouleversé. Bruitage : bois qui racle.",
-     "argent": 54
-    },
-    {
-     "dit": "Et trois mots tracés dans la poussière : ne vends pas.",
-     "cap": "Et trois mots tracés dans la poussière : *ne vends pas*.",
-     "image": "Vue de dessus : les mots NE VENDS PAS écrits au doigt dans la poussière du plancher, l'ombre de Yanis dessus. Bruitage : vent, corde grave.",
-     "argent": 54
-    }
-   ]
-  },
-  {
-   "plans": [
-    {
-     "dit": "Soudain, derrière lui, la porte claque.",
-     "cap": "Soudain, derrière lui, *la porte claque*.",
-     "image": "Yanis de face, au premier plan, sursaute. Derrière lui, la grande porte se referme et la salle devient noire. Bruitage : énorme claquement.",
-     "argent": 54
-    },
-    {
-     "dit": "L'homme en costume est là, et cette fois, sans mallette.",
-     "cap": "L'homme en costume est là, et cette fois, *sans mallette*.",
-     "image": "Contre-jour : la longue silhouette de Corvane devant la porte, mains vides, yeux brillants. Bruitage : pas lents.",
-     "argent": 54
-    },
-    {
-     "dit": "Il tourne la clé et tend la main vers le coffre.",
-     "cap": "Il *tourne la clé* et tend la main vers le coffre.",
-     "image": "Gros plan sur la main à la bague dorée qui avance vers le coffre. Yanis se place devant, bras écartés, tremblant. Bruitage : clé dans la serrure, coeur qui accélère.",
-     "argent": 54
-    },
-    {
-     "dit": "Où est Anselme, et que cache ce coffre vide ?",
-     "cap": "Où est Anselme, et que cache ce *coffre vide* ?",
-     "image": "Écran partagé : à gauche l'écharpe rouge d'Anselme abandonnée au sol, à droite l'intérieur noir du coffre. Zoom lent. Bruitage : tic-tac.",
-     "argent": 54
-    },
-    {
-     "dit": "La réponse est dans la partie deux.",
-     "cap": "La réponse est dans la *partie deux*.",
-     "image": "Image figée façon bande dessinée : Yanis et Corvane face à face, le coffre entre eux. La porte du coffre se referme sur l'écran, tout devient noir. Bruitage : lourd claquement d'acier.",
-     "argent": 54
+     "dit": "Où est-il ? La réponse est dans la partie deux.",
+     "cap": "*Où est-il ?* La réponse est dans la *partie deux*.",
+     "image": "Zoom rapide sur les yeux affolés de Yanis. Par la fenêtre derrière lui, les phares de la voiture noire s'allument. Bruit : moteur qui gronde, coupure nette.",
+     "argent": 0
     }
    ]
   }
  ],
- "legende": "Il a dépensé ses dix derniers euros pour un coffre vide. Le lendemain, un inconnu était prêt à tout pour le récupérer. Et toi, tu aurais dit non à deux millions ? Partie 1 sur 2.",
- "hashtags": "#histoire #suspense #dessinanime #mystere #bandedessinee",
- "epingle": "Un million pour un coffre vide : tu acceptes tout de suite ou tu demandes pourquoi ? Dis-moi aussi ce que cache le coffre, selon toi."
+ "legende": "Il refuse un million d'euros pour un coffre vide. Folie ou coup de génie ? Et toi, tu aurais dit oui ?",
+ "hashtags": "#histoire #suspense #dessinanime #coffre #secret",
+ "epingle": "Un million tout de suite, ou le secret du coffre : tu choisis quoi ?"
 }

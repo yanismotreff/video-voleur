@@ -27,18 +27,31 @@ jobs:
       - uses: actions/setup-python@v7
         if: steps.e.outputs.go == 'true'
         with: { python-version: "3.12" }
-      - name: Fabriquer la voix gratuite
+      # Dépôt public : la voix va seulement dans une release BROUILLON. Ni commit (.gitignore), ni artefact, ni cache.
+      - name: Récupérer mon enregistrement
         if: steps.e.outputs.go == 'true'
-        env: { PIPER_VOIX: /tmp/piper/voix.onnx, D: "${{ steps.q.outputs.dossier }}" }
+        env: { GH_TOKEN: "${{ github.token }}", D: "${{ steps.q.outputs.dossier }}", V: "voix-${{ steps.q.outputs.id }}-${{ steps.q.outputs.partie }}" }
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
-          pip install -q numpy piper-tts==1.9.3; mkdir -p /tmp/piper; for x in onnx onnx.json; do curl -sSfL --retry 3 -o "/tmp/piper/voix.$x" "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/tom/medium/fr_FR-tom-medium.$x"; done
-          python usine/voix.py "$D" gratuite
-      - name: Garder la voix
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null
+          bash usine/enregistrement.sh; rm -f "$D"/voix*.mp3
+          if [ "$(gh release view "$V" --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then gh release download "$V" --dir "$D" > /dev/null; fi
+          pip install -q --no-cache-dir pocket-tts==4.0.1 'tokenizers<1' faster-whisper --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: Lire l'histoire avec ma voix
+        if: steps.e.outputs.go == 'true'
+        env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}", D: "${{ steps.q.outputs.dossier }}" }
+        run: MA_VOIX="$RUNNER_TEMP/voix/voix.wav" python usine/voix.py "$D" clonee
+      - name: Garder la voix dans un brouillon
+        if: steps.e.outputs.go == 'true'
+        env: { GH_TOKEN: "${{ github.token }}", D: "${{ steps.q.outputs.dossier }}", V: "voix-${{ steps.q.outputs.id }}-${{ steps.q.outputs.partie }}" }
+        run: |
+          if [ "$(gh release view "$V" --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then gh release delete "$V" --yes; fi
+          gh release create "$V" --draft --title "Voix provisoire $V" --notes "Brouillon privé, effacé quand la vidéo est prête." "$D"/voix*.mp3 > /dev/null
+          [ "$(gh release view "$V" --json isDraft --jq .isDraft)" = true ]
+      - name: Garder les temps de la voix
         if: steps.e.outputs.go == 'true'
         run: |
           git config user.name "Studio automatique"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add histoires; git diff --cached --quiet || git commit -qm "Voix"; for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done; git fetch -q origin main; git merge-base --is-ancestor HEAD origin/main
+          git add histoires; git diff --cached --quiet || git commit -qm "Temps de la voix"; for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done; git fetch -q origin main; git merge-base --is-ancestor HEAD origin/main
   dessiner:
     name: Animer les scènes
     needs: ecrire
@@ -54,7 +67,7 @@ jobs:
       - name: Animer
         env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", MODELE_DESSIN: "${{ vars.MODELE_DESSIN }}", D: "${{ needs.ecrire.outputs.dossier }}" }
         run: |
-          node usine/dessine.mjs "$D"
+          /usr/bin/python3 usine/factice.py "$D"; node usine/dessine.mjs "$D"
           if grep -rqF -- "$CLAUDE_CODE_OAUTH_TOKEN" histoires; then echo "::error::une clé se trouvait dans les fichiers, rien n'est gardé"; exit 1; fi
           mkdir -p /tmp/envoi && tar cf /tmp/envoi/scenes.tar "$D/scenes" "$(dirname "$D")/commun.js"
       - uses: actions/upload-artifact@v7
@@ -87,21 +100,32 @@ jobs:
     if: "!cancelled() && needs.garder.result == 'success'"
     runs-on: ubuntu-24.04
     timeout-minutes: 180
-    env: { D: "${{ needs.ecrire.outputs.dossier }}" }
+    permissions: { contents: write }   # pour lire la voix et créer le brouillon
+    env: { ID: "${{ needs.ecrire.outputs.id }}", K: "${{ needs.ecrire.outputs.partie }}", D: "${{ needs.ecrire.outputs.dossier }}", TITRE: "${{ needs.ecrire.outputs.titre }}" }
     steps:
       - uses: actions/checkout@v7
         with: { ref: "${{ needs.garder.outputs.sha }}", persist-credentials: false }
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - run: bash usine/installe.sh
+      - name: Récupérer la voix
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release download "voix-$ID-$K" --dir "$D" > /dev/null
       - name: Musique, bruitages et images
         run: |
           mkdir /tmp/fini; /usr/bin/python3 usine/cartoon.py planche "$D" /tmp/fini/planche.png
           /usr/bin/python3 usine/cartoon.py video "$D" /tmp/fini/video.mp4
-      - uses: actions/upload-artifact@v7
-        with: { name: video, path: /tmp/fini, retention-days: 1, compression-level: 0, if-no-files-found: error }
+      - name: Ranger la vidéo dans les brouillons
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          jq -r '"**Légende :** \(.legende)\n\n**Hashtags :** \(.hashtags)\n\n**Commentaire à épingler :** \(.epingle)"' "$D/histoire.json" > /tmp/notes.md
+          B="histoire-$ID-partie-$K"; T="$B"; n=2; while gh release view "$T" > /dev/null 2>&1; do T="$B-version-$n"; n=$((n+1)); done
+          mv /tmp/fini/video.mp4 "/tmp/fini/$T.mp4"; gh release create "$T" --draft --title "$TITRE" --notes-file /tmp/notes.md "/tmp/fini/$T.mp4" /tmp/fini/planche.png > /dev/null
+          [ "$(gh release view "$T" --json isDraft,assets --jq '"\(.isDraft) \(.assets|length)"')" = "true 2" ]
+          gh release delete "voix-$ID-$K" --yes
+          echo "La vidéo est rangée ici : https://github.com/$GITHUB_REPOSITORY/releases" >> "$GITHUB_STEP_SUMMARY"
   ranger:
-    name: Ranger la vidéo
+    name: Passer à la suite
     needs: [ecrire, garder, rendre]
     if: "!cancelled() && needs.rendre.result == 'success'"
     runs-on: ubuntu-24.04
@@ -113,14 +137,6 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
-      - uses: actions/download-artifact@v8
-        with: { name: video, path: recu }
-      - name: Ranger la vidéo dans les brouillons
-        run: |
-          jq -r '"**Légende :** \(.legende)\n\n**Hashtags :** \(.hashtags)\n\n**Commentaire à épingler :** \(.epingle)"' "$D/histoire.json" > /tmp/notes.md
-          T="histoire-$ID-partie-$K"; mv recu/video.mp4 "$T.mp4"; gh release delete "$T" --yes 2>/dev/null || true
-          gh release create "$T" --draft --title "$TITRE" --notes-file /tmp/notes.md "$T.mp4" recu/planche.png
-          echo "La vidéo est rangée ici : https://github.com/$GITHUB_REPOSITORY/releases" >> "$GITHUB_STEP_SUMMARY"
       - name: Retenir où on en est
         id: f
         run: |

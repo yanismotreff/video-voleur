@@ -1,6 +1,6 @@
 # L'usine à vidéos
 
-Chaque histoire raconte un homme parti de zéro qui devient riche. Elle est complète, coupée en 2 parties d'environ 2 minutes (parfois 3), avec un compteur d'argent en haut de l'image. Tout se fabrique sur GitHub, avec `cartoon-shorts`, le look « comic » et une voix gratuite.
+Chaque histoire raconte un homme parti de zéro qui devient riche. Elle est complète, coupée en 2 parties d'environ 2 minutes (parfois 3), avec un compteur d'argent en haut de l'image. Tout se fabrique sur GitHub, avec `cartoon-shorts`, le look « comic » et une copie de ta voix (Pocket TTS, gratuit).
 
 ## Les boutons (onglet Actions, puis « Run workflow »)
 
@@ -12,7 +12,11 @@ Les vidéos finies sont dans l'onglet Releases, en brouillon. Rien n'est publié
 
 ## La clé
 
-Un seul secret est nécessaire : `CLAUDE_CODE_OAUTH_TOKEN` (Settings, Secrets and variables, Actions). On l'obtient avec `claude setup-token`.
+Deux secrets sont nécessaires (Settings, Secrets and variables, Actions) : `CLAUDE_CODE_OAUTH_TOKEN`, obtenu avec `claude setup-token`, et `HF_TOKEN` pour Pocket TTS.
+
+## Ta voix
+
+Ton enregistrement est dans la release brouillon « Ma-voix ». Ne la publie jamais. Ta voix et les vidéos vont seulement dans des brouillons, jamais dans le dépôt.
 
 ## Les horaires
 
