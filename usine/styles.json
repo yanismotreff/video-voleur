@@ -1,0 +1,17 @@
+{
+ "roblox":       {"mode":"kit","ips":15,"aide":"petits personnages en blocs, histoires de copains, d'école, d'aventure"},
+ "sims":         {"mode":"kit","ips":15,"aide":"maison vue de haut façon jeu de 2004, vie quotidienne, catastrophes ménagères"},
+ "ps2":          {"mode":"kit","ips":15,"aide":"vieux jeu vidéo en 3D, poursuites, missions, ville la nuit"},
+ "vox":          {"mode":"kit","ips":15,"aide":"collage de papier sur un bureau, sujets expliqués, cartes, histoire vraie"},
+ "anthropic":    {"mode":"kit","ips":15,"aide":"film calme et contemplatif, un horizon fixe et des mondes qui changent"},
+ "low-poly":     {"mode":"page","ips":15,"aide":"3D des années 90, histoires émouvantes ou mystérieuses"},
+ "minecraft":    {"mode":"page","ips":15,"aide":"monde en cubes, constructions, aventures"},
+ "map-route":    {"mode":"page","ips":15,"aide":"ville en 3D et trajet qui se dessine, voyages, enquêtes, distances"},
+ "breakdown":    {"mode":"page","ips":15,"aide":"objet qui se démonte en 3D, comment ça marche"},
+ "kurzgesagt":   {"mode":"page","ips":30,"aide":"espace et sciences en dessin plat et coloré"},
+ "dan-koe":      {"mode":"page","ips":30,"aide":"traits blancs sur fond noir, réflexion, motivation"},
+ "graph":        {"mode":"page","ips":30,"aide":"une courbe et un grand chiffre, évolution, argent, records"},
+ "minimalistic-graphics": {"mode":"page","ips":30,"aide":"traits fins et point blanc, idées simples, progrès"},
+ "stick-figure": {"mode":"baton","ips":30,"aide":"bonshommes bâtons drôles, explications et histoires cartoon"},
+ "zach-3d-films":{"mode":"zach","ips":15,"dossier":"zach-d-films","aide":"personnages cartoon en 3D, « et si… ? », expériences, dangers"}
+}

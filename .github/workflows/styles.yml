@@ -1,0 +1,44 @@
+name: "5. Voir les styles"
+run-name: Voir les styles
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  liste:
+    name: Liste des styles
+    runs-on: ubuntu-24.04
+    outputs: { styles: "${{ steps.l.outputs.styles }}" }
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - id: l
+        run: echo "styles=$(jq -c keys usine/styles.json)" >> "$GITHUB_OUTPUT"
+  style:
+    name: ${{ matrix.style }}
+    needs: liste
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy: { fail-fast: false, matrix: { style: "${{ fromJSON(needs.liste.outputs.styles) }}" } }
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: bash usine/installe.sh
+      - run: node usine/rendu.mjs --demo "${{ matrix.style }}"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: "style-${{ matrix.style }}", path: "demo-*.jpg", retention-days: 7 }
+  planche:
+    name: Une image avec tous les styles
+    needs: style
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-montserrat
+      - uses: actions/download-artifact@v8
+        with: { path: d, merge-multiple: true }
+      - run: |
+          i=0; mkdir p; for f in d/demo-*.jpg; do n=$(basename "$f" .jpg); ffmpeg -nostdin -v error -y -i "$f" -vf "scale=900:320,pad=900:370:0:50:white,drawtext=font=Montserrat:text='${n#demo-}':x=12:y=8:fontsize=32" -frames:v 1 "$(printf 'p/%02d.png' $i)"; i=$((i+1)); done
+          ffmpeg -nostdin -v error -y -framerate 1 -i p/%02d.png -vf "tile=2x$(( (i+1)/2 ))" -frames:v 1 styles.jpg
+      - uses: actions/upload-artifact@v7
+        with: { name: tous-les-styles, path: styles.jpg, retention-days: 30 }

@@ -1,0 +1,10 @@
+// Écrit les sous-titres (et le vote 1 / 2) d'une scène, calés sur la voix.
+import fs from 'node:fs';
+const h = (t) => { const c = Math.max(0, Math.round(t * 100)); return `${Math.floor(c / 360000)}:${String(Math.floor(c / 6000) % 60).padStart(2, '0')}:${String(Math.floor(c / 100) % 60).padStart(2, '0')}.${String(c % 100).padStart(2, '0')}`; }, net = (s) => String(s).replace(/[{}\\\n]/g, ' ').trim();
+export function sousTitres(fichier, T, vote) {                        // T : la scène dans temps.json
+  const L = []; for (const p of T.phrases) { let g = null; for (const [a, b, m] of p.mots) { if (g && g.n < 3 && (g.x + ' ' + m).length <= 16 && !/[.!?…,:;]$/.test(g.x)) { g.x += ' ' + m; g.b = b; g.n++; } else L.push(g = { a, b, x: m, n: 1 }); } }
+  L.forEach((g, i) => { const s = L[i + 1]; g.b = s ? (s.a - g.b < .6 ? s.a : g.b + .25) : T.fin; });
+  const S = (n, taille, coul, bord) => `Style: ${n},Montserrat ExtraBold,${taille},${coul},${coul},&H00201A1B,&H80000000,-1,0,0,0,100,100,0,0,1,${bord},2,5,40,40,40,1`, E = L.map((g) => `Dialogue: 1,${h(g.a)},${h(g.b)},T,,0,0,0,,{\\pos(540,1400)\\fscx86\\fscy86\\t(0,90,\\fscx100\\fscy100)}${net(g.x)}`);
+  if (vote) { const t0 = (T.phrases.at(-2) || T.phrases.at(-1)).t0; for (const [x, n, m, s] of [[270, '1', vote.un, 'UN'], [810, '2', vote.deux, 'DEUX']]) E.push(`Dialogue: 2,${h(t0)},${h(T.fin)},${s},,0,0,0,,{\\pos(${x},400)}${n}`, `Dialogue: 2,${h(t0)},${h(T.fin)},M,,0,0,0,,{\\pos(${x},560)}${net(m)}`); }
+  fs.writeFileSync(fichier, `[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n${S('T', 92, '&H00FFFFFF', 9)}\n${S('UN', 260, '&H0033D6FF', 14)}\n${S('DEUX', 260, '&H00FFC25A', 14)}\n${S('M', 58, '&H00FFFFFF', 7)}\n\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n${E.join('\n')}\n`);
+}
