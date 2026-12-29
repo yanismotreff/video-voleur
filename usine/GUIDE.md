@@ -8,6 +8,7 @@ Dans ce dossier :
 ## Ce que tu écris, dans `scenes/`
 - `scenes.js` : `window.buildEpisode = (world, S) => { … }` avec une scène par identifiant `s1`, `s2`…
 - `commun.js` : les personnages et décors qui reviennent (looks, fonctions de dessin), chargé avant `scenes.js`. S'il existe déjà, il vient de la partie précédente : garde les personnages identiques, ajoute seulement ce qui manque.
+- Le son : la voix doit toujours rester claire. 25 bruitages au plus dans toute la vidéo, seulement sur les moments importants, jamais deux en même temps, et une musique calme qui change peu (8 ambiances au plus).
 - `son.json` : `{"score": […], "sfx": […], "amb": […], "no_whoosh": […]}` au format de `short.json` (engine-api.md).
 
 Rien d'autre n'est gardé. La page charge déjà `toon.js`, `fx.js` et `core.js`.

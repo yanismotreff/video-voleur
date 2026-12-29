@@ -6,6 +6,7 @@ on:
     inputs:
       histoire: { description: "Numéro de l'histoire", required: true, type: string, default: "001" }
       partie: { description: "Partie", required: true, type: choice, default: "2", options: ["1", "2", "3"] }
+      quoi: { description: "Que faire ?", required: true, type: choice, default: "la vidéo entière", options: ["la vidéo entière", "le son seulement"] }
 permissions: { contents: write }   # nécessaire pour lire et créer des brouillons
 concurrency: { group: ma-voix, cancel-in-progress: false }
 jobs:
@@ -43,11 +44,22 @@ jobs:
         run: |
           rm -f "$D"/voix*.mp3 "$D/temps.json"
           MA_VOIX="$RUNNER_TEMP/voix/voix.wav" python usine/voix.py "$D" clonee
+      - name: Le son seulement
+        if: inputs.quoi == 'le son seulement'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          /usr/bin/python3 usine/cartoon.py reperes "$D" > /dev/null; mkdir "$RUNNER_TEMP/fini"
+          ffmpeg -nostdin -v error -y -i "/tmp/cartoon/$ID/p$K/episodes/ep/audio/mix.wav" -b:a 160k "$RUNNER_TEMP/fini/essai-son.mp3"
+          if [ "$(gh release view essai-son --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then gh release delete essai-son --yes; fi
+          gh release create essai-son --draft --title "Essai du son" --notes "Brouillon privé." "$RUNNER_TEMP/fini/essai-son.mp3" > /dev/null
+          [ "$(gh release view essai-son --json isDraft --jq .isDraft)" = true ]
       - name: Musique, bruitages et images
+        if: inputs.quoi != 'le son seulement'
         run: |
           mkdir "$RUNNER_TEMP/fini"; /usr/bin/python3 usine/cartoon.py planche "$D" "$RUNNER_TEMP/fini/planche.png"
           /usr/bin/python3 usine/cartoon.py video "$D" "$RUNNER_TEMP/fini/video.mp4"
       - name: Ranger la vidéo dans un brouillon
+        if: inputs.quoi != 'le son seulement'
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           jq -r '"**Légende :** \(.legende)\n\n**Hashtags :** \(.hashtags)\n\n**Commentaire à épingler :** \(.epingle)"' "$D/histoire.json" > "$RUNNER_TEMP/notes.md"
