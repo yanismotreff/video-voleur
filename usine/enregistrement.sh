@@ -14,4 +14,5 @@ if [ "$B" = ma-voix2 ]; then
   [ "$(sha256sum "$F" | cut -d' ' -f1)" = "$VERIFIE" ] || { echo "::error::Le fichier de « ma-voix2 » a changé et n'a pas été vérifié. Remets l'ancien, ou demande la vérification du nouveau."; exit 1; }
   N="highpass=f=70,afftdn=nr=12:nf=-35:tn=1,loudnorm=I=-18:TP=-2"
 fi
-ffmpeg -nostdin -v error -y -i "$F" -vn -t 30 -ac 1 -ar 24000 -af "$N" -ar 24000 -c:a pcm_s16le "$V/voix.wav"; rm -rf "$V/brut"
+H=24000; if [ -n "${SANS_FILTRE:-}" ]; then N=anull; H=48000; fi
+ffmpeg -nostdin -v error -y -i "$F" -vn -t 30 -ac 1 -af "$N" -ar "$H" -c:a pcm_s16le "$V/voix.wav"; rm -rf "$V/brut"

@@ -1,0 +1,37 @@
+# Dépôt public : la voix ne quitte jamais cette machine, sauf vers la release BROUILLON « test-voix ». Ni artefact, ni cache, ni commit.
+name: "Démo son de studio"
+run-name: Démo son de studio
+on: { workflow_dispatch: {} }
+permissions: { contents: write }   # nécessaire pour lire et créer des brouillons
+concurrency: { group: studio-voix, cancel-in-progress: false }
+jobs:
+  studio:
+    name: Nettoyer, copier, finir
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - name: Installer les outils
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null
+          pip install -q --no-cache-dir pocket-tts==4.0.1 'tokenizers<1' faster-whisper librosa soundfile praat-parselmouth nara-wpe --extra-index-url https://download.pytorch.org/whl/cpu
+          curl -sSfL -o "$RUNNER_TEMP/deep-filter" https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/deep-filter-0.5.6-x86_64-unknown-linux-musl; chmod +x "$RUNNER_TEMP/deep-filter"
+      - name: Récupérer l'enregistrement
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          umask 077; V="$RUNNER_TEMP/voix"; SANS_FILTRE=1 bash usine/enregistrement.sh ma-voix2
+          gh release download test-voix -p demo-ma-voix2.mp3 --dir "$V" > /dev/null
+      - name: Nettoyer, copier la voix et finir le son
+        env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
+        run: V="$RUNNER_TEMP/voix"; python usine/studio_voix.py "$V/voix.wav" "$RUNNER_TEMP/deep-filter" "$V/travail" "$V/mp3" "$V/demo-ma-voix2.mp3"
+      - name: Ranger les MP3 dans le brouillon « test-voix »
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          [ "$(ls "$RUNNER_TEMP"/voix/mp3/*.mp3 | wc -l)" = 2 ] && [ "$(gh release view test-voix --json isDraft --jq .isDraft)" = true ]
+          gh release upload test-voix "$RUNNER_TEMP"/voix/mp3/*.mp3 --clobber > /dev/null
+      - name: Effacer la voix de la machine
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/voix"
