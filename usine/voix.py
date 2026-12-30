@@ -4,7 +4,7 @@ import base64, json, os, re, subprocess, sys, urllib.error, urllib.request
 from pathlib import Path
 import numpy as np
 E = Path(sys.argv[1]).resolve(); mode = sys.argv[2] if len(sys.argv) > 2 else 'elevenlabs'; H = json.loads((E/'histoire.json').read_text()); SR = 44100; API = 'https://api.elevenlabs.io/v1'
-VITESSE, PAUSE = .86, .45                                                         # ma voix : un peu ralentie, avec une vraie pause entre les phrases
+VITESSE, PAUSE = .88, .45                                                         # ma voix : un peu ralentie, avec une vraie pause entre les phrases
 def stop(m): print(f'::error::{m}'); sys.exit(1)
 def mots(txt):                                                                    # les signes seuls (« ? ! : ») restent collés au mot voisin
     L = []; av = ''

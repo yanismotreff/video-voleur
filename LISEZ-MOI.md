@@ -16,7 +16,7 @@ Deux secrets sont nécessaires (Settings, Secrets and variables, Actions) : `CLA
 
 ## Ta voix
 
-Ton enregistrement est dans la release brouillon « Ma-voix2 » (l'ancien est dans « Ma-voix »). Ne les publie jamais. Si tu changes le fichier, il doit être vérifié avant que les vidéos puissent l'utiliser. Ta voix et les vidéos vont seulement dans des brouillons, jamais dans le dépôt.
+Ton enregistrement est dans la release brouillon « Ma-voix » (un essai plus vivant est dans « Ma-voix2 »). Ne les publie jamais. Si tu changes celui de « Ma-voix2 », il doit être vérifié avant que les vidéos puissent l'utiliser. Ta voix et les vidéos vont seulement dans des brouillons, jamais dans le dépôt.
 
 ## Les horaires (heure de Paris)
 

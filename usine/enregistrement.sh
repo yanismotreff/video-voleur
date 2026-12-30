@@ -1,8 +1,8 @@
 #!/bin/bash
 # Récupère mon enregistrement et le met en wav hors du dépôt : $RUNNER_TEMP/voix/voix.wav
-#   bash usine/enregistrement.sh [ma-voix2|ma-voix]     (releases BROUILLON ; les vidéos utilisent ma-voix2)
+#   bash usine/enregistrement.sh [ma-voix2|ma-voix]     (releases BROUILLON ; les vidéos utilisent ma-voix, tant que ma-voix2 n'est pas choisie)
 # ma-voix2 : seul le fichier vérifié est accepté (empreinte ci-dessous). Pour en changer : lancer « Démo avec ma-voix2 », puis mettre la nouvelle empreinte ici.
-set -euo pipefail; umask 077; B="${1:-ma-voix2}"; V="$RUNNER_TEMP/voix"; mkdir -p "$V/brut"
+set -euo pipefail; umask 077; B="${1:-ma-voix}"; V="$RUNNER_TEMP/voix"; mkdir -p "$V/brut"
 VERIFIE=bf69a22d2f449e5dcf71492e931114f7317c8df81b5df021c5e5672d731b6c09
 T=$(gh release list --limit 100 --json tagName,name,isDraft --jq "[.[]|select(.isDraft and ((.tagName|ascii_downcase)==\"$B\" or (.name|ascii_downcase)==\"$B\"))][0].tagName // \"\"")
 [ -n "$T" ] || { echo "::error::Aucun brouillon « $B » trouvé."; exit 1; }
