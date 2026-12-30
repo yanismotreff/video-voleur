@@ -1,0 +1,476 @@
+{
+ "titre": "La montagne à un euro",
+ "heros": "Gaspard",
+ "resume": "Gaspard lave les assiettes dans un hôtel de montagne et n'a que douze euros. Il donne sa soupe à une vieille chèvre perdue, et son patron, l'homme au manteau rouge, le renvoie. Pour faire rire ses clients, le patron lui vend sa montagne gelée pour un euro, avec une règle écrite sur un papier : Gaspard doit y dormir chaque nuit jusqu'au printemps, sinon il perd tout. Une nuit de tempête, Gaspard suit la chèvre dans la neige et découvre une grotte avec un lac d'eau chaude. Les gens paient pour s'y baigner, et il gagne cinq mille euros. Jaloux, l'homme au manteau rouge enlève la chèvre la dernière nuit de l'hiver. Gaspard donne tout son argent pour la sauver, mais il se retrouve enfermé dans la cave de l'hôtel, obligé d'y dormir. Au matin, l'homme croit avoir gagné, mais il a écrit lui-même « toute la montagne, de haut en bas », et son hôtel est construit dessus. Gaspard a donc bien dormi sur sa montagne : il récupère son argent, achète l'hôtel vide pour un euro et devient millionnaire grâce à ses bains chauds. Il loge gratuitement les gens sans maison, l'ancien patron lave les assiettes, et la chèvre dort sur le manteau rouge.",
+ "ressort": "La richesse vient d'un lac d'eau chaude trouvé par une chèvre dans une montagne achetée un euro ; le retournement : le méchant enferme le héros dans son hôtel pour lui faire perdre la montagne, mais l'hôtel est lui-même construit sur cette montagne.",
+ "personnages": "GASPARD : homme de quarante-cinq ans, très grand, large et rond comme un ours, grosse barbe rousse, joues roses, petits yeux doux, bonnet jaune vif à pompon, salopette bleue rapiécée au genou, gros pull vert, bottes marron. Il garde toujours son bonnet jaune, même riche.\nLA VIEILLE CHÈVRE : petite, blanche, poil ébouriffé, barbiche grise, corne gauche cassée, grands yeux malins, clochette dorée au cou qui tinte à chaque pas.\nL'HOMME AU MANTEAU ROUGE : soixante ans, grand et très maigre, long nez pointu, fine moustache noire, cheveux gris plaqués, long manteau rouge vif à col de fourrure blanche, gants noirs, chaussures vernies. À la toute fin, il porte un tablier blanc à la place du manteau.\nLE PAPIER : grande feuille jaunie avec un cachet de cire rouge, toujours identique.\nFIGURANTS : clients de l'hôtel et baigneurs, silhouettes simples et muettes.\nDÉCOR À RESPECTER : le grand hôtel est accroché au bas de la pente, sur le rocher de la montagne, dans tous les plans larges.",
+ "argent_depart": 12,
+ "parties": [
+  {
+   "scenes": [
+    {
+     "plans": [
+      {
+       "dit": "Cet homme achète une montagne un euro, et une chèvre le rend millionnaire.",
+       "cap": "Cet homme achète une montagne *un euro*, et une chèvre le rend *millionnaire*.",
+       "image": "Plan large en contre-plongée : Gaspard, bras ouverts, devant une immense montagne enneigée, une pièce brillante dans la main. La chèvre pose fièrement à côté de lui. Bruitages : pièce qui tinte, bêlement.",
+       "argent": 12
+      },
+      {
+       "dit": "Il s'appelle Gaspard, et il n'a que douze euros.",
+       "cap": "Il s'appelle *Gaspard*, et il n'a que *douze euros*.",
+       "image": "Gros plan sur la grosse main de Gaspard qui compte quelques pièces, son visage inquiet derrière. Bruitage : petites pièces.",
+       "argent": 12
+      },
+      {
+       "dit": "Il lave les assiettes dans un grand hôtel de montagne.",
+       "cap": "Il *lave les assiettes* dans un grand hôtel de montagne.",
+       "image": "Cuisine de l'hôtel : Gaspard, trop grand pour l'évier, disparaît derrière une pile géante d'assiettes sales. Par la fenêtre, la pente enneigée. Bruitages : eau, vaisselle.",
+       "argent": 12
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Un soir d'hiver, une vieille chèvre perdue tremble devant la porte.",
+       "cap": "Un soir d'hiver, une *vieille chèvre perdue* tremble devant la porte.",
+       "image": "Porte arrière de l'hôtel, nuit et neige : la chèvre tremble, de la neige sur la tête, les yeux suppliants. Bruitages : vent, clochette, dents qui claquent.",
+       "argent": 12
+      },
+      {
+       "dit": "Gaspard a pitié, alors il lui donne sa soupe.",
+       "cap": "Gaspard a pitié, alors il lui donne *sa soupe*.",
+       "image": "Gaspard à genoux sur le seuil tend son bol fumant à la chèvre, qui boit goulûment. Sourire tendre. Bruitage : lapements.",
+       "argent": 12
+      },
+      {
+       "dit": "Mais son patron, l'homme au manteau rouge, a tout vu.",
+       "cap": "Mais son patron, *l'homme au manteau rouge*, a tout vu.",
+       "image": "L'ombre maigre de l'homme au manteau rouge s'étire sur le mur, puis il apparaît, sourcils froncés, bras croisés. Bruitage : note grave.",
+       "argent": 12
+      },
+      {
+       "dit": "Furieux, il renvoie Gaspard tout de suite.",
+       "cap": "Furieux, il *renvoie Gaspard* tout de suite.",
+       "image": "L'homme au manteau rouge pointe la sortie du doigt, visage rouge de colère. Gaspard baisse la tête, son torchon à la main. Bruitage : porte qui claque.",
+       "argent": 12
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Puis il veut faire rire ses clients.",
+       "cap": "Puis il veut *faire rire* ses clients.",
+       "image": "Grand salon de l'hôtel : l'homme au manteau rouge pose un bras sur l'épaule de Gaspard et fait un clin d'œil aux clients attablés. Sourire méchant.",
+       "argent": 12
+      },
+      {
+       "dit": "Il dit : « Je te vends ma montagne gelée pour un euro ! »",
+       "cap": "Il dit : « Je te vends *ma montagne gelée* pour *un euro* ! »",
+       "image": "L'homme au manteau rouge montre par la grande fenêtre la montagne blanche et vide. Les clients éclatent de rire derrière lui. Bruitage : rires.",
+       "argent": 12
+      },
+      {
+       "dit": "Mais il y a une règle, écrite sur un papier.",
+       "cap": "Mais il y a *une règle*, écrite sur un papier.",
+       "image": "Très gros plan : le papier jauni au cachet rouge est posé d'un coup sec sur la table. Bruitage : coup sourd.",
+       "argent": 12
+      },
+      {
+       "dit": "Gaspard doit dormir sur la montagne chaque nuit, jusqu'au printemps.",
+       "cap": "Gaspard doit dormir sur la montagne *chaque nuit*, jusqu'au printemps.",
+       "image": "Vignette imaginée : Gaspard couché en boule dans la neige sous une lune, avec un calendrier dont les pages s'envolent jusqu'à une fleur. Bruitage : pages.",
+       "argent": 12
+      },
+      {
+       "dit": "S'il dort ailleurs une seule nuit, il perd tout.",
+       "cap": "S'il dort ailleurs *une seule nuit*, il *perd tout*.",
+       "image": "Vignette imaginée : Gaspard dort dans un lit douillet et la montagne disparaît derrière lui dans un nuage de fumée. Bruitage : pouf.",
+       "argent": 12
+      },
+      {
+       "dit": "En riant, l'homme écrit : « Toute la montagne, de haut en bas. »",
+       "cap": "En riant, l'homme écrit : « *Toute la montagne*, de haut en bas. »",
+       "image": "Gros plan sur la main gantée de noir qui écrit à la plume sur le papier, le visage hilare de l'homme au-dessus. Bruitages : plume qui gratte, ricanement.",
+       "argent": 12
+      },
+      {
+       "dit": "Gaspard n'a nulle part où dormir, alors il signe et paie.",
+       "cap": "Gaspard n'a *nulle part où dormir*, alors il *signe* et paie.",
+       "image": "Gaspard, sérieux et digne, pose une pièce sur la table et prend le papier contre son cœur. La chèvre regarde sous la nappe. Bruitage : pièce.",
+       "argent": 11
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Il achète du pain et du foin avec ses derniers euros.",
+       "cap": "Il achète du pain et du foin avec ses *derniers euros*.",
+       "image": "Gaspard porte un gros pain sous un bras et une botte de foin sous l'autre. Sa poche retournée est vide. La chèvre mâchonne déjà le foin.",
+       "argent": 0
+      },
+      {
+       "dit": "Puis il s'installe dans une cabane avec la chèvre.",
+       "cap": "Puis il s'installe dans *une cabane* avec la chèvre.",
+       "image": "Plan large : minuscule cabane tordue en haut de la montagne. Gaspard et la chèvre entrent. Tout en bas de la même pente, l'hôtel illuminé. Bruitages : vent, porte qui grince.",
+       "argent": 0
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Une nuit, la tempête éteint son feu.",
+       "cap": "Une nuit, *la tempête* éteint son feu.",
+       "image": "Intérieur de la cabane : la porte s'ouvre d'un coup, la neige s'engouffre et le feu meurt. Tout devient bleu. Bruitages : rafale, sifflement du feu.",
+       "argent": 0
+      },
+      {
+       "dit": "Gaspard peut mourir de froid, mais partir, c'est tout perdre.",
+       "cap": "Gaspard peut *mourir de froid*, mais partir, c'est *tout perdre*.",
+       "image": "Gros plan sur Gaspard, barbe pleine de givre, qui serre le papier dans ses mains tremblantes. Bruitage : battements de cœur.",
+       "argent": 0
+      },
+      {
+       "dit": "Soudain, la chèvre s'enfuit toute seule dans la neige.",
+       "cap": "Soudain, *la chèvre s'enfuit* toute seule dans la neige.",
+       "image": "La chèvre bondit par la porte ouverte et disparaît dans le blanc. Gaspard tend le bras, bouche ouverte. Bruitage : clochette qui s'éloigne.",
+       "argent": 0
+      },
+      {
+       "dit": "Gaspard a peur pour elle, alors il la suit.",
+       "cap": "Gaspard *a peur pour elle*, alors il la suit.",
+       "image": "Gaspard avance courbé contre le vent, de la neige jusqu'aux genoux, une lanterne à la main, suivant des petites traces de sabots. Bruitages : blizzard, pas dans la neige.",
+       "argent": 0
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Elle entre dans un trou, entre les rochers.",
+       "cap": "Elle entre dans *un trou*, entre les rochers.",
+       "image": "La queue blanche de la chèvre disparaît dans une ouverture noire entre deux rochers. Un peu de vapeur en sort. Bruitage : clochette en écho.",
+       "argent": 0
+      },
+      {
+       "dit": "Dans la grotte, il y a un lac d'eau chaude !",
+       "cap": "Dans la grotte, il y a *un lac d'eau chaude* !",
+       "image": "Révélation en plan large : grotte dorée, lac turquoise fumant. La chèvre barbote, ravie. Gaspard, minuscule à l'entrée, laisse tomber sa lanterne. Bruitages : bulles, note magique.",
+       "argent": 0
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Gaspard est sauvé, et il a une idée.",
+       "cap": "Gaspard est *sauvé*, et il a *une idée*.",
+       "image": "Gaspard dans l'eau jusqu'au cou, bonnet jaune sur la tête, lève un doigt, les yeux brillants. La chèvre flotte à côté de lui. Bruitages : ploc, petite cloche.",
+       "argent": 0
+      },
+      {
+       "dit": "Il nettoie la grotte, et les gens paient pour s'y baigner.",
+       "cap": "Il nettoie la grotte, et *les gens paient* pour s'y baigner.",
+       "image": "Entrée de la grotte balayée et éclairée de lanternes. Une file de gens en serviette sourit. La chèvre tient un seau où tombent les pièces. Bruitages : pièces, rires.",
+       "argent": 300
+      },
+      {
+       "dit": "En un hiver, il gagne cinq mille euros.",
+       "cap": "En un hiver, il gagne *cinq mille euros*.",
+       "image": "Dans la cabane réparée, Gaspard ébahi regarde un gros bocal rempli d'argent. La chèvre a une pièce posée sur le nez. Bruitage : caisse enregistreuse.",
+       "argent": 5000
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Mais l'hôtel se vide, et l'homme au manteau rouge enrage.",
+       "cap": "Mais *l'hôtel se vide*, et l'homme au manteau rouge *enrage*.",
+       "image": "Salon de l'hôtel désert. L'homme au manteau rouge, seul, écrase son nez contre la vitre et regarde la file de baigneurs plus haut. Bruitages : horloge, grognement.",
+       "argent": 5000
+      },
+      {
+       "dit": "Il reste une seule nuit avant le printemps.",
+       "cap": "Il reste *une seule nuit* avant le printemps.",
+       "image": "Gros plan sur le calendrier de la cabane : toutes les cases sont barrées, sauf une. La main de Gaspard tient le crayon. Bruitage : tic-tac.",
+       "argent": 5000
+      },
+      {
+       "dit": "Ce soir-là, Gaspard rentre, et la chèvre a disparu.",
+       "cap": "Ce soir-là, Gaspard rentre, et *la chèvre a disparu*.",
+       "image": "Gaspard sur le seuil, un seau de foin à la main, fixe le petit lit de paille vide. Son sourire tombe. Bruitages : seau qui tombe, silence.",
+       "argent": 5000
+      },
+      {
+       "dit": "Sur la porte, un mot dit : « Ta chèvre est dans mon hôtel. »",
+       "cap": "Sur la porte, un mot dit : « *Ta chèvre* est dans mon hôtel. »",
+       "image": "Un petit mot cloué sur la porte, avec un fil de tissu rouge accroché au clou. Le visage de Gaspard se glace. Bruitage : note grave.",
+       "argent": 5000
+      },
+      {
+       "dit": "L'hôtel est loin, et s'il y va, il peut tout perdre.",
+       "cap": "L'hôtel est loin, et s'il y va, il peut *tout perdre*.",
+       "image": "Plan large de nuit : Gaspard, tout petit devant sa cabane, regarde l'hôtel éclairé tout en bas de la pente. Le papier bat dans sa main. Bruitage : vent.",
+       "argent": 5000
+      },
+      {
+       "dit": "Son choix va tout changer, dans la partie deux.",
+       "cap": "Son choix va *tout changer*, dans la *partie deux*.",
+       "image": "Très gros plan sur les yeux de Gaspard. Dans l'œil gauche se reflète la chèvre, dans l'œil droit la montagne. Coupure au noir. Bruitages : battement de cœur, clochette lointaine.",
+       "argent": 5000
+      }
+     ]
+    }
+   ],
+   "legende": "Il a tout risqué pour une montagne gelée que personne ne voulait. Et ce soir, il doit faire un choix terrible… Tu ferais quoi à sa place ?",
+   "hashtags": "#histoire #dessinanime #suspense #montagne #chevre",
+   "epingle": "La chèvre ou la montagne : toi, tu choisis quoi ? 🐐🏔️"
+  },
+  {
+   "scenes": [
+    {
+     "plans": [
+      {
+       "dit": "Pour sauver sa chèvre, Gaspard risque de perdre toute une montagne.",
+       "cap": "Pour *sauver sa chèvre*, Gaspard risque de *perdre toute une montagne*.",
+       "image": "Gaspard devant sa cabane, de nuit, le papier dans une main et la petite couverture de la chèvre dans l'autre. Visage déchiré. Bruitages : vent, battements de cœur.",
+       "argent": 5000
+      },
+      {
+       "dit": "Il doit encore y dormir une nuit, la dernière de l'hiver.",
+       "cap": "Il doit encore y dormir *une nuit*, la *dernière* de l'hiver.",
+       "image": "Gros plan sur le calendrier avec sa dernière case vide, éclairée par la lune. Bruitage : tic-tac.",
+       "argent": 5000
+      },
+      {
+       "dit": "Mais sans la chèvre, il serait mort de froid.",
+       "cap": "Mais *sans la chèvre*, il serait mort de froid.",
+       "image": "Souvenir aux couleurs dorées : dans la grotte, Gaspard et la chèvre collés l'un contre l'autre au bord de l'eau fumante. Bruitage : musique douce.",
+       "argent": 5000
+      },
+      {
+       "dit": "Alors il prend son argent et court vers l'hôtel.",
+       "cap": "Alors il prend *son argent* et *court* vers l'hôtel.",
+       "image": "Gaspard dévale la pente enneigée à grandes enjambées, un sac d'argent serré contre lui, son bonnet jaune au vent. L'hôtel est en bas de la même pente. Bruitages : pas rapides, souffle.",
+       "argent": 5000
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "L'homme au manteau rouge l'attend devant la porte.",
+       "cap": "*L'homme au manteau rouge* l'attend devant la porte.",
+       "image": "L'homme au manteau rouge appuyé contre la porte de l'hôtel, sourire en coin, fait tourner une grosse clé sur son doigt. Bruitage : clé qui tinte.",
+       "argent": 5000
+      },
+      {
+       "dit": "Il dit : « Donne tout ton argent, et je te la rends. »",
+       "cap": "Il dit : « Donne *tout ton argent*, et je te la rends. »",
+       "image": "Gros plan sur la main gantée de noir, tendue paume ouverte, le long nez pointu juste derrière. Bruitage : ricanement.",
+       "argent": 5000
+      },
+      {
+       "dit": "Gaspard n'hésite pas, il donne ses cinq mille euros.",
+       "cap": "Gaspard *n'hésite pas*, il donne ses *cinq mille euros*.",
+       "image": "Gaspard met le sac d'argent dans les bras de l'homme, qui plie sous le poids, surpris. Regard décidé de Gaspard. Bruitage : sac de pièces.",
+       "argent": 0
+      },
+      {
+       "dit": "L'homme lui montre alors l'escalier de la cave.",
+       "cap": "L'homme lui montre alors l'escalier de *la cave*.",
+       "image": "L'homme au manteau rouge désigne, avec une fausse politesse, un escalier sombre qui descend. Gaspard regarde en bas, méfiant. Bruitage : goutte d'eau en écho.",
+       "argent": 0
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "En bas, Gaspard entend une petite clochette.",
+       "cap": "En bas, Gaspard entend *une petite clochette*.",
+       "image": "Gaspard au milieu de l'escalier sombre, une main derrière l'oreille, plein d'espoir. Bruitage : clochette faible.",
+       "argent": 0
+      },
+      {
+       "dit": "C'est sa chèvre, attachée dans le noir !",
+       "cap": "C'est *sa chèvre*, attachée dans le noir !",
+       "image": "Un rayon de lumière éclaire la chèvre attachée à un tonneau, oreilles basses. Elle voit Gaspard et ses yeux s'illuminent. Bruitage : bêlement joyeux.",
+       "argent": 0
+      },
+      {
+       "dit": "Mais derrière lui, la porte se ferme à clé.",
+       "cap": "Mais derrière lui, *la porte se ferme à clé*.",
+       "image": "Gaspard, qui détache la chèvre, se retourne d'un coup. En haut des marches, la lumière rétrécit et disparaît. Bruitages : porte lourde, clé qui tourne.",
+       "argent": 0
+      },
+      {
+       "dit": "C'était un piège pour le faire dormir ici.",
+       "cap": "C'était *un piège* pour le faire dormir ici.",
+       "image": "De l'autre côté de la porte, l'homme au manteau rouge rit en silence, la clé dans une main et le sac d'argent dans l'autre. Bruitage : rire étouffé.",
+       "argent": 0
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Gaspard tape, crie et pousse, mais personne ne vient.",
+       "cap": "Gaspard tape, crie et pousse, mais *personne ne vient*.",
+       "image": "Gaspard pousse la grosse porte de toute son épaule, en sueur. La chèvre pousse aussi, la tête contre ses jambes. Bruitages : coups sourds.",
+       "argent": 0
+      },
+      {
+       "dit": "Soudain, la chèvre gratte le mur du fond.",
+       "cap": "Soudain, la chèvre *gratte le mur* du fond.",
+       "image": "La chèvre gratte du sabot un vieux mur plâtré. Un morceau de plâtre tombe et on aperçoit quelque chose de gris. Bruitages : grattement, chute de plâtre.",
+       "argent": 0
+      },
+      {
+       "dit": "Gaspard touche le mur, puis il relit son papier.",
+       "cap": "Gaspard *touche le mur*, puis il *relit son papier*.",
+       "image": "Gaspard, une main posée sur le mur, approche le papier jauni d'un rayon de lune qui passe par un soupirail. Ses sourcils se lèvent. Bruitage : papier déplié.",
+       "argent": 0
+      },
+      {
+       "dit": "Et là, dans le noir, il se met à sourire.",
+       "cap": "Et là, dans le noir, il se met à *sourire*.",
+       "image": "Presque tout est noir : on ne voit que les yeux et le grand sourire de Gaspard, et à côté les yeux de la chèvre. Bruitage : note mystérieuse.",
+       "argent": 0
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Au matin, l'homme ouvre la porte devant tous ses clients.",
+       "cap": "Au matin, l'homme *ouvre la porte* devant tous ses clients.",
+       "image": "La porte de la cave s'ouvre sur une lumière vive. L'homme au manteau rouge triomphe, quelques clients curieux derrière lui. Bruitages : clé, oiseaux du printemps.",
+       "argent": 0
+      },
+      {
+       "dit": "Il crie : « Tu as dormi ici, la montagne est à moi ! »",
+       "cap": "Il crie : « Tu as *dormi ici*, la montagne est *à moi* ! »",
+       "image": "Gros plan en contre-plongée : l'homme au manteau rouge, bouche immense, bras levés comme un champion. Bruitage : écho de sa voix.",
+       "argent": 0
+      },
+      {
+       "dit": "Gaspard sourit, et lui demande de lire le papier.",
+       "cap": "Gaspard *sourit*, et lui demande de lire *le papier*.",
+       "image": "Gaspard, très calme, du foin dans la barbe, tend le papier jauni. La chèvre sourit aussi. Bruitage : silence, une mouche.",
+       "argent": 0
+      },
+      {
+       "dit": "L'homme lit tout haut : « Toute la montagne, de haut en bas. »",
+       "cap": "L'homme lit tout haut : « *Toute la montagne*, de haut en *bas*. »",
+       "image": "L'homme au manteau rouge lit le papier d'un air moqueur, le doigt sur la ligne qu'il a écrite. Bruitage : papier froissé.",
+       "argent": 0
+      },
+      {
+       "dit": "Soudain, il devient tout blanc.",
+       "cap": "Soudain, il devient *tout blanc*.",
+       "image": "Très gros plan : son visage perd ses couleurs d'un coup, sa moustache tombe, une goutte de sueur coule. Bruitage : glissando descendant.",
+       "argent": 0
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Le mur de la cave, c'est le rocher de la montagne !",
+       "cap": "Le mur de la cave, c'est *le rocher de la montagne* !",
+       "image": "Gaspard arrache un grand morceau de plâtre : derrière, on voit le gros rocher gris de la montagne. Les clients ouvrent la bouche. Bruitages : plâtre qui tombe, oh collectif.",
+       "argent": 0
+      },
+      {
+       "dit": "L'hôtel est construit sur le bas de la montagne.",
+       "cap": "*L'hôtel* est construit *sur le bas de la montagne*.",
+       "image": "Vue en coupe très simple : la montagne entière d'une seule couleur, la cabane en haut, et l'hôtel posé en bas, sur la même montagne. Bruitage : zoom arrière.",
+       "argent": 0
+      },
+      {
+       "dit": "Donc Gaspard a bien dormi sur sa montagne.",
+       "cap": "Donc Gaspard a *bien dormi sur sa montagne*.",
+       "image": "Même vue en coupe : dans la cave, un petit Gaspard endormi contre sa chèvre, avec une grande coche verte qui s'affiche. Bruitages : ronflement, ding.",
+       "argent": 0
+      },
+      {
+       "dit": "Il a gagné, et le sol de l'hôtel est à lui !",
+       "cap": "Il a *gagné*, et le sol de l'hôtel est *à lui* !",
+       "image": "Gaspard lève la chèvre à bout de bras, les clients applaudissent. L'homme au manteau rouge regarde ses propres pieds avec horreur. Bruitages : applaudissements, bêlement.",
+       "argent": 0
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Les clients ont tout vu, et l'homme doit rendre l'argent.",
+       "cap": "Les clients ont tout vu, et l'homme doit *rendre l'argent*.",
+       "image": "Entouré de clients aux bras croisés, l'homme au manteau rouge, tête basse, rend le sac d'argent à Gaspard. Bruitage : sac de pièces.",
+       "argent": 5000
+      },
+      {
+       "dit": "Plus personne ne veut dormir chez un voleur de chèvre.",
+       "cap": "Plus personne ne veut dormir chez *un voleur de chèvre*.",
+       "image": "Les clients quittent l'hôtel avec leurs valises, nez en l'air. L'homme au manteau rouge reste seul sur les marches. Bruitages : valises qui roulent, vent.",
+       "argent": 5000
+      },
+      {
+       "dit": "Son hôtel vide ne vaut plus rien, alors Gaspard l'achète un euro.",
+       "cap": "Son hôtel vide *ne vaut plus rien*, alors Gaspard l'achète *un euro*.",
+       "image": "Même table et même cadrage que dans la première partie, rôles inversés : Gaspard pose une pièce, l'homme au manteau rouge, dépité, donne la clé. Bruitage : pièce qui tinte.",
+       "argent": 4999
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Un an plus tard, ses bains chauds sont célèbres partout.",
+       "cap": "Un an plus tard, ses *bains chauds* sont *célèbres* partout.",
+       "image": "Plan large : l'hôtel repeint de couleurs gaies, de grands bassins fumants sur la pente, des baigneurs heureux dans la neige. Bruitages : éclaboussures, rires.",
+       "argent": 900000
+      },
+      {
+       "dit": "Gaspard a maintenant deux millions d'euros.",
+       "cap": "Gaspard a maintenant *deux millions d'euros*.",
+       "image": "Gaspard, toujours en salopette et bonnet jaune, fait la planche dans un bassin, tout sourire, sous une pluie de confettis dorés. Bruitage : caisse enregistreuse.",
+       "argent": 2000000
+      },
+      {
+       "dit": "L'hiver, les gens sans maison y dorment gratuitement.",
+       "cap": "L'hiver, les gens *sans maison* y dorment *gratuitement*.",
+       "image": "Soir de neige : Gaspard ouvre la porte de l'hôtel et tend un bol de soupe fumante à une personne qui a froid, comme il l'avait fait pour la chèvre. Lumière chaude.",
+       "argent": 2000000
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Et l'homme au manteau rouge lave les assiettes.",
+       "cap": "Et l'homme au manteau rouge *lave les assiettes*.",
+       "image": "Même cuisine et même cadrage qu'au début : l'homme, en tablier blanc et sans son manteau, disparaît derrière une pile géante d'assiettes. Air boudeur. Bruitages : eau, assiette cassée.",
+       "argent": 2000000
+      },
+      {
+       "dit": "La vieille chèvre, elle, dort sur un beau manteau rouge.",
+       "cap": "La vieille chèvre, elle, dort sur *un beau manteau rouge*.",
+       "image": "Dernière image : au coin du feu, la chèvre ronfle, roulée en boule sur le manteau rouge à col blanc. Gaspard la caresse. Elle ouvre un œil et fait un clin d'œil. Bruitages : feu, clochette.",
+       "argent": 2000000
+      }
+     ]
+    }
+   ],
+   "legende": "Dernière nuit de l'hiver. Sa chèvre a disparu, et le piège est prêt. Regarde bien le papier… Tu avais deviné ?",
+   "hashtags": "#histoire #dessinanime #retournement #montagne #chevre",
+   "epingle": "Qui avait compris le secret du papier avant la fin ? 🐐"
+  }
+ ]
+}
