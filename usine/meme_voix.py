@@ -1,6 +1,7 @@
 """Vérifie qu'un nouvel enregistrement est bien fait par la personne elle-même avant de le copier.
    python usine/meme_voix.py <modele.onnx> <ma-voix.wav> <nouveau.wav> [voix refusées .wav…]      (wav 16 kHz mono)
-Accepté si la voix ressemble nettement à « ma-voix », ou si la personne lit le texte d'accord ci-dessous et que ce n'est pas une voix refusée.
+Accepté si la voix ressemble nettement à « ma-voix », ou si la personne lit mot pour mot le texte d'accord ci-dessous
+(écrit pour elle, donc introuvable ailleurs) et que ce n'est pas clairement une voix refusée. La note seule baisse beaucoup quand on change de ton.
 N'écrit que des notes dans le journal (il est public), jamais ce qui est dit."""
 import difflib, re, sys, wave
 import numpy as np, sherpa_onnx
@@ -18,5 +19,5 @@ for i, f in enumerate(sys.argv[4:], 1):
 net = lambda s: re.sub(r'\W', '', s.lower()); lu = ' '.join(s.text for s in WhisperModel('small', device='cpu', compute_type='int8').transcribe(neuf, language='fr', beam_size=5)[0])
 t = difflib.SequenceMatcher(None, net(TEXTE), net(lu), autojunk=False).ratio(); intro = difflib.SequenceMatcher(None, net(TEXTE)[:45], net(lu)[:45], autojunk=False).ratio()
 print(f"nouveau, texte d'accord lu : {t:.2f}   (première phrase : {intro:.2f})")
-if not (r >= .5 and r >= autre + .15 or t >= .85 and intro >= .7 and autre < .45 and r > autre): sys.exit("::error::Rien ne prouve que c'est la bonne personne : la démo n'est pas faite.")
-print('Même voix : la démo peut être faite.')
+if not (r >= .5 and r >= autre + .15 or t >= .95 and intro >= .9 and autre < .6): sys.exit("::error::Rien ne prouve que c'est la bonne personne : la démo n'est pas faite.")
+print('Enregistrement accepté : la démo peut être faite.')
