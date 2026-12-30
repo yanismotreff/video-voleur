@@ -28,10 +28,10 @@ jobs:
           gh release download "$T" --dir "$V/deux" > /dev/null; F=$(find "$V/deux" -type f | head -1)
           ffmpeg -nostdin -v error -y -i "$F" -vn -t 30 -ac 1 -ar 24000 -af "highpass=f=70,afftdn=nr=12:nf=-35:tn=1,loudnorm=I=-18:TP=-2" -c:a pcm_s16le "$V/voix2.wav"
           ffmpeg -nostdin -v error -y -i "$F" -vn -t 30 -ac 1 -ar 16000 "$V/neuf16.wav"; ffmpeg -nostdin -v error -y -i "$V/voix.wav" -ac 1 -ar 16000 "$V/moi16.wav"
-          U=$(gh release view voix-off --json body --jq .body 2>/dev/null | grep -oE 'https://github.com/user-attachments/assets/[a-f0-9-]+' | head -1 || true)
-          if [ -n "$U" ] && { curl -sSfL -o "$V/autre" "$U" || curl -sSfL -H "Authorization: Bearer $GH_TOKEN" -o "$V/autre" "$U"; }; then ffmpeg -nostdin -v error -y -i "$V/autre" -vn -ac 1 -ar 16000 "$V/autre16.wav"; else echo "voix-off non comparée"; fi
+          mkdir -p "$V/non"; gh release download comparaison-temporaire --dir "$V/non" > /dev/null 2>&1 || true
+          for f in "$V"/non/*.mp3; do [ ! -f "$f" ] || ffmpeg -nostdin -v error -y -i "$f" -ac 1 -ar 16000 "${f%.mp3}.wav"; done
       - name: Vérifier que c'est la même voix
-        run: cd "$RUNNER_TEMP/voix" && python "$GITHUB_WORKSPACE/usine/meme_voix.py" "$RUNNER_TEMP/empreinte.onnx" moi16.wav neuf16.wav $(ls autre16.wav 2>/dev/null || true)
+        run: cd "$RUNNER_TEMP/voix" && python "$GITHUB_WORKSPACE/usine/meme_voix.py" "$RUNNER_TEMP/empreinte.onnx" moi16.wav neuf16.wav $(ls non/*.wav 2>/dev/null || true)
       - name: Copier la voix et lire le texte
         env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
         run: python usine/demo_voix.py "$RUNNER_TEMP/voix/voix2.wav" "$RUNNER_TEMP/voix/mp3" && mv "$RUNNER_TEMP/voix/mp3/demo-3-vivant.mp3" "$RUNNER_TEMP/voix/demo-ma-voix2.mp3"
