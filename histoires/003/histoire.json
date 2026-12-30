@@ -1,0 +1,502 @@
+{
+ "titre": "Payé avec un arbre mort",
+ "heros": "Firmin",
+ "resume": "Firmin est un jardinier très pauvre, sur une île où il ne pleut presque jamais. L'homme au chapeau noir possède le seul puits et vend son eau très cher. Après trois mois de travail, il paye Firmin avec un petit arbre mort. Firmin le soigne, et l'arbre se met à pousser sans eau et à donner des pêches dorées. Firmin offre la première à sa petite voisine, vend de la confiture et laisse la petite garder les noyaux. Un pays très sec lui promet alors un million d'euros pour cent petits arbres, mais l'homme au chapeau noir coupe l'arbre et brûle les branches. Firmin, ruiné, va signer pour travailler toute sa vie chez lui, quand la petite voisine lui montre son secret : depuis un an, elle a planté tous les noyaux. Le village sauve les arbres et les porte au bateau, mais il n'y en a que quatre-vingt-dix-neuf. Le centième est le premier arbre, celui qu'on croyait mort, qui vient de repousser. Firmin partage le million avec la petite, devient très riche, et donne à l'homme ruiné un vrai salaire et un arbre bien vivant.",
+ "ressort": "La richesse vient d'un arbre donné pour mort qui pousse sans eau ; le retournement : l'arbre est détruit, mais la petite voisine à qui Firmin avait offert sa première pêche a planté tous les noyaux en secret, et le centième arbre qui manque est la souche du premier, qui repousse.",
+ "personnages": "FIRMIN : homme de 50 ans, très grand et très maigre, longs bras, dos un peu voûté, peau bronzée, grosse moustache rousse tombante, cheveux roux en bataille, grands yeux verts très doux. Chapeau de paille troué, salopette bleu délavé avec une pièce jaune au genou gauche, chemise blanche aux manches roulées, bottes en caoutchouc jaunes. Même tenue dans toute l'histoire, propre et sans trou à la toute fin.\nLA PETITE VOISINE : fille de 9 ans, petite, peau brune, deux grosses couettes noires frisées, une dent de devant manquante, grands yeux noisette. Robe orange toute simple jusqu'aux genoux, grande poche sur le ventre, sandales marron. Dix ans plus tard : jeune femme avec les mêmes couettes et une salopette orange.\nL'HOMME AU CHAPEAU NOIR : homme de 60 ans, petit et très large, ventre rond, peau pâle, joues rouges, petit bouc gris pointu, sourcils épais. Haut chapeau noir, gilet violet, chemise blanche, pantalon noir, grosse clé du puits en or autour du cou. À la fin : mêmes habits, mais usés et poussiéreux, sans la clé.\nL'ARBRE : petit tronc tordu en forme de S, facile à reconnaître. D'abord gris et sec, puis feuilles vert vif et pêches dorées brillantes.\nLES HABITANTS : simples silhouettes colorées en arrière-plan, sans rôle parlé.\nDÉCORS : île de sable ocre, mer turquoise, ciel jaune et chaud ; cabane en planches bleues de Firmin ; puits en pierre du méchant ; vieille école sans toit avec une cloche ; petit port.",
+ "argent_depart": 2,
+ "parties": [
+  {
+   "scenes": [
+    {
+     "plans": [
+      {
+       "dit": "Cet homme est payé avec un arbre mort, et cet arbre va le rendre millionnaire.",
+       "cap": "Cet homme est payé avec *un arbre mort*, et cet arbre va le rendre *millionnaire*.",
+       "image": "Gros plan : Firmin, bouche ouverte, reçoit dans les bras un petit arbre gris et tordu. Une feuille sèche tombe. Bruitage : choc sourd, craquement de bois.",
+       "argent": 2
+      },
+      {
+       "dit": "Il s'appelle Firmin, et il est jardinier sur une île très sèche.",
+       "cap": "Il s'appelle *Firmin*, et il est jardinier sur *une île très sèche*.",
+       "image": "Plan large : l'île de sable ocre sous un énorme soleil. Firmin, minuscule, marche avec sa pelle sur l'épaule. Bruitage : vent chaud, cigales.",
+       "argent": 2
+      },
+      {
+       "dit": "Dans sa poche, il n'a que deux euros.",
+       "cap": "Dans sa poche, il n'a que *deux euros*.",
+       "image": "Très gros plan : Firmin retourne la poche de sa salopette, une seule pièce tombe dans sa grande main. Moue gênée. Bruitage : tintement d'une pièce.",
+       "argent": 2
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Sur cette île, il ne pleut presque jamais.",
+       "cap": "Sur cette île, il ne pleut *presque jamais*.",
+       "image": "Vue au ras du sol : terre craquelée, un lézard tire la langue près d'un seau vide. Bruitage : craquement de terre, seau qui grince.",
+       "argent": 2
+      },
+      {
+       "dit": "Un seul homme a un puits : l'homme au chapeau noir.",
+       "cap": "*Un seul homme* a un puits : *l'homme au chapeau noir*.",
+       "image": "Contre-plongée : l'homme au chapeau noir, bras croisés devant son puits en pierre, la clé en or brille à son cou. Sourire méchant. Bruitage : note grave.",
+       "argent": 2
+      },
+      {
+       "dit": "Il vend son eau très cher à tout le village.",
+       "cap": "Il vend son eau *très cher* à tout le village.",
+       "image": "Plan moyen : il tend un tout petit verre d'eau d'une main et ramasse un tas de pièces de l'autre. File d'habitants fatigués derrière. Bruitage : pièces, goutte d'eau.",
+       "argent": 2
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Firmin travaille trois mois pour lui, sous le soleil.",
+       "cap": "Firmin travaille *trois mois* pour lui, sous le soleil.",
+       "image": "Plan large du jardin du méchant : Firmin pioche, en sueur. L'homme au chapeau noir boit, assis à l'ombre. Bruitage : coups de pioche, glaçons.",
+       "argent": 2
+      },
+      {
+       "dit": "Le dernier jour, l'homme lui jette un petit arbre tout sec.",
+       "cap": "Le dernier jour, l'homme lui jette *un petit arbre tout sec*.",
+       "image": "Plan moyen : Firmin tend la main pour son argent, le petit arbre gris vole vers lui. Yeux ronds de Firmin. Bruitage : sifflement, choc.",
+       "argent": 2
+      },
+      {
+       "dit": "Il dit : « Voilà ta paye ! »",
+       "cap": "Il dit : « *Voilà ta paye !* »",
+       "image": "Gros plan sur l'homme au chapeau noir qui rit très fort, le ventre qui tremble, le portail se ferme devant lui. Bruitage : gros rire, portail qui claque.",
+       "argent": 2
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Firmin est triste, mais il ne jette jamais une plante.",
+       "cap": "Firmin est triste, mais il *ne jette jamais* une plante.",
+       "image": "Plan de dos au coucher du soleil : Firmin rentre chez lui en serrant l'arbre contre lui comme un bébé. Bruitage : pas dans le sable, vent doux.",
+       "argent": 2
+      },
+      {
+       "dit": "Il plante l'arbre devant sa cabane, pour le sauver.",
+       "cap": "Il plante l'arbre devant sa cabane, *pour le sauver*.",
+       "image": "Plan moyen : à genoux devant la cabane bleue, Firmin tasse le sable autour du petit tronc en forme de S. Air concentré. Bruitage : terre tapotée.",
+       "argent": 2
+      },
+      {
+       "dit": "Chaque jour, il lui donne la moitié de son eau.",
+       "cap": "Chaque jour, il lui donne *la moitié de son eau*.",
+       "image": "Gros plan : Firmin, lèvres sèches, verse la moitié de son verre au pied de l'arbre et regarde ce qui reste. Bruitage : filet d'eau.",
+       "argent": 2
+      },
+      {
+       "dit": "Tout le village se moque de lui.",
+       "cap": "Tout le village *se moque de lui*.",
+       "image": "Plan large : des silhouettes d'habitants montrent l'arbre du doigt derrière la barrière. Firmin baisse son chapeau de paille sur ses yeux. Bruitage : rires.",
+       "argent": 2
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Un matin, une petite feuille verte sort du bois.",
+       "cap": "Un matin, *une petite feuille verte* sort du bois.",
+       "image": "Très gros plan : une feuille vert vif s'ouvre sur le bois gris, l'œil émerveillé de Firmin juste derrière. Bruitage : petit pop, clochette.",
+       "argent": 2
+      },
+      {
+       "dit": "Et bientôt, l'arbre grandit sans une goutte d'eau !",
+       "cap": "Et bientôt, l'arbre grandit *sans une goutte d'eau* !",
+       "image": "Plan large : l'arbre monte d'un coup au-dessus de la cabane, l'arrosoir vide est couché au sol. Firmin tombe assis de surprise. Bruitage : bois qui s'étire, feuilles.",
+       "argent": 2
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "L'été suivant, il porte des centaines de pêches dorées.",
+       "cap": "L'été suivant, il porte des centaines de *pêches dorées*.",
+       "image": "Contre-plongée : l'arbre couvert de pêches qui brillent comme des lampes, visage de Firmin éclairé en or. Bruitage : scintillement.",
+       "argent": 2
+      },
+      {
+       "dit": "Firmin offre la première à la petite voisine, qui a faim.",
+       "cap": "Firmin *offre la première* à la petite voisine, qui a faim.",
+       "image": "Plan moyen : Firmin, plié en deux, tend une pêche dorée à la fillette aux couettes. Elle croque, les yeux brillants. Bruitage : croc juteux.",
+       "argent": 2
+      },
+      {
+       "dit": "Avec les autres, il fait de la confiture et la vend.",
+       "cap": "Avec les autres, il fait *de la confiture* et la vend.",
+       "image": "Plan moyen : au marché, Firmin derrière une table de pots dorés, des mains tendent des pièces de tous côtés. Bruitage : pièces, foule joyeuse.",
+       "argent": 500
+      },
+      {
+       "dit": "À la fin de l'été, il a trois mille euros.",
+       "cap": "À la fin de l'été, il a *trois mille euros*.",
+       "image": "Gros plan : Firmin, dans sa cabane, regarde un bocal plein de billets, sa moustache se relève de joie. Bruitage : caisse, petit cri de joie.",
+       "argent": 3000
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "La petite voisine demande : « Je peux garder les noyaux ? »",
+       "cap": "La petite voisine demande : « Je peux *garder les noyaux* ? »",
+       "image": "Plan moyen : la fillette montre un grand panier de noyaux près de la marmite, sourire avec sa dent manquante. Bruitage : noyaux qui roulent.",
+       "argent": 3000
+      },
+      {
+       "dit": "Firmin dit oui, sans savoir pourquoi.",
+       "cap": "Firmin dit oui, *sans savoir pourquoi*.",
+       "image": "Plan large : la fillette part en courant, la poche pleine à craquer. Firmin se gratte la tête. Bruitage : noyaux qui s'entrechoquent, note mystérieuse.",
+       "argent": 3000
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Un an plus tard, une lettre arrive d'un pays très sec.",
+       "cap": "Un an plus tard, *une lettre* arrive d'un pays très sec.",
+       "image": "Gros plan : une grande enveloppe avec un soleil dessiné dessus, entre les doigts tremblants de Firmin. Bruitage : papier déchiré.",
+       "argent": 3000
+      },
+      {
+       "dit": "Ce pays veut cent petits arbres comme le sien.",
+       "cap": "Ce pays veut *cent petits arbres* comme le sien.",
+       "image": "Image imaginée dans une bulle : un désert immense où s'alignent des petits arbres verts au tronc en S. Firmin rêve en dessous. Bruitage : pops en série.",
+       "argent": 3000
+      },
+      {
+       "dit": "Un bateau viendra dans un mois, avec un million d'euros.",
+       "cap": "Un bateau viendra dans un mois, avec *un million d'euros*.",
+       "image": "Plan large dans une bulle : un bateau blanc avance sur la mer turquoise, un gros coffre doré sur le pont. Bruitage : corne de bateau.",
+       "argent": 3000
+      },
+      {
+       "dit": "S'il manque un seul arbre, Firmin n'aura rien.",
+       "cap": "S'il manque *un seul arbre*, Firmin n'aura *rien*.",
+       "image": "Très gros plan : Firmin avale sa salive, une goutte de sueur coule sur son nez, la lettre devant lui. Bruitage : battement de cœur.",
+       "argent": 3000
+      },
+      {
+       "dit": "Son idée est simple : planter cent branches de son arbre.",
+       "cap": "Son idée est simple : planter *cent branches* de son arbre.",
+       "image": "Plan moyen : Firmin caresse une branche et montre du doigt un petit dessin au mur, une branche dans un pot. Air malin. Bruitage : ding.",
+       "argent": 3000
+      },
+      {
+       "dit": "Il dépense presque tout pour acheter cent pots.",
+       "cap": "Il dépense *presque tout* pour acheter cent pots.",
+       "image": "Vue de haut : Firmin au milieu de rangées de pots en terre vides, il montre un seul billet de vingt euros. Bruitage : pots qui s'empilent, caisse.",
+       "argent": 20
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Mais l'homme au chapeau noir a peur.",
+       "cap": "Mais l'homme au chapeau noir *a peur*.",
+       "image": "Plan moyen de nuit : caché derrière la barrière, l'homme au chapeau noir regarde l'arbre et serre sa clé en or. Bruitage : musique sombre, dents qui grincent.",
+       "argent": 20
+      },
+      {
+       "dit": "Si les arbres poussent sans eau, qui achètera la sienne ?",
+       "cap": "Si les arbres poussent *sans eau*, qui achètera *la sienne* ?",
+       "image": "Image imaginée : son puits couvert de toiles d'araignée, sa caisse vide, il se tient les joues, affolé. Bruitage : vent creux, écho.",
+       "argent": 20
+      },
+      {
+       "dit": "La nuit, Firmin entend une scie devant sa cabane.",
+       "cap": "La nuit, Firmin entend *une scie* devant sa cabane.",
+       "image": "Gros plan dans le noir : Firmin se redresse dans son lit, yeux énormes. Une ombre avec un grand chapeau passe à la fenêtre. Bruitage : scie, craquement.",
+       "argent": 20
+      },
+      {
+       "dit": "Il court dehors, trop tard.",
+       "cap": "Il court dehors, *trop tard*.",
+       "image": "Plan large : la porte s'ouvre d'un coup, Firmin en bottes sur le seuil, lanterne à la main, traces de roues dans le sable. Bruitage : porte, souffle court.",
+       "argent": 20
+      },
+      {
+       "dit": "Son arbre à un million a disparu !",
+       "cap": "Son arbre *à un million* a *disparu* !",
+       "image": "Vue de haut : Firmin à genoux devant un petit bout de tronc coupé, sciure tout autour, sous la lune. Bruitage : gros coup de tambour, silence.",
+       "argent": 20
+      },
+      {
+       "dit": "La suite dans la partie deux.",
+       "cap": "La suite dans *la partie deux*.",
+       "image": "Gros plan : derrière le mur, la petite voisine a tout vu. Elle serre un noyau dans sa main sale de terre, regard décidé. Bruitage : note suspendue.",
+       "argent": 20
+      }
+     ]
+    }
+   ],
+   "legende": "On le paye avec un arbre mort. Tout le village rit. Mais Firmin ne jette jamais une plante… 🌱",
+   "hashtags": "#histoire #dessinanime #suspense #emotion #bd",
+   "epingle": "À votre avis, pourquoi la petite voisine garde-t-elle tous les noyaux ? 👀"
+  },
+  {
+   "scenes": [
+    {
+     "plans": [
+      {
+       "dit": "L'arbre à un million de Firmin a été coupé et volé cette nuit.",
+       "cap": "L'arbre *à un million* de Firmin a été *coupé et volé* cette nuit.",
+       "image": "Plan choc : une grande scie posée dans la sciure, Firmin derrière, les mains sur la tête, au lever du jour. Bruitage : coup de scie, tambour.",
+       "argent": 20
+      },
+      {
+       "dit": "Il ne reste qu'un petit bout de bois dans la terre.",
+       "cap": "Il ne reste qu'*un petit bout de bois* dans la terre.",
+       "image": "Très gros plan : le petit tronc coupé au ras du sable, une larme de Firmin tombe dessus. Bruitage : goutte.",
+       "argent": 20
+      },
+      {
+       "dit": "L'homme au chapeau noir a brûlé toutes les branches.",
+       "cap": "L'homme au chapeau noir a *brûlé toutes les branches*.",
+       "image": "Plan large : près du puits, l'homme au chapeau noir se frotte les mains devant un tas de cendres et une fumée noire. Bruitage : feu qui crépite, ricanement.",
+       "argent": 20
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Le bateau arrive dans sept jours, et il faut cent arbres.",
+       "cap": "Le bateau arrive dans *sept jours*, et il faut *cent arbres*.",
+       "image": "Plan moyen : Firmin devant ses cent pots vides, un calendrier au mur avec un bateau dessiné. Air perdu. Bruitage : tic-tac.",
+       "argent": 20
+      },
+      {
+       "dit": "Planter un noyau prendrait un an.",
+       "cap": "Planter un noyau prendrait *un an*.",
+       "image": "Gros plan : Firmin tient un vieux noyau entre deux doigts, secoue la tête et soupire. Bruitage : tic-tac plus fort, soupir.",
+       "argent": 20
+      },
+      {
+       "dit": "Alors Firmin veut réveiller le bout de bois.",
+       "cap": "Alors Firmin veut *réveiller* le bout de bois.",
+       "image": "Au ras du sol : Firmin couché à plat ventre, nez à nez avec le petit tronc, sourcils froncés, plein d'espoir. Bruitage : petite musique courageuse.",
+       "argent": 20
+      },
+      {
+       "dit": "Avec ses vingt derniers euros, il achète un seau d'eau.",
+       "cap": "Avec ses *vingt derniers euros*, il achète un seau d'eau.",
+       "image": "Plan moyen au puits : l'homme au chapeau noir arrache le billet et tend un seau à moitié plein, sourire cruel. Bruitage : billet froissé, eau.",
+       "argent": 0
+      },
+      {
+       "dit": "Il arrose, il attend, mais rien ne pousse.",
+       "cap": "Il arrose, il attend, mais *rien ne pousse*.",
+       "image": "Plan fixe : Firmin assis près du petit tronc, le soleil et la lune passent vite au-dessus de lui, son dos se courbe. Bruitage : cigales, puis silence.",
+       "argent": 0
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "La veille du bateau, l'homme au chapeau noir revient avec un papier.",
+       "cap": "*La veille du bateau*, l'homme au chapeau noir revient avec *un papier*.",
+       "image": "Contre-plongée : son ombre couvre Firmin assis dans le sable, il déroule un long papier. Bruitage : pas lourds, papier déroulé.",
+       "argent": 0
+      },
+      {
+       "dit": "Il dit : « Travaille pour moi toute ta vie. »",
+       "cap": "Il dit : « Travaille pour moi *toute ta vie*. »",
+       "image": "Gros plan sur l'homme au chapeau noir, sourire énorme, qui tend un stylo vers nous. Bruitage : note grave.",
+       "argent": 0
+      },
+      {
+       "dit": "Firmin n'a plus rien, alors il prend le stylo.",
+       "cap": "Firmin n'a *plus rien*, alors il *prend le stylo*.",
+       "image": "Très gros plan : la pointe du stylo tremble juste au-dessus du papier, le visage triste de Firmin en fond. Bruitage : cœur qui bat, grattement de plume.",
+       "argent": 0
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Soudain, la petite voisine lui attrape la main.",
+       "cap": "Soudain, la petite voisine *lui attrape la main*.",
+       "image": "Plan rapproché : la petite main de la fillette bloque le grand poignet de Firmin, le stylo tombe. Bruitage : tape sèche, stylo qui tombe.",
+       "argent": 0
+      },
+      {
+       "dit": "Ses doigts sont pleins de terre.",
+       "cap": "Ses doigts sont *pleins de terre*.",
+       "image": "Très gros plan : les doigts couverts de terre de la fillette, Firmin les regarde, sourcils levés. Bruitage : note mystérieuse.",
+       "argent": 0
+      },
+      {
+       "dit": "Elle l'emmène derrière le mur de la vieille école.",
+       "cap": "Elle l'emmène *derrière le mur* de la vieille école.",
+       "image": "Plan large au crépuscule : la fillette tire Firmin en courant vers une école sans toit, avec sa vieille cloche. Bruitage : pas rapides dans le sable.",
+       "argent": 0
+      },
+      {
+       "dit": "Firmin ouvre la porte et se met à pleurer.",
+       "cap": "Firmin ouvre la porte et *se met à pleurer*.",
+       "image": "Gros plan : visage de Firmin éclairé d'une lumière verte, larmes sur la moustache. On ne voit pas encore ce qu'il regarde. Bruitage : porte qui grince.",
+       "argent": 0
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Devant lui, il y a une forêt de petits arbres !",
+       "cap": "Devant lui, il y a *une forêt de petits arbres* !",
+       "image": "Plan très large : la cour de l'école remplie de petits arbres vert vif au tronc en S, lucioles partout. Bruitage : musique qui explose, feuilles.",
+       "argent": 0
+      },
+      {
+       "dit": "Depuis un an, elle plante tous les noyaux en secret.",
+       "cap": "Depuis un an, elle plante *tous les noyaux* en secret.",
+       "image": "Souvenir aux couleurs douces : la fillette, seule sous la lune, enfonce un noyau dans la terre avec son doigt. Bruitage : petits pops de terre.",
+       "argent": 0
+      },
+      {
+       "dit": "Elle dit : « Tu m'as donné ta première pêche. »",
+       "cap": "Elle dit : « Tu m'as donné *ta première pêche*. »",
+       "image": "Plan rapproché : la fillette lève les yeux vers Firmin, à genoux devant elle, sourire avec sa dent manquante. Bruitage : piano doux.",
+       "argent": 0
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Mais l'homme au chapeau noir les a suivis avec sa scie.",
+       "cap": "Mais l'homme au chapeau noir *les a suivis* avec *sa scie*.",
+       "image": "Contre-jour à la porte : silhouette au grand chapeau, la scie brille sous la lune. Firmin et la fillette se retournent. Bruitage : lame qui vibre.",
+       "argent": 0
+      },
+      {
+       "dit": "S'il coupe ces arbres, tout est perdu.",
+       "cap": "S'il coupe ces arbres, *tout est perdu*.",
+       "image": "Plan moyen : Firmin écarte ses longs bras devant les petits arbres, tremblant mais courageux, face à l'homme qui avance. Bruitage : tambours rapides.",
+       "argent": 0
+      },
+      {
+       "dit": "Vite, la petite voisine sonne la cloche de l'école.",
+       "cap": "Vite, la petite voisine *sonne la cloche* de l'école.",
+       "image": "Contre-plongée : la fillette, suspendue à la corde, fait balancer la vieille cloche. Bruitage : dong très fort, trois fois.",
+       "argent": 0
+      },
+      {
+       "dit": "Tout le village accourt, et l'homme s'enfuit.",
+       "cap": "*Tout le village accourt*, et l'homme s'enfuit.",
+       "image": "Plan large : des dizaines de lanternes entourent l'école, l'homme lâche sa scie et détale en tenant son chapeau. Bruitage : foule, scie qui tombe.",
+       "argent": 0
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Au matin, chaque habitant porte un arbre jusqu'au bateau.",
+       "cap": "Au matin, *chaque habitant* porte un arbre jusqu'au bateau.",
+       "image": "Plan large : longue file d'habitants sur la plage au lever du soleil, chacun avec un petit arbre en pot. Bateau blanc au port. Bruitage : musique de marche, mouettes.",
+       "argent": 0
+      },
+      {
+       "dit": "Firmin compte les arbres : quatre-vingt-dix-neuf.",
+       "cap": "Firmin compte les arbres : *quatre-vingt-dix-neuf*.",
+       "image": "Gros plan : Firmin compte sur ses doigts devant les arbres sur le pont, son sourire disparaît. Bruitage : musique qui s'arrête net.",
+       "argent": 0
+      },
+      {
+       "dit": "Il en manque un, et le bateau va partir !",
+       "cap": "Il en *manque un*, et le bateau *va partir* !",
+       "image": "Plan moyen : la cheminée du bateau fume, Firmin et la fillette se regardent, bouches ouvertes, près d'un pot vide. Bruitage : corne de bateau.",
+       "argent": 0
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Firmin court voir le petit bout de bois.",
+       "cap": "Firmin *court* voir le petit bout de bois.",
+       "image": "Plan de côté : Firmin court à grandes enjambées dans le sable, son chapeau de paille s'envole. Bruitage : bottes, souffle, tambours.",
+       "argent": 0
+      },
+      {
+       "dit": "Une petite branche verte a poussé dans la nuit !",
+       "cap": "*Une petite branche verte* a poussé dans la nuit !",
+       "image": "Très gros plan : une petite branche avec trois feuilles vertes sort du tronc coupé, un rayon de soleil dessus. Bruitage : pop, clochette du début.",
+       "argent": 0
+      },
+      {
+       "dit": "Il déterre l'arbre et le porte au bateau : cent !",
+       "cap": "Il déterre l'arbre et le porte au bateau : *cent !*",
+       "image": "Contre-plongée : Firmin, sur le pont, lève le centième pot vers le ciel, la fillette saute de joie. Bruitage : foule en joie, corne de bateau.",
+       "argent": 0
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Firmin reçoit enfin son million d'euros.",
+       "cap": "Firmin reçoit enfin *son million d'euros*.",
+       "image": "Plan moyen : un coffre s'ouvre devant Firmin, lumière dorée sur son visage, il tombe assis. Bruitage : coffre, pluie de pièces.",
+       "argent": 1000000
+      },
+      {
+       "dit": "Il en donne la moitié à la petite voisine.",
+       "cap": "Il en donne *la moitié* à la petite voisine.",
+       "image": "Plan rapproché : Firmin pousse une moitié du trésor vers la fillette, elle lui saute au cou. Bruitage : pièces qui glissent, rire d'enfant.",
+       "argent": 500000
+      },
+      {
+       "dit": "Ensemble, ils vendent leurs arbres dans tous les pays secs.",
+       "cap": "Ensemble, ils vendent leurs arbres dans *tous les pays secs*.",
+       "image": "Carte du monde dessinée : des petits arbres verts poussent partout sur les zones de sable, un bateau blanc passe. Bruitage : pops joyeux, vagues.",
+       "argent": 3000000
+      },
+      {
+       "dit": "Dix ans plus tard, Firmin a dix millions d'euros.",
+       "cap": "Dix ans plus tard, Firmin a *dix millions d'euros*.",
+       "image": "Plan large : l'île est devenue toute verte. Firmin, salopette neuve et quelques cheveux blancs, à côté de la voisine devenue jeune femme. Bruitage : oiseaux, grande musique.",
+       "argent": 10000000
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Un jour, l'homme au chapeau noir, ruiné, lui demande du travail.",
+       "cap": "Un jour, l'homme au chapeau noir, *ruiné*, lui demande *du travail*.",
+       "image": "Plan moyen : l'homme, gilet usé, sans sa clé en or, tient son chapeau poussiéreux contre lui et baisse les yeux devant Firmin. Bruitage : vent, violon triste.",
+       "argent": 10000000
+      },
+      {
+       "dit": "Firmin le paye avec de l'argent, et avec un arbre bien vivant.",
+       "cap": "Firmin le paye *avec de l'argent*, et avec un arbre *bien vivant*.",
+       "image": "Même cadrage que la première image, rôles inversés : l'homme reçoit dans les bras une enveloppe et un petit arbre vert avec une pêche dorée. Il pleure, Firmin sourit. Bruitage : clochette, note finale chaude.",
+       "argent": 9998000
+      }
+     ]
+    }
+   ],
+   "legende": "Son arbre à un million a disparu, et le bateau arrive. Firmin peut-il encore trouver cent arbres ? 🌳",
+   "hashtags": "#histoire #dessinanime #suspense #emotion #gentillesse #bd",
+   "epingle": "Et vous, auriez-vous donné du travail à l'homme au chapeau noir ? 🍑"
+  }
+ ]
+}
