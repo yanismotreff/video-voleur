@@ -27,4 +27,4 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}", R: "${{ inputs.reponse }}", N: "${{ steps.d.outputs.id }}" }
         run: |
           I=$(gh issue list --state open --json number,title --jq ".[]|select(.title==\"Histoire $N à lire\")|.number" | head -1); [ -z "$I" ] || gh issue close "$I" --comment "Réponse : $R"
-          case "$R" in oui*) gh workflow run fabriquer.yml;; *) gh workflow run histoire.yml;; esac
+          case "$R" in non*) gh workflow run histoire.yml;; esac      # oui : les horaires s'en chargent

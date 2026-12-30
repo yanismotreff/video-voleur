@@ -1,0 +1,43 @@
+# Heures de Paris. Chaque passage a un second passage de secours, qui ne fait rien si le premier a marché.
+name: "Horaires (automatique)"
+run-name: "Horaires ${{ github.event.schedule || inputs.essai }}"
+on:
+  schedule:
+    - { cron: "47 17 * * *", timezone: "Europe/Paris" }   # nouvelle histoire, à lire vers 18 h
+    - { cron: "47 18 * * *", timezone: "Europe/Paris" }   # secours
+    - { cron: "53 6 * * *", timezone: "Europe/Paris" }    # partie 1, prête à 10 h
+    - { cron: "53 7 * * *", timezone: "Europe/Paris" }    # secours
+    - { cron: "53 10 * * *", timezone: "Europe/Paris" }   # partie 2, prête à 14 h
+    - { cron: "53 11 * * *", timezone: "Europe/Paris" }   # secours
+  workflow_dispatch:
+    inputs:
+      essai: { description: "Essai : dit ce qui serait lancé, sans rien lancer", required: true, type: choice, default: "partie 1", options: ["histoire", "partie 1", "partie 2"] }
+permissions: { contents: read, actions: write, issues: write }
+concurrency: { group: horaires, cancel-in-progress: false }
+jobs:
+  lancer:
+    name: Lancer ce qui est prévu
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main, persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, package-manager-cache: false }
+      - name: Lancer
+        env: { GH_TOKEN: "${{ github.token }}", H: "${{ github.event.schedule }}", ESSAI: "${{ inputs.essai }}", REPO: "${{ github.repository }}", MOI: "${{ github.repository_owner }}" }
+        run: |
+          fais() { if [ -n "$ESSAI" ]; then echo "ESSAI, je lancerais : $*"; else "$@"; fi; }
+          case "$H$ESSAI" in "47 "*|histoire) fais gh workflow run histoire.yml; exit 0;; "53 6 "*|"53 7 "*|"partie 1") C=1;; *) C=2;; esac
+          CRENEAU=$C GITHUB_OUTPUT=/tmp/etat node usine/jour.mjs etat
+          if grep -qx go=true /tmp/etat; then fais gh workflow run fabriquer.yml -f creneau=$C; exit 0; fi
+          [ "$C" = 1 ] || exit 0
+          # rien n'est accepté : prévenir une seule fois par jour, et ne rien fabriquer
+          J=$(TZ=Europe/Paris date +%d/%m/%Y); N=$(jq -r '[.[]|select(.statut=="proposée")][0].id // ""' histoires/liste.json)
+          if [ -n "$N" ]; then
+            I=$(gh issue list --state open --limit 100 --json number,title --jq ".[]|select(.title==\"Histoire $N à lire\")|.number" | head -1)
+            M="@$MOI Pas de vidéo pour l'instant ($J) : l'histoire $N attend toujours ta réponse. Pour répondre : https://github.com/$REPO/actions/workflows/decision.yml. Si tu dis oui avant 10 h 45, la partie 1 partira à 10 h 53 et la partie 2 à 11 h 53."
+            if [ -n "$I" ]; then gh issue view "$I" --json comments --jq '.comments[].body' | grep -qF "($J)" || fais gh issue comment "$I" --body "$M"; else fais gh issue create --title "Histoire $N : j'attends ta réponse" --body "$M"; fi
+          elif ! jq -e 'any(.[]; .statut=="acceptée")' histoires/liste.json > /dev/null; then
+            T="Pas d'histoire pour le $J"; gh issue list --state all --limit 50 --json title --jq '.[].title' | grep -qxF "$T" || fais gh issue create --title "$T" --body "@$MOI Aucune histoire n'est prête, donc rien n'est fabriqué. Clique ici pour en demander une : https://github.com/$REPO/actions/workflows/histoire.yml"
+          fi

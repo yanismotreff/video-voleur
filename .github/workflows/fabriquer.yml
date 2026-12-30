@@ -1,6 +1,9 @@
 name: "3. Fabriquer la suite"
 run-name: Fabriquer la prochaine partie
-on: { workflow_dispatch: {} }
+on:
+  workflow_dispatch:
+    inputs:
+      creneau: { description: "1 = seulement une partie 1 ; 2 = la prochaine partie à faire", required: true, type: choice, default: "2", options: ["1", "2"] }
 permissions: { contents: read }
 concurrency: { group: fabriquer, cancel-in-progress: false }
 jobs:
@@ -17,6 +20,7 @@ jobs:
         with: { node-version: 22 }
       - name: Quelle partie ?
         id: q
+        env: { CRENEAU: "${{ inputs.creneau }}" }
         run: node usine/jour.mjs etat
       - name: Vérifier la clé
         id: e
@@ -125,7 +129,7 @@ jobs:
           gh release delete "voix-$ID-$K" --yes
           echo "La vidéo est rangée ici : https://github.com/$GITHUB_REPOSITORY/releases" >> "$GITHUB_STEP_SUMMARY"
   ranger:
-    name: Passer à la suite
+    name: Noter que c'est fait
     needs: [ecrire, garder, rendre]
     if: "!cancelled() && needs.rendre.result == 'success'"
     runs-on: ubuntu-24.04
@@ -143,6 +147,3 @@ jobs:
           node usine/jour.mjs fini "$ID" "$K"
           git config user.name "Studio automatique"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add histoires; git diff --cached --quiet || git commit -qm "Partie terminée"; for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done; git fetch -q origin main; git merge-base --is-ancestor HEAD origin/main
-      - name: Lancer la partie suivante
-        if: steps.f.outputs.encore == 'true'
-        run: gh workflow run fabriquer.yml
