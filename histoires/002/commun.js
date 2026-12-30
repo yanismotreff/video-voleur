@@ -119,7 +119,7 @@
     constructor(parent, o = {}) {
       super(parent, Object.assign({}, PATRON, o));
       const T0 = Toon.E, h = this.head, S = { stroke: OL, 'stroke-width': 6, 'stroke-linejoin': 'round' };
-      this.rouge = 0; this.clin = 0; this.vitre = 0;
+      this.rouge = 0; this.clin = 0; this.vitre = 0; this.blanc = 0; this.chute = 0;
       this.tor.collar.style.display = this.tor.tie.style.display = 'none';
       [this.nArm, this.fArm].forEach(a => { a.h.setAttribute('fill', '#2a2433'); a.hT.setAttribute('fill', '#3b3447'); a.hl.setAttribute('stroke', '#6a6078'); });
       this.pan = T0('g', {}); this.body.insertBefore(this.pan, h.g);
@@ -146,6 +146,13 @@
       this.ourlet.setAttribute('d', `M${n(-b - 6 + sw)},176 Q${n(-b * .5 + sw)},166 ${n(sw)},178 Q${n(b * .5 + sw)},166 ${n(b + 6 + sw)},176 L${n(b + 8 + sw)},202 Q${n(b * .5 + sw)},212 ${n(sw)},202 Q${n(-b * .5 + sw)},212 ${n(-b - 8 + sw)},202 Z`);
       this.devant.setAttribute('d', `M${P(f, -L * .8)} L${P(f, 0)} L${n(f * .5 + sw)},172`);
       this.bou.forEach((k, i) => { const v = loc(f + 13, -L * .62 + i * 44); k.setAttribute('cx', n(v[0])); k.setAttribute('cy', n(v[1])); });
+      if (this.o.tablier) {
+        [this.jupe, this.jupeD, this.ourlet, this.devant, this.col, ...this.bou].forEach(a => { a.style.display = 'none'; });
+        if (!this.tab) { this.tab = Toon.E('g', {}); this.pan.appendChild(this.tab); }
+        const bre = `M${P(-22 + f, -L * .74)} L${P(-w * .6, -L)} M${P(22 + f, -L * .74)} L${P(w * .6, -L)}`;
+        this.tab.innerHTML = l(bre, OL, 15) + l(bre, '#fff', 6)
+          + p(`M${P(-30 + f, -L * .76)} L${P(32 + f, -L * .76)} L${P(w + f, -46)} L${n(b * .8 + sw)},140 L${n(-b * .8 + sw)},140 L${P(-w, -46)} Z`, '#fff', 6) + l(`M${P(-w + 2, -44)} L${P(w + f - 2, -44)}`, '#b9c2d2', 6);
+      }
       const v = loc(f * .4, -L * .99); this.col.setAttribute('d', meches(v[0], v[1], lerp(46, 62, turn), 21, 13, 9, 8, .2));
     }
     drawHead(q, turn, ct, rot, time) {
@@ -155,11 +162,14 @@
       const tx = nx + lerp(66, 20, turn), ty = lerp(20, 34, turn);
       this.nez.setAttribute('d', this.vitre ? `M${nx - 7},4 Q${nx - 26},10 ${nx - 22},23 Q${nx},34 ${nx + 22},23 Q${nx + 26},10 ${nx + 7},4 Z` : `M${n(nx - 6)},-10 Q${n(nx + 14)},0 ${n(tx)},${n(ty)} Q${n(nx + 14)},${n(ty + 8)} ${n(nx - 9)},19`);
       const my = this.vitre ? 34 : 27, mx = f + lerp(4, 0, turn);
-      this.mous.setAttribute('d', `M${n(mx - 3)},${my} Q${n(mx - 20)},${my - 3} ${n(mx - 32)},${my - 11} M${n(mx + 3)},${my} Q${n(mx + 20)},${my - 3} ${n(mx + 32)},${my - 11}`);
+      this.mous.setAttribute('d', `M${n(mx - 3)},${my} Q${n(mx - 20)},${my - 3} ${n(mx - 32)},${n(my - 11 + this.chute * 36)} M${n(mx + 3)},${my} Q${n(mx + 20)},${my - 3} ${n(mx + 32)},${n(my - 11 + this.chute * 36)}`);
       this.meche.setAttribute('d', 'M-40,-34 Q-10,-62 36,-40 M-42,-22 Q-14,-50 22,-44');
       const k = this.rouge, mixc = (a, b) => Math.round(lerp(a, b, k));
       const peau = `rgb(${mixc(240, 236)},${mixc(201, 70)},${mixc(168, 58)})`;
       h.base.setAttribute('fill', peau); h.ear.setAttribute('fill', peau); h.ear2.setAttribute('fill', peau); this.nez.setAttribute('fill', k ? `rgb(${mixc(240, 220)},${mixc(180, 50)},${mixc(143, 46)})` : '#f0b48f');
+      const q2 = this.blanc, m2 = (a, b) => Math.round(lerp(a, b, q2));
+      if (q2) [h.base, h.ear, h.ear2, this.nez].forEach(a => a.setAttribute('fill', `rgb(${m2(240, 246)},${m2(201, 248)},${m2(168, 255)})`));
+      h.cheek.setAttribute('fill', q2 > .5 ? '#c3cbe0' : '#cf9a78');
       if (this.clin) { const y = h.eyes[1]; [y.w, y.p, y.s].forEach(a => { a.style.display = 'none'; }); const x = f + lerp(17, 20, turn); y.lid.setAttribute('d', `M${n(x - 10)},-5 Q${n(x)},6 ${n(x + 10)},-6`); }
     }
     set(q, x, y, d, s, t) { this.tps = t || 0; this.bras.style.display = q.croise ? '' : 'none'; return super.set(q, x, y, d, s, t); }
@@ -192,7 +202,7 @@
     s += `<g stroke="${OL}" stroke-width="12">${p(meches(0, 0, 47, 44, 13, 8, 4), OL, 12)}${e(42, 16, 34, 25, OL, 12)}</g>`;
     s += p(meches(0, 0, 47, 44, 13, 8, 4), POIL, 0) + e(42, 16, 34, 25, POIL, 0) + p('M-44,14 Q-24,44 14,42 Q-10,28 -22,8 Z', POILD, 0);
     s += corne(-14, dir < 0) + p('M-22,-40 Q-20,-62 -4,-56 Q4,-72 14,-54 Q28,-58 26,-38 Q14,-30 8,-38 Q-2,-26 -8,-36 Q-16,-28 -22,-40 Z', POIL, 5);
-    s += oeilC(-8, -9, 1, oeil, look, t, 1) + oeilC(30, -11, .88, oeil, look, t, 1);
+    s += oeilC(-8, -9, 1, o.clin ? 'ferme' : oeil, look, t, 1) + oeilC(30, -11, .88, oeil, look, t, 1);
     if (oeil === 'triste' || oeil === 'surpris') s += l('M-24,-34 L-2,-42 M26,-42 L46,-35', OL, 6); else if (oeil === 'malin') s += l('M-26,-36 L-2,-30 M22,-32 L44,-39', OL, 6);
     s += p('M56,2 Q72,-4 76,8 Q72,18 64,18 Q56,12 56,2 Z', '#ef9aa2', 5) + (m > 1 ? '' : l(oeil === 'triste' ? 'M64,20 Q54,26 34,34' : 'M64,20 Q56,36 30,28', OL, 5));
     s += g(-42, -6, 1, 158 - fl, p('M0,-12 Q38,-20 62,4 Q34,18 0,12 Z', POIL, 5) + l('M12,0 Q28,-4 44,4', '#f3b5b8', 7));
@@ -208,7 +218,7 @@
       return l(d, OL, 35) + l(d, col, 23) + g(F[0], F[1], 1, -(a - plie), p('M-14,-4 L14,-4 L19,17 L-17,17 Z', '#4a3f4c', 5));
     };
     const pas = f => { const v = ph + f; return pattes === 'saut' ? null : [28 * sin(v) * amp, 46 * max(0, cos(v)) * amp]; };
-    const J = (bx, f, col, av) => { const q = pas(f) || (av ? [62, 46] : [-58, 12]); return jambe(bx, q[0], q[1], col); };
+    const J = (bx, f, col, av) => { const q = (o.gratte && av && col === POIL) ? o.gratte : pas(f) || (av ? [62, 46] : [-58, 12]); return jambe(bx, q[0], q[1], col); };
     let b = '';
     if (!nage) b += J(-46, 1.1, POILD, 0) + J(56, 4.2, POILD, 1);
     b += g(-104, -190, 1, -18 + sin(t * 8) * 17 * queue, p('M8,14 Q-24,12 -40,-24 Q-26,-20 -22,-36 Q-8,-22 0,-34 Q14,-12 14,8 Z', POIL, 6));
@@ -272,12 +282,12 @@
     nuit: { a: '#a9bff0', b: '#5f78c0', d: '#3b4d93', roc: '#3d3a66', rocD: '#292649', pin: '#1d2856' },
   };
   const pin = (x, y, s, col) => g(x, y, s, 0, r(-8, -20, 16, 24, '#5a3b2a', 5) + p('M-52,-16 L0,-86 L52,-16 Z', col, 6) + p('M-42,-58 L0,-124 L42,-58 Z', col, 6) + p('M-20,-92 L0,-124 L20,-92 Q0,-82 -20,-92 Z', '#fff', 0));
-  const hotel = (x, y, s, allume, t = 0) => {
+  const hotel = (x, y, s, allume, t = 0, gai = 0) => {
     let f = ''; const col = (i) => allume ? (sin(i * 5.3) > -.6 ? '#ffd45a' : '#ff9d3c') : '#9fd4f0';
     for (let j = 0; j < 3; j++) for (let i = 0; i < 5; i++) f += r(-128 + i * 56, -196 + j * 56, 32, 36, col(i + j * 5), 5, 3);
     return g(x, y, s, 0, (allume ? halo(0, -110, 260, '#ffc84a', .36) : '')
-      + r(-150, -215, 300, 218, '#b5402f', 8) + r(-150, -34, 300, 37, '#7c2a22', 6) + f + r(-24, -40, 48, 43, '#4a2418', 5, 4)
-      + p('M-190,-200 L-80,-318 L80,-318 L190,-200 Z', '#fff', 8) + p('M-190,-200 L-166,-226 L166,-226 L190,-200 Z', '#5e2c22', 6)
+      + r(-150, -215, 300, 218, gai ? '#ffb62e' : '#b5402f', 8) + r(-150, -34, 300, 37, gai ? '#ff6f91' : '#7c2a22', 6) + f + r(-24, -40, 48, 43, '#4a2418', 5, 4)
+      + p('M-190,-200 L-80,-318 L80,-318 L190,-200 Z', '#fff', 8) + p('M-190,-200 L-166,-226 L166,-226 L190,-200 Z', gai ? '#1fb5a8' : '#5e2c22', 6)
       + p('M-46,-318 L0,-376 L46,-318 Z', '#fff', 7) + l('M0,-376 V-436', OL, 9) + p(`M2,-436 Q30,${n(-446 + sin(t * 6) * 6)} 58,${n(-430 + sin(t * 6 + 1) * 7)} L56,${n(-402 + sin(t * 6 + 1) * 7)} Q30,-412 2,-404 Z`, ROUGE, 5)
       + r(-86, -296, 172, 58, '#ffe9b0', 6, 8) + txt('HÔTEL', 0, -246, 40, '#8c1c1c'));
   };
@@ -298,7 +308,7 @@
       + p('M640,1100 Q720,1072 800,1086 Q880,1074 956,1100 Q900,1112 860,1102 Q800,1120 740,1104 Q690,1118 640,1100 Z', k.a, 5)
       + p('M-700,1400 Q200,1360 540,1396 Q900,1370 1900,1410 V2700 H-700 Z', k.a, 8)
       + pin(560, 1080, .8, k.pin) + pin(500, 1160, 1, k.pin) + pin(150, 1150, 1.05, k.pin) + pin(60, 1220, 1.2, k.pin) + pin(1010, 1200, .9, k.pin)
-      + (o.sansCabane ? '' : p('M290,674 Q420,662 610,678 Q520,706 420,698 Q340,706 290,674 Z', k.b, 0) + cabane(410, 672, .46, o.cabane, t)) + hotel(800, 1092, .82, o.hotel, t);
+      + (o.sansCabane ? '' : p('M290,674 Q420,662 610,678 Q520,706 420,698 Q340,706 290,674 Z', k.b, 0) + cabane(410, 672, .46, o.cabane, t)) + hotel(800, 1092, .82, o.hotel, t, o.gai);
   };
 
   // ================================================================= FIGURANTS (simples et muets)
@@ -308,6 +318,34 @@
     + c(0, -356, 50, peau, 7) + p('M-51,-352 Q-54,-412 0,-412 Q54,-412 51,-352 Q22,-386 -51,-352 Z', chev, 6) + c(-16, -352, 5.5, OL, 0) + c(18, -352, 5.5, OL, 0) + p('M-18,-334 Q0,-330 20,-335 Q14,-312 0,-312 Q-14,-312 -18,-334 Z', '#7d1f2c', 4)); };
   const lanterne = (x, y, s, t = 0, eteinte = 0) => g(x, y, s, sin(t * 3) * 6, (eteinte ? '' : halo(0, 62, 150 + 6 * sin(t * 13), '#ffce4a', .42)) + l('M-22,24 Q0,-22 22,24', OL, 7) + p('M-30,26 L30,26 L22,10 L-22,10 Z', '#4b4254', 6) + r(-27, 26, 54, 66, eteinte ? '#5b6a86' : '#ffe27a', 6, 6) + (eteinte ? '' : p('M0,36 Q18,62 0,82 Q-18,62 0,36 Z', '#ff8a1f', 0)) + r(-33, 90, 66, 15, '#4b4254', 6, 4));
 
-  window.Commun = { OL, halo, n, lerp, clamp, p, l, e, c, r, g, txt, alea, meches, Gaspard, Patron, buste, cligne, vie, chevre, teteChevre, croupe, cloche, papier, piece, billet, pluieArgent, feu, buches, neige, vapeur, nuage,
+  // ================================================================= AJOUTS DE LA PARTIE 2
+  const sac = (x, y, s, rot = 0) => g(x, y, s, rot, p('M-34,-62 Q-112,10 -84,72 Q0,104 84,72 Q112,10 34,-62 Z', '#d9a35a', 8) + p('M-78,40 Q-86,62 -80,70 Q0,100 80,70 Q30,78 -20,72 Q-60,64 -78,40 Z', '#b37c38', 0)
+    + p('M-34,-64 L-54,-104 L-22,-92 L0,-110 L22,-92 L54,-104 L34,-64 Z', '#e9bd78', 7) + l('M-38,-64 L38,-64', OL, 20) + l('M-38,-64 L38,-64', '#c0392b', 10) + c(0, 18, 38, '#ffdb63', 6) + txt('€', 0, 37, 52, '#9a5b00'));
+  const cle = (x, y, s, rot = 0) => g(x, y, s, rot, l('M0,30 V150 M0,142 h34 M0,112 h26', OL, 26) + c(0, 0, 32, 'none', 26) + l('M0,30 V150 M0,142 h34 M0,112 h26', '#ffc42e', 13) + '<circle r="32" fill="none" stroke="#ffc42e" stroke-width="13"/>');
+  const couverture = (x, y, s, t) => { const b = sin(t * 2.4) * 7; return g(x, y, s, 0, p(`M-46,-26 Q0,-44 46,-26 L${72 + b},150 Q${36 + b},166 ${b},150 Q${-36 + b},134 ${-72 + b},152 Z`, '#ff8fa8', 7) + l(`M-20,-34 L${-28 + b},140 M20,-34 L${30 + b},154 M-52,20 Q0,4 54,22 M-60,72 Q0,56 62,74 M-68,118 Q0,102 68,120`, '#fff', 8) + l(`M${-70 + b},156 v18 M${-36 + b},144 v18 M${b},156 v18 M${36 + b},166 v16 M${70 + b},156 v18`, OL, 6)); };
+  const chevreCouchee = (x, y, s, t, o = {}) => { const q = 1 + .03 * sin(t * 1.9); return g(x, y, s, 0, g(-140, -60, 1, -60 + sin(t * 1.5) * 6, p('M8,14 Q-24,12 -40,-24 Q-26,-20 -22,-36 Q-8,-22 0,-34 Q14,-12 14,8 Z', POIL, 6))
+    + g(0, 0, [1, q], 0, p(meches(0, -78, 144, 74, 24, 14, 6), POIL, 6) + p('M-128,-52 Q-60,2 60,-6 Q120,-14 134,-50 Q60,-26 -10,-30 Q-80,-34 -128,-52 Z', POILD, 0) + l('M-60,-108 q12,12 24,8 M-16,-122 q12,14 26,8 M-84,-76 q12,10 22,6 M20,-92 q10,12 24,6', POILD, 5))
+    + l('M-40,-14 H-108 M40,-12 H108', OL, 34) + l('M-40,-14 H-108 M40,-12 H108', POIL, 22) + p('M-104,-29 h-20 l-10,30 h30 Z M106,-27 h22 l10,30 h-32 Z', '#4a3f4c', 5)
+    + cloche(86, -50, sin(t * 2) * 6 + (o.tinte || 0)) + g(128, -86 + sin(t * 1.9) * 3, 1, o.hd ?? 14, teteChevre(Object.assign({ t, oeil: 'ferme' }, o)))); };
+  const FIG = [['#f2c6a0', '#4f9ed8', '#5a3420'], ['#8f5a3a', '#f08a4b', '#1f1512'], ['#f5d0b0', '#9b6fd0', '#e8c14a'], ['#c98f63', '#3fb38a', '#2a1a14'], ['#f2c6a0', '#e86a92', '#b5512a'], ['#e0ad84', '#5c6bb5', '#8a8f9c']];
+  // client de l'hôtel, ~410 px de haut à s = 1, origine aux pieds. mode : neutre, oh, fache, bravo, nez (avec valise)
+  const client = (x, y, s, i, o = {}) => {
+    const [peau, hab, chev] = FIG[i % 6], { t = 0, mode = 'neutre', dir = 1, marche = 0 } = o, h = i * 1.7, joie = mode === 'bravo', F = mode === 'oh';
+    const pas = marche ? sin(t * 8 + h) * 44 : 0, b = joie ? abs(sin(t * 8 + h)) * 16 : marche ? abs(cos(t * 8 + h)) * 9 : sin(t * 2.4 + h) * 3;
+    const jambe = (bx, d) => l(`M${bx},-150 L${n(bx + d)},-16`, OL, 40) + l(`M${bx},-150 L${n(bx + d)},-16`, '#3a3550', 28) + e(bx + d + 9, -9, 25, 12, '#2a2030', 5);
+    const bras = a => a.map(d => { const m = d.match(/(-?[\d.]+),(-?[\d.]+)$/); return l(d, OL, 38) + l(d, hab, 26) + c(+m[1], +m[2], 17, peau, 5); }).join('');
+    const k = joie ? abs(sin(t * 10 + h)) * 34 : 0;
+    const B = { oh: ['M-52,-268 L-92,-232 L-52,-312', 'M52,-268 L92,-232 L52,-312'], fache: ['M-54,-266 L-66,-196 L34,-212', 'M54,-266 L66,-190 L-34,-184'], bravo: [`M-52,-268 L-88,-210 L${n(-12 - k)},-244`, `M52,-268 L88,-210 L${n(12 + k)},-244`] }[mode] || ['M-54,-266 L-76,-200 L-66,-136', 'M54,-266 L76,-200 L66,-136'];
+    const v = mode === 'nez' ? g(66, -118, 1, marche ? sin(t * 8 + h) * 5 : 0, l('M-18,0 v-14 h36 v14', OL, 9) + r(-58, 0, 116, 86, ['#c97b3d', '#d64545', '#3f8f7f'][i % 3], 7, 10) + l('M-30,2 V84 M30,2 V84', OL, 5)) : '';
+    const yeux = F ? c(-17, -4, 12, '#fff', 4) + c(17, -4, 12, '#fff', 4) + c(-16, -3, 4.5, OL, 0) + c(18, -3, 4.5, OL, 0) : joie || mode === 'nez' ? l(joie ? 'M-26,-1 q9,-13 18,0 M8,-1 q9,-13 18,0' : 'M-26,-5 q9,9 18,0 M8,-5 q9,9 18,0', OL, 5.5) : cligne(t, h) ? l('M-24,-3 h14 M10,-3 h14', OL, 5) : c(-16, -4, 6, OL, 0) + c(18, -4, 6, OL, 0);
+    const sour = F ? 'M-28,-26 q10,-10 20,-4 M10,-30 q12,-4 20,6' : mode === 'fache' ? 'M-30,-22 L-8,-13 M32,-22 L10,-13' : 'M-28,-20 h18 M10,-20 h18';
+    const bou = F ? e(1, 24, 11, 15, '#7d1f2c', 5) : joie ? p('M-20,12 Q0,16 22,12 Q16,36 0,36 Q-16,36 -20,12 Z', '#7d1f2c', 5) : l(mode === 'neutre' ? 'M-12,20 q13,6 26,0' : 'M-14,26 q14,-12 28,0', OL, 5.5);
+    const chv = i % 2 ? p('M-52,30 Q-66,-62 0,-62 Q66,-62 52,30 L38,30 Q46,-20 20,-34 Q-20,-20 -40,-26 Q-42,0 -38,30 Z', chev, 6) : p('M-49,-6 Q-56,-62 0,-60 Q56,-62 49,-6 Q34,-34 0,-32 Q-34,-34 -49,-6 Z', chev, 6);
+    return g(x, y - b * s, [dir * s, s], 0, jambe(-22, pas) + jambe(22, -pas) + p('M-62,-276 Q0,-306 62,-276 L74,-110 Q0,-94 -74,-110 Z', hab, 7) + l('M0,-286 V-104', OL, 4) + (F ? '' : bras(B)) + v + g(0, -348, 1, mode === 'nez' ? -17 : F ? sin(t * 5 + h) * 3 : 0, c(0, 0, 49, peau, 7) + yeux + l(sour, OL, 5.5) + bou + chv) + (F ? bras(B) : ''));
+  };
+  const tonneau = (x, y, s) => g(x, y, s, 0, p('M-90,0 Q-124,-130 -90,-260 L90,-260 Q124,-130 90,0 Z', '#9a653c', 8) + l('M-34,-256 Q-48,-130 -34,-4 M34,-256 Q48,-130 34,-4', '#6d4326', 5) + l('M-102,-200 H102 M-102,-62 H102', OL, 26) + l('M-100,-200 H100 M-100,-62 H100', '#8a8f9c', 14) + e(0, -260, 90, 20, '#7a4a2a', 7));
+  const etoile = (rx, ry, k, seed) => { const A = FX.rnd(seed * 31 + 7); let d = ''; for (let i = 0; i < k * 2; i++) { const a = i / (k * 2) * 2 * PI, q = i % 2 ? .72 * (.9 + A() * .2) : .95 + A() * .25; d += (i ? 'L' : 'M') + n(cos(a) * rx * q) + ',' + n(sin(a) * ry * q); } return d + 'Z'; };
+
+  window.Commun = { sac, cle, couverture, chevreCouchee, client, tonneau, etoile, OL, halo, n, lerp, clamp, p, l, e, c, r, g, txt, alea, meches, Gaspard, Patron, buste, cligne, vie, chevre, teteChevre, croupe, cloche, papier, piece, billet, pluieArgent, feu, buches, neige, vapeur, nuage,
     montagne, hotel, cabane, pin, rieur, baigneur, lanterne, PEAU, PEAUD, ROUX, ROUXD, JAUNE, JAUNED, BLEU, POIL, ROUGE, ROUGED, TON };
 })();
