@@ -29,14 +29,7 @@ jobs:
       - run: bash usine/installe.sh
       - name: Récupérer l'enregistrement
         env: { GH_TOKEN: "${{ github.token }}" }
-        run: |
-          umask 077; mkdir -p "$RUNNER_TEMP/voix/brut"
-          T=$(gh release list --limit 100 --json tagName,name,isDraft --jq '[.[]|select(.isDraft and ((.tagName|ascii_downcase)=="ma-voix" or (.name|ascii_downcase)=="ma-voix"))][0].tagName // ""')
-          [ -n "$T" ] || { echo "::error::Aucun brouillon « ma-voix » trouvé."; exit 1; }
-          gh release download "$T" --dir "$RUNNER_TEMP/voix/brut" > /dev/null
-          F=$(find "$RUNNER_TEMP/voix/brut" -type f \( -iname '*.m4a' -o -iname '*.mp3' -o -iname '*.wav' -o -iname '*.ogg' -o -iname '*.opus' -o -iname '*.aac' -o -iname '*.flac' -o -iname '*.webm' -o -iname '*.mp4' \) | sort | head -1)
-          [ -n "$F" ] || { echo "::error::Aucun fichier son dans le brouillon « ma-voix »."; exit 1; }
-          ffmpeg -nostdin -v error -y -i "$F" -vn -t 30 -ac 1 -ar 24000 -c:a pcm_s16le "$RUNNER_TEMP/voix/voix.wav"
+        run: bash usine/enregistrement.sh
       - name: Installer Pocket TTS
         run: pip install -q --no-cache-dir pocket-tts==4.0.1 'tokenizers<1' faster-whisper --extra-index-url https://download.pytorch.org/whl/cpu
       - name: Lire l'histoire avec ma voix

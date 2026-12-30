@@ -21,7 +21,7 @@ jobs:
       - name: Récupérer l'enregistrement
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          bash usine/enregistrement.sh
+          bash usine/enregistrement.sh ma-voix
           echo "Durée utilisée : $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$RUNNER_TEMP/voix/voix.wav") s"
           ffmpeg -hide_banner -i "$RUNNER_TEMP/voix/voix.wav" -af volumedetect -f null - 2>&1 | grep -oE "(mean|max)_volume.*"
       - name: Cloner la voix et lire le texte

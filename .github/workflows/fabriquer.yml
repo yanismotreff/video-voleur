@@ -10,7 +10,7 @@ jobs:
   ecrire:
     name: Voix
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     permissions: { contents: write }
     outputs: { go: "${{ steps.e.outputs.go }}", id: "${{ steps.q.outputs.id }}", partie: "${{ steps.q.outputs.partie }}", dossier: "${{ steps.q.outputs.dossier }}", dessine: "${{ steps.q.outputs.dessine }}", titre: "${{ steps.q.outputs.titre }}" }
     steps:

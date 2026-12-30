@@ -22,7 +22,7 @@ jobs:
       - name: Récupérer les enregistrements
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          umask 077; bash usine/enregistrement.sh; V="$RUNNER_TEMP/voix"; mkdir -p "$V/deux"
+          umask 077; bash usine/enregistrement.sh ma-voix; V="$RUNNER_TEMP/voix"; mkdir -p "$V/deux"
           T=$(gh release list --limit 100 --json tagName,isDraft --jq '[.[]|select(.isDraft and (.tagName|ascii_downcase)=="ma-voix2")][0].tagName // ""')
           [ -n "$T" ] || { echo "::error::Aucun brouillon « ma-voix2 »."; exit 1; }
           gh release download "$T" --dir "$V/deux" > /dev/null; F=$(find "$V/deux" -type f | head -1)

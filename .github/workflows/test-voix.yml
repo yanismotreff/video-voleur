@@ -1,47 +1,41 @@
 # Dépôt public : la voix ne quitte jamais cette machine, sauf vers la release BROUILLON « test-voix ». Ni artefact, ni cache, ni commit.
 name: "Tester ma voix"
-run-name: Tester ma voix
-on: { workflow_dispatch: {} }
+run-name: "Tester ma voix : début de l'histoire ${{ inputs.histoire }}"
+on:
+  workflow_dispatch:
+    inputs:
+      histoire: { description: "Numéro de l'histoire", required: true, type: string, default: "003" }
 permissions: { contents: write }   # nécessaire pour lire et créer des brouillons
 concurrency: { group: test-voix, cancel-in-progress: false }
 jobs:
   tester:
-    name: Cloner et lire 3 scènes
+    name: Lire les 3 premières scènes comme dans une vidéo
     runs-on: ubuntu-24.04
     timeout-minutes: 40
+    env: { ID: "${{ inputs.histoire }}" }
     steps:
       - uses: actions/checkout@v7
         with: { persist-credentials: false }
       - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
-      - name: Récupérer l'enregistrement
+      - name: Récupérer mon enregistrement
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          umask 077; mkdir -p "$RUNNER_TEMP/voix/brut"
-          T=$(gh release list --limit 100 --json tagName,name,isDraft --jq '[.[]|select(.isDraft and ((.tagName|ascii_downcase)=="ma-voix" or (.name|ascii_downcase)=="ma-voix"))][0].tagName // ""')
-          [ -n "$T" ] || { echo "::error::Aucun brouillon « ma-voix » trouvé."; exit 1; }
-          gh release download "$T" --dir "$RUNNER_TEMP/voix/brut" > /dev/null
-      - name: Convertir en WAV
-        run: |
-          umask 077; sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null
-          F=$(find "$RUNNER_TEMP/voix/brut" -type f \( -iname '*.m4a' -o -iname '*.mp3' -o -iname '*.wav' -o -iname '*.ogg' -o -iname '*.opus' -o -iname '*.aac' -o -iname '*.flac' -o -iname '*.webm' -o -iname '*.mp4' \) | sort | head -1)
-          [ -n "$F" ] || { echo "::error::Aucun fichier son dans le brouillon « ma-voix »."; exit 1; }
-          ffmpeg -v error -y -i "$F" -vn -t 30 -ac 1 -ar 24000 -c:a pcm_s16le "$RUNNER_TEMP/voix/voix.wav"
-          echo "Durée utilisée : $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$RUNNER_TEMP/voix/voix.wav") s"
-          ffmpeg -hide_banner -i "$RUNNER_TEMP/voix/voix.wav" -af volumedetect -f null - 2>&1 | grep -oE "(mean|max)_volume.*"
-      - name: Installer Pocket TTS
-        run: pip install -q --no-cache-dir pocket-tts==4.0.1 'tokenizers<1' --extra-index-url https://download.pytorch.org/whl/cpu
-      - name: Cloner la voix et lire les scènes
+          [[ "$ID" =~ ^[0-9]{3}$ ]] && [ -f "histoires/$ID/p1/histoire.json" ]
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null
+          bash usine/enregistrement.sh
+          pip install -q --no-cache-dir pocket-tts==4.0.1 'tokenizers<1' faster-whisper --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: Lire les scènes
         env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
-        run: python usine/test_voix.py "$RUNNER_TEMP/voix/voix.wav" histoires/001/p2 "$RUNNER_TEMP/voix/mp3"
-      - name: Ranger les MP3 dans le brouillon « test-voix »
+        run: |
+          umask 077; E="$RUNNER_TEMP/voix/essai"; mkdir -p "$E"; jq '{scenes: .scenes[:3]}' "histoires/$ID/p1/histoire.json" > "$E/histoire.json"
+          time MA_VOIX="$RUNNER_TEMP/voix/voix.wav" python usine/voix.py "$E" clonee
+          cd "$E"; for k in 1 2 3; do echo "file voix$k.mp3"; done > l.txt; ffmpeg -nostdin -v error -y -f concat -i l.txt -b:a 160k "essai-histoire-$ID.mp3"
+      - name: Ranger le MP3 dans le brouillon « test-voix »
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          [ "$(ls "$RUNNER_TEMP"/voix/mp3/*.mp3 | wc -l)" = 3 ]
-          if [ "$(gh release view test-voix --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then gh release delete test-voix --yes; fi
-          gh release create test-voix --draft --title "Test de ma voix" --notes "Les 3 premières scènes de la partie 2, lues par la copie de ma voix. Brouillon privé." "$RUNNER_TEMP"/voix/mp3/*.mp3 > /dev/null
-          [ "$(gh release view test-voix --json isDraft,assets --jq '"\(.isDraft) \(.assets|length)"')" = "true 3" ]
-          echo "Le test est rangé dans les brouillons : https://github.com/$GITHUB_REPOSITORY/releases" >> "$GITHUB_STEP_SUMMARY"
+          [ "$(gh release view test-voix --json isDraft --jq .isDraft)" = true ]
+          gh release upload test-voix "$RUNNER_TEMP/voix/essai/essai-histoire-$ID.mp3" --clobber > /dev/null
       - name: Effacer la voix de la machine
         if: always()
         run: rm -rf "$RUNNER_TEMP/voix"

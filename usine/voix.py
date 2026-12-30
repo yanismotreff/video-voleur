@@ -4,7 +4,7 @@ import base64, json, os, re, subprocess, sys, urllib.error, urllib.request
 from pathlib import Path
 import numpy as np
 E = Path(sys.argv[1]).resolve(); mode = sys.argv[2] if len(sys.argv) > 2 else 'elevenlabs'; H = json.loads((E/'histoire.json').read_text()); SR = 44100; API = 'https://api.elevenlabs.io/v1'
-VITESSE, PAUSE = .88, .45                                                         # ma voix : un peu ralentie, avec une vraie pause entre les phrases
+VITESSE, PAUSE = .86, .45                                                         # ma voix : un peu ralentie, avec une vraie pause entre les phrases
 def stop(m): print(f'::error::{m}'); sys.exit(1)
 def mots(txt):                                                                    # les signes seuls (« ? ! : ») restent collés au mot voisin
     L = []; av = ''
@@ -71,15 +71,16 @@ def clonee():                                                                   
     from pocket_tts import TTSModel
     m = TTSModel.load_model(language='french')
     if not m.has_voice_cloning: stop('Le modèle de clonage est refusé : accepte les conditions sur https://huggingface.co/kyutai/pocket-tts avec le compte du HF_TOKEN.')
-    etat = m.get_state_for_audio_prompt(Path(os.environ['MA_VOIX'])); oreille = WhisperModel('small', device='cpu', compute_type='int8'); net = lambda s: re.sub(r'\W', '', s.lower()); notes = []
+    etat = m.get_state_for_audio_prompt(Path(os.environ['MA_VOIX'])); oreille = WhisperModel('small', device='cpu', compute_type='int8'); net = lambda s: re.sub(r'\W', '', s.lower().replace('€', ' euros')); notes = []
     def dire(txt):
         bon, n = (-1, None, ''), len(txt.split())
-        for _ in range(5):
+        for i in range(10):                                                       # la voix vivante avale parfois un mot : plus d'essais, en variant un peu
+            m.temp = (.3, .6)[i % 2]
             x = m.generate_audio(etat, txt).numpy().astype(np.float32); x = x/max(float(np.abs(x).max()), 1e-6)*.89; d = len(x)/m.sample_rate
             y = np.interp(np.arange(0, len(x), m.sample_rate/16000), np.arange(len(x)), x).astype(np.float32); lu = ' '.join(s.text for s in oreille.transcribe(y, language='fr', beam_size=5)[0]).strip()
             note = difflib.SequenceMatcher(None, net(txt), net(lu), autojunk=False).ratio() - (.3 if d > n*.7+2 else 0)
             if note > bon[0]: bon = (note, x, lu)
-            if note > .93: break
+            if note > .97: break
         notes.append(bon[0]); print(f'{bon[0]:.2f}  {txt}' + ('' if bon[0] > .93 else f'   [entendu : {bon[2]}]'), flush=True); r = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-f', 'f32le', '-ar', str(m.sample_rate), '-ac', '1', '-i', '-', '-af', f'atempo={VITESSE}', '-f', 'f32le', '-'], input=bon[1].astype('<f4').tobytes(), capture_output=True, check=True).stdout; return np.frombuffer(r, '<f4').copy(), m.sample_rate
     yield from par_phrase(dire, PAUSE)
     print(f'ressemblance avec le texte : {np.mean(notes):.2f} en moyenne, {min(notes):.2f} au pire')
