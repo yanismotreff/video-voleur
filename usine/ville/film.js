@@ -69,4 +69,8 @@ window.renderAt = (t) => {
   const b = BIL.find(([a, z]) => t >= a && t < z); tick.style.display = b ? '' : 'none'; if (b) { tick.lastChild.textContent = b[2]; const k = rebond((t - b[0]) / .2); tick.style.transform = `rotate(${(-4 + 14 * (1 - k)).toFixed(2)}deg) scale(${C.max(.01, k).toFixed(3)})`; }
   flash.style.background = '#14122a'; flash.style.opacity = ombre;
 };
+window.couverture = (h = 9.6, f = 60) => {   // la couverture : Huguette géante, titre en grand, sans sous-titre
+  window.renderAt(22.2); visage(hug, { bouche: 'rire', oeil: 1.1, un: 1 }); hug.c.rotation.set(.12, .08, .06); etiq.forEach((e) => { e.visible = false; }); vue(.9, 1.5, 11.6, 0, h, -13, f); R.render(S, cam); dire.style.display = tick.style.display = 'none';
+  const d = document.createElement('div'); d.innerHTML = '<div style="font-size:250px">ASSIS</div><div style="font-size:250px;color:#ffd23f">= À TOI !</div>'; d.style.cssText = 'position:absolute;left:0;right:0;top:215px;text-align:center;line-height:1.06;color:#fff;-webkit-text-stroke:40px #1c1a2b;paint-order:stroke fill;transform:rotate(-3deg)'; document.getElementById('s').append(d);
+};
 window.DUREE = DUREE; window.PLANS = PLANS.map((p) => p[0]); window.renderAt(0); window.pret = true;

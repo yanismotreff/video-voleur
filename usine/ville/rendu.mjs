@@ -5,6 +5,7 @@ const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=swiftsh
 await p.goto(`http://127.0.0.1:${sv.address().port}/index.html`); await p.waitForFunction(() => window.pret, null, { timeout: 120000 }).catch(() => { mal = 1; });
 const [quoi, out, ...a] = process.argv.slice(2), vue = async (t) => { await p.evaluate((t) => window.renderAt(t), t); return p.screenshot({ type: 'jpeg', quality: 95 }); };
 if (mal) { console.log('la page ne marche pas'); process.exit(1); }
-if (quoi === 'images') { fs.mkdirSync(out, { recursive: true }); for (const t of a) { const d = Date.now(); fs.writeFileSync(path.join(out, `t${(+t).toFixed(2).padStart(5, '0')}.jpg`), await vue(+t)); console.log(t, Date.now() - d, 'ms'); } }
+if (quoi === 'couverture') { await p.evaluate(() => window.couverture()); await p.screenshot({ path: out, type: 'png' }); }
+else if (quoi === 'images') { fs.mkdirSync(out, { recursive: true }); for (const t of a) { const d = Date.now(); fs.writeFileSync(path.join(out, `t${(+t).toFixed(2).padStart(5, '0')}.jpg`), await vue(+t)); console.log(t, Date.now() - d, 'ms'); } }
 else { const f = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', '30', '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', '30', out], { stdio: ['pipe', 'inherit', 'inherit'] }); for (let n = Math.round(a[0] * 30); n < Math.round(a[1] * 30); n++) { const i = await vue(n / 30); if (!f.stdin.write(i)) await new Promise((o) => f.stdin.once('drain', o)); } f.stdin.end(); const c = await new Promise((o) => f.on('close', o)); if (c) mal = 1; }
 await b.close(); sv.close(); process.exit(mal);
