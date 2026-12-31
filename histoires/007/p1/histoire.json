@@ -1,0 +1,169 @@
+{
+ "format": "canard",
+ "muet": true,
+ "titre": "Des parapluies au désert ?!",
+ "partie": 1,
+ "sur": 1,
+ "personnages": "Style : dessin animé 2D façon bande dessinée, contours noirs épais, couleurs vives en aplats, gestes exagérés. HECTOR : grand adulte tout maigre, long cou, gros nez rond rougi par le soleil, petite moustache noire en brosse, cheveux noirs en épi. Chemise jaune à manches courtes, short bleu marine, chaussettes blanches hautes, sandales marron. Même tenue partout. LE CANARD : petit canard blanc tout rond, bec orange, pattes orange, gros yeux ronds, air toujours très sérieux, minuscule nœud papillon rouge. LE CHAMEAU : énorme, beige, deux bosses bien rondes, longs cils, sourire à grandes dents, air très chic. LES PARAPLUIES : tous identiques, rouge vif, manche en bois recourbé. LE STAND : petite table en bois avec un tonneau plein de parapluies rouges et une pancarte en bois. DÉCORS : le désert est un fond uni orange clair avec une seule ligne de dune et un gros soleil jaune ; les vacances sont un fond uni bleu gris avec une ligne de sable, puis de grosses gouttes de pluie.\nLE CANARD : déjà dessiné, voir canard.js. C'est la mascotte du compte.",
+ "argent_depart": 2,
+ "couverture": {
+  "titre": "Des parapluies au désert ?!",
+  "lignes": [
+   "Des parapluies",
+   "au désert ?!"
+  ],
+  "image": "Hector, tout rouge et en sueur, brandit un énorme parapluie rouge ouvert sous un soleil géant. Fond uni orange. Le petit canard blanc le regarde d'en bas, consterné."
+ },
+ "scenes": [
+  {
+   "plans": [
+    {
+     "dit": "Hector vend des parapluies dans le désert.",
+     "cap": "Hector vend des *parapluies* dans le *désert*.",
+     "image": "Hector, sourire immense, bras grands ouverts derrière son stand débordant de parapluies rouges, seul au milieu du sable.",
+     "argent": 2,
+     "duree": 2.34
+    },
+    {
+     "dit": "Il n'y pleut jamais.",
+     "cap": "Il n'y pleut *jamais*.",
+     "image": "Gros plan sur Hector, la main tendue pour sentir une goutte. Le soleil géant ricane au-dessus de sa tête.",
+     "argent": 2,
+     "duree": 1.14
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Il lui reste deux euros.",
+     "cap": "Il lui reste *2 euros*.",
+     "image": "Hector retourne ses deux poches : une seule pièce de 2 euros tombe dans le sable.",
+     "argent": 2,
+     "duree": 1.34
+    },
+    {
+     "dit": "Il achète de la peinture.",
+     "cap": "Il achète de la *peinture*.",
+     "image": "Hector lève fièrement un petit pot de peinture noire et un pinceau, déjà une grosse tache sur le nez.",
+     "argent": 0,
+     "duree": 1.54
+    },
+    {
+     "dit": "Il écrit : Ombre à vendre.",
+     "cap": "Il écrit : *Ombre à vendre*.",
+     "image": "La pancarte en gros plan avec les mots OMBRE À VENDRE peints de travers. Hector la montre des deux mains.",
+     "argent": 0,
+     "duree": 1.46
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Un canard achète un parapluie.",
+     "cap": "Un *canard* achète un parapluie.",
+     "image": "Le petit canard, très sérieux, se tient sous un parapluie rouge dix fois trop grand et tend un billet de 10 euros avec son bec.",
+     "argent": 10,
+     "duree": 1.94
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Puis un chameau.",
+     "cap": "Puis un *chameau*.",
+     "image": "L'énorme tête du chameau entre dans l'image et bat des cils. Hector sursaute.",
+     "argent": 10,
+     "duree": 0.94
+    },
+    {
+     "dit": "Il en veut deux.",
+     "cap": "Il en veut *2*.",
+     "image": "Le chameau, très chic, montre deux parapluies fermés du bout de la patte. Hector penche la tête sans comprendre.",
+     "argent": 30,
+     "duree": 0.94
+    },
+    {
+     "dit": "Un par bosse.",
+     "cap": "*Un par bosse*.",
+     "image": "Le chameau de profil, ravi, avec un parapluie rouge ouvert planté au-dessus de chaque bosse.",
+     "argent": 30,
+     "duree": 0.8
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Bientôt, tout le désert fait la queue !",
+     "cap": "Bientôt, *tout le désert* fait la queue !",
+     "image": "Une file de chameaux qui zigzague jusqu'à l'horizon, sur fond orange uni.",
+     "argent": 30,
+     "duree": 2.06
+    },
+    {
+     "dit": "Hector vend tout, jusqu'au dernier.",
+     "cap": "Hector vend *tout*, jusqu'au dernier.",
+     "image": "Hector plonge la tête la première dans son tonneau vide, seules ses jambes dépassent. Des billets volent autour.",
+     "argent": 3000000,
+     "duree": 2.06
+    },
+    {
+     "dit": "Le voilà millionnaire !",
+     "cap": "Le voilà *millionnaire* !",
+     "image": "Hector fait l'ange de neige, mais dans une dune entièrement faite de billets.",
+     "argent": 3000000,
+     "duree": 1.34
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Il part en vacances.",
+     "cap": "Il part en *vacances*.",
+     "image": "Hector sur un transat, lunettes de soleil et bouée autour du ventre, sourire béat, sur fond bleu gris.",
+     "argent": 3000000,
+     "duree": 1.14
+    },
+    {
+     "dit": "Et là, il pleut.",
+     "cap": "Et là, *il pleut*.",
+     "image": "Même transat, même pose, même sourire figé, mais une pluie énorme lui tombe dessus. Sa moustache dégouline.",
+     "argent": 3000000,
+     "duree": 1.06
+    },
+    {
+     "dit": "Hector n'a plus de parapluie.",
+     "cap": "Hector n'a *plus de parapluie*.",
+     "image": "Hector, trempé, ouvre sa valise : seulement des billets. Il s'en pose une liasse sur la tête en guise de toit.",
+     "argent": 3000000,
+     "duree": 1.74
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Le canard : Le mien ? Mille euros.",
+     "cap": "Le canard : Le mien ? *1 000 euros*.",
+     "image": "Le canard, parfaitement sec sous son parapluie rouge, tend une aile ouverte pour être payé. Hector, trempé, a la mâchoire qui tombe.",
+     "argent": 3000000,
+     "duree": 1.86
+    },
+    {
+     "dit": "Toi, tu paierais combien ?",
+     "cap": "Toi, tu paierais *combien* ?",
+     "image": "Gros plan sur le canard sous son parapluie rouge. Il tourne lentement la tête, fixe le spectateur et lève un sourcil.",
+     "argent": 3000000,
+     "duree": 1.46
+    }
+   ]
+  }
+ ],
+ "legende": "Des parapluies. Dans le désert. Hector avait pourtant l'air sûr de lui. 🦆☂️",
+ "hashtags": "#histoiredrole #dessinanime #humour #absurde #canard #lecanardatoutvu",
+ "epingle": "Il pleut des cordes et le canard a le dernier parapluie : tu lui proposes combien ? 🦆☂️"
+}

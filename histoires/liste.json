@@ -52,5 +52,14 @@
   "parties": 1,
   "faites": 1,
   "statut": "finie"
+ },
+ {
+  "id": "007",
+  "titre": "Des parapluies au désert ?!",
+  "heros": "Hector",
+  "ressort": "La richesse vient de parapluies invendables dans le désert, revendus comme de l'ombre ; la blague de fin : Hector les a tous vendus, il pleut sur ses vacances, et le canard, son premier client, lui propose le sien à mille euros.",
+  "parties": 1,
+  "faites": 0,
+  "statut": "proposée"
  }
 ]
