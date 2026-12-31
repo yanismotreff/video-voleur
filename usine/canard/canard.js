@@ -37,9 +37,9 @@
         return C(cx, -374, r, r, '#fff', 0) + dedans + `<circle cx="${cx}" cy="-374" r="${r}" fill="none" stroke="${OL}" stroke-width="13"/><circle cx="${cx}" cy="-374" r="${r}" fill="none" stroke="#ffd23f" stroke-width="4"/>` + P(`M${cx - r * .62},-396 Q${cx - r * .5},-412 ${cx - r * .28},-418`, 'none', 5, 'style="stroke:#fff" opacity=".9"')
           + G(P('M-30,0 Q0,-12 30,0', 'none', 11), cx, -374 - r - 18 + f.b[0], i ? -f.b[1] : f.b[1]); };
       const yeux = oeil(-46, 55, 0) + oeil(76, 55, 1) + P('M9,-380 Q15,-390 21,-380', 'none', 10);
-      const main = carnet ? G(P('M-40,-54 L40,-54 L40,54 L-40,54 Z', '#ffd23f') + P('M-26,-26 L26,-26 M-26,-4 L26,-4 M-26,18 L10,18', 'none', 5) + P('M-28,-62 L-28,-46 M0,-62 L0,-46 M28,-62 L28,-46', 'none', 7), 84, -142, -8) + G(P('M-6,40 L-6,-34 L0,-50 L6,-34 L6,40 Z', '#fff', 5) + P('M-6,40 L6,40', 'none', 9, `style="stroke:${ROUGE}"`), 128 + 5 * Math.sin(t * 17), -172 + 4 * Math.cos(t * 13), 28) : '';
+      const main = carnet ? G(P('M-40,-54 L40,-54 L40,54 L-40,54 Z', '#ffd23f') + P('M-26,-26 L26,-26 M-26,-4 L26,-4 M-26,18 L10,18', 'none', 5) + P('M-28,-62 L-28,-46 M0,-62 L0,-46 M28,-62 L28,-46', 'none', 7), 118, -120, -8) + G(P('M-6,40 L-6,-34 L0,-50 L6,-34 L6,40 Z', '#fff', 5) + P('M-6,40 L6,40', 'none', 9, `style="stroke:${ROUGE}"`), 150 + 5 * Math.sin(t * 17), -150 + 4 * Math.cos(t * 13), 28) : '';
       this.root.setAttribute('transform', `translate(${n(x)},${n(y - saut)}) scale(${(s * dir * kx).toFixed(4)},${(s * ky).toFixed(4)})`);
-      this.root.innerHTML = `<g transform="rotate(${n(penche)})">${queue}${patte(-52)}${patte(44)}${aile(-1)}${corps}${houppe}<g transform="rotate(${n(1.6 * Math.sin(t * 1.9) + (parle ? 2.2 * Math.sin(t * 9) : 0))} 0 -250)">${tete}${becs}${yeux}</g>${echarpe}${main}${aile(1)}</g>`;
+      this.root.innerHTML = `<g transform="rotate(${n(penche)})">${queue}${patte(-52)}${patte(44)}${aile(-1)}${corps}${houppe}<g transform="rotate(${n(1.6 * Math.sin(t * 1.9) + (parle ? 2.2 * Math.sin(t * 9) : 0))} 0 -250)">${tete}${becs}${yeux}</g>${echarpe}${aile(1)}${main}</g>`;
       return this;
     }
   }

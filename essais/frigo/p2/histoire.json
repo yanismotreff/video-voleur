@@ -50,8 +50,8 @@
   {
    "plans": [
     {
-     "dit": "Gus lui serre l'aile, et ils ouvrent une vraie boutique.",
-     "cap": "Gus lui serre l'aile, et ils ouvrent *une vraie boutique*.",
+     "dit": "Alors, Gus lui serre l'aile, et ils ouvrent une boutique.",
+     "cap": "Alors, Gus lui serre l'aile, et ils ouvrent *une boutique*.",
      "image": "Poignée de main, puis d'un coup la boutique rose et menthe sort de terre. Enseigne CHEZ GUS.",
      "argent": 5000
     },
@@ -110,8 +110,8 @@
   {
    "plans": [
     {
-     "dit": "Alors Gus prend tout son argent, et court au zoo.",
-     "cap": "Alors Gus prend *tout son argent*, et court au zoo.",
+     "dit": "Soudain, Gus prend tout son argent, et file vers le zoo.",
+     "cap": "Soudain, Gus prend *tout son argent*, et file vers le zoo.",
      "image": "Gus court avec un énorme sac de billets, le canard accroché à son bonnet.",
      "argent": 200000
     },
@@ -138,8 +138,8 @@
      "argent": 800000
     },
     {
-     "dit": "Gus avait trois euros. Maintenant, il a cinq millions !",
-     "cap": "Gus avait *trois euros*. Maintenant, il a *cinq millions* !",
+     "dit": "Au début, Gus avait trois euros. Maintenant, il a cinq millions !",
+     "cap": "Au début, Gus avait *trois euros*. Maintenant, il a *cinq millions* !",
      "image": "Gus en nœud papillon doré glisse sur une montagne de pièces, le frigo rose couronné en haut.",
      "argent": 5000000
     }

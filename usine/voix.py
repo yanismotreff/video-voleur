@@ -69,11 +69,12 @@ def clonee():                                                                   
     import difflib
     import studio
     from faster_whisper import WhisperModel
+    from num2words import num2words
     from pocket_tts import TTSModel
     vit, temps, gaite, demi = {'1': (.96, (.3, .5), .3, 0), '2': (1.0, (.5, .7), .8, .7), '3': (1.04, (.6, .8), 1.2, 1.6)}.get(os.environ.get('TON', ''), (VITESSE, (.3, .5), 0, 0))   # TON : 1 naturel, 2 joyeux, 3 très joyeux
     m = TTSModel.load_model(language='french', sampler_decode_steps=4); sr = m.sample_rate
     if not m.has_voice_cloning: stop('Le modèle de clonage est refusé : accepte les conditions sur https://huggingface.co/kyutai/pocket-tts avec le compte du HF_TOKEN.')
-    ref = studio.nettoie(Path(os.environ['MA_VOIX']), sr); ref = studio.vivant(ref) if os.environ.get('TON') in ('2', '3') else ref; etat = m.get_state_for_audio_prompt(ref); oreille = WhisperModel('small', device='cpu', compute_type='int8'); net = lambda s: re.sub(r'\W', '', s.lower().replace('€', ' euros')); notes, P = [], []
+    ref = studio.nettoie(Path(os.environ['MA_VOIX']), sr); ref = studio.vivant(ref) if os.environ.get('TON') in ('2', '3') else ref; etat = m.get_state_for_audio_prompt(ref); oreille = WhisperModel('small', device='cpu', compute_type='int8'); chiffres = lambda s: re.sub(r'\d+(?:[\s\u202f\u00a0.]\d{3})*', lambda c: num2words(int(re.sub(r'\D', '', c[0])), lang='fr'), s); net = lambda s: re.sub(r'\W', '', chiffres(s.lower().replace('€', ' euros'))); notes, P = [], []
     def dire(txt):                                                                # jusqu'à 10 lectures, réécoutées par un logiciel ; parmi les bien dites (3 suffisent), on garde la plus pure
         L, n = [], len(txt.split())
         for i in range(10):

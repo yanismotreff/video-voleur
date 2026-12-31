@@ -122,8 +122,8 @@
      "argent": 2000
     },
     {
-     "dit": "Gus gagne vingt mille euros en une semaine !",
-     "cap": "Gus gagne *vingt mille euros* en une semaine !",
+     "dit": "En une semaine, Gus gagne vingt mille euros !",
+     "cap": "En une semaine, Gus gagne *vingt mille euros* !",
      "image": "Pluie de billets dans la cuisine, Gus nage dedans avec un tuba.",
      "argent": 20000
     }

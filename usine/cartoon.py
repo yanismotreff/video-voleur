@@ -40,7 +40,7 @@ if (D/'scenes/son.json').exists():
     try: son = json.loads((D/'scenes/son.json').read_text())
     except ValueError as e: stop(f'son.json : {e}')
 cfg = {'title': H['titre'], 'lang': 'fr', 'voice': {'engine': 'file', 'dir': 'rec'}, 'fallback': {'engine': 'file', 'dir': 'rec'}, 'lead': .15, 'gap': .35, 'scene_gap': .5, 'end_hold': 1.6, 'music_gain': .15, 'fx_gain': .14, 'amb_gain': .12}   # la voix d'abord : musique et bruitages restent loin derrière
-if CANARD: cfg.update(lead=.03, gap=.16, scene_gap=.12, end_hold=.8)               # format « Le canard a tout vu » : court et rapide
+if CANARD: cfg.update(lead=.03, gap=.22, scene_gap=.12, end_hold=1.2)               # format « Le canard a tout vu » : court et rapide
 cfg.update({k: son[k] for k in ('score', 'sfx', 'amb', 'no_whoosh') if k in son}); cfg.setdefault('score', [['0', 'groove', .7]])
 if len(cfg.get('sfx', [])) > 40: fort = sorted(cfg['sfx'], key=lambda x: -(x[2] if len(x) > 2 else .5))[:40]; cfg['sfx'] = [x for x in cfg['sfx'] if x in fort][:40]   # 40 bruitages au plus : les plus importants
 M, a = [], H.get('argent_depart')                                                # le compteur d'argent : [phrase, somme]
