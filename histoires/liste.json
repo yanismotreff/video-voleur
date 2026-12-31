@@ -43,5 +43,14 @@
   "parties": 2,
   "faites": 0,
   "statut": "refusée"
+ },
+ {
+  "id": "006",
+  "titre": "Ses 20 derniers euros",
+  "heros": "Yanis",
+  "ressort": "Avec ses derniers euros, il achète un outil au lieu de manger ; un jeu tout bête avec un canard qui saute devient mondial ; à la fin, il paie un kebab avec un billet de 500 et le vendeur n'a pas la monnaie.",
+  "parties": 1,
+  "faites": 1,
+  "statut": "finie"
  }
 ]

@@ -17,7 +17,7 @@ COMPTEUR = '''function compteur(S) {                         // la somme file ve
 }
 '''
 SOUS_TITRES = '''function dire(S) {                            // la phrase entière, affichée le temps de la dire ; elle disparaît pendant la petite pause
-  const e = document.querySelector('#dire span'), H = window.DIRE.map(c => c.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\\*([^*]+)\\*/g, '<b>$1</b>').replace(/ (?=[!?:;»])|(?<=«) /g, '\\u00a0').replace(/(\\d) (?=\\d{3})/g, '$1\\u00a0')); let vu = -1;
+  const e = document.querySelector('#dire span'), H = window.DIRE.map(c => c.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\\*([^*]+)\\*/g, '<b>$1</b>').replace(/ (?=[!?:;»])|(?<=«) /g, '\\u00a0').replace(/(\\d) (?=\\d{3})/g, '$1\\u00a0').replace(/[\\p{L}]+(?:-[\\p{L}]+)+/gu, '<i>$&</i>')); let vu = -1;
   S.ups.push(t => { let k = -1; for (let i = 0; i < H.length; i++) if (t >= S.T('L' + i) - .06 && t < S.T('L' + i + 'e') + .12) k = i; if (k !== vu) { e.innerHTML = k < 0 ? '' : H[k]; e.style.fontSize = ''; vu = k; let z = 92; while (k >= 0 && document.getElementById('dire').scrollHeight > 250 && z > 60) e.style.fontSize = (z -= 4) + 'px'; }
     if (k >= 0) { const q = Math.max(0, Math.min(1, (t - S.T('L' + k) + .06) / .14)); e.style.transform = 'scale(' + (.8 + .2 * q + .05 * Math.sin(Math.PI * q)).toFixed(3) + ')'; } });
 }
@@ -47,8 +47,6 @@ M, a = [], H.get('argent_depart')                                               
 if a is not None:
     for i, p in enumerate(p for s in H['scenes'] for p in s['plans']):
         if p['argent'] != a: M.append([i, p['argent']]); cfg['sfx'] = cfg.get('sfx', []) + [[f'L{i}%55', 'ding' if p['argent'] > a else 'plop', .5]]; a = p['argent']
-if CANARD:                                                                        # la ponctuation reste collée au mot : jamais un « ! » tout seul à l'écran
-    for l in L: l['cap'] = re.sub(r'«\s+', '«', re.sub(r'\s+(?=[!?:;»])', '', l['cap'])).replace('«*', '*«').replace('*»', '»*')
 DIRE = [l['cap'] for l in L]; cfg['lines'] = [{'scene': l['scene'], 'say': l['say'], 'cap': ''} for l in L]; ecrit(E/'short.json', json.dumps(cfg, ensure_ascii=False, indent=1))
 tete = re.search(r'<style>.*?</style>', (SKILL/'examples/comic/short.html').read_text(), re.S)[0]; orig = E/'gabarit.html'
 if not orig.exists(): shutil.copy(E/'short.html', orig)
@@ -64,6 +62,7 @@ if H.get('argent_depart') is not None:
     if 'compteur(Short)' not in page or 'window.ARGENT' not in page: stop('le compteur ne se branche pas')
 page = page.replace('<div id="cap"></div>', '<div id="cap"></div>\n  <div id="dire"><span></span></div>', 1).replace('</style>', """#dire{position:absolute;left:70px;right:110px;top:1330px;height:240px;display:flex;align-items:center;justify-content:center;text-align:center;font:400 92px/1.08 Anton,sans-serif;text-transform:uppercase;color:#fff;-webkit-text-stroke:18px #17111b;paint-order:stroke fill;z-index:9}
 #dire span{display:inline-block;text-wrap:balance}
+#dire i{font-style:normal;white-space:nowrap}
 #dire b{color:#ffd23f;font-weight:400}
 </style>""", 1).replace("buildEpisode(document.getElementById('world'), Short)", "{ await buildEpisode(document.getElementById('world'), Short); dire(Short); }" if a is None else "buildEpisode(document.getElementById('world'), Short)", 1).replace('compteur(Short);', 'compteur(Short); dire(Short);', 1).replace('<script src="scenes.js"></script>', '<script src="scenes.js"></script>\n<script>window.DIRE = ' + json.dumps(DIRE, ensure_ascii=False) + ';\n' + SOUS_TITRES + '</script>', 1)
 if 'dire(Short)' not in page or 'id="dire"' not in page: stop('les sous-titres ne se branchent pas')
@@ -83,7 +82,11 @@ if any(abs(d - x['d']) > .08 for (_t, d, _s), x in zip(TX, L)): stop('une phrase
 if quoi == 'reperes': print(sortie.split('  L0')[0]); [print(f'  L{i:<2d} {t:6.2f} +{d:.2f}  {s}') for i, (t, d, s) in enumerate(TX)]; sys.exit()
 if quoi == 'texte': Path(sys.argv[3]).write_text(f"{H['titre']} ({TL['total']:.1f} secondes)\n\nDébut    Fin      Phrase\n" + ''.join(f'{t:5.1f} s  {t+d:5.1f} s  {s}\n' for t, d, s in TX)); sys.exit()
 def lit(f): w = wave.open(str(E/'audio'/f)); return np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(float)/32768
-mu, fx = lit('music.wav'), lit('fx.wav'); m = min(len(mu), len(fx)); mu = mu[:m]*(10**(-36/20)/max(np.sqrt(np.mean(mu[:m]**2)), 1e-6)); fx = fx[:m]*min(8., .32/max(np.abs(fx).max(), 1e-6))      # le bip est jeté : musique très basse + bruitages
+mu, fx = lit('music.wav'), lit('fx.wav'); 
+if os.environ.get('MUSIQUE'):                                                     # la musique choisie, reprise au début autant de fois qu'il faut
+    x = np.frombuffer(subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', os.environ['MUSIQUE'], '-vn', '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, '<i2').astype(float)/32768
+    on = np.flatnonzero(np.abs(x) > .003); x = x[on[0]:on[-1] + 1]; r = min(int(.02*SR), len(x)//4); x[:r] *= np.linspace(0, 1, r); x[-r:] *= np.linspace(1, 0, r); mu = np.tile(x, len(fx)//len(x) + 1)[:len(fx)]; r = int(.6*SR); mu[-r:] *= np.linspace(1, 0, r)
+m = min(len(mu), len(fx)); mu = mu[:m]*(10**(-36/20)/max(np.sqrt(np.mean(mu[:m]**2)), 1e-6)); fx = fx[:m]*min(8., .32/max(np.abs(fx).max(), 1e-6))      # le bip est jeté : musique très basse + bruitages
 subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', '-ar', '48000', '-ac', '2', str(E/'audio/mix.wav')], input=(np.clip(mu + fx, -.8, .8)*32767).astype('<i2').tobytes(), check=True)
 def rendu(*a, **k):
     s = lance('node', 'engine/render.mjs', 'episodes/ep', *a, **k); print(s[-1500:])

@@ -1,6 +1,8 @@
-// Personnages, objets et décors de « Le frigo qui rend riche ». Chargé avant scenes.js et couverture.js.
-//   Gus, Maire, Passant : new C.Gus(groupe).set(pose, x, y, dir, s, t)   pose = angles Toon + {v: visage, look, open, …}
-//   C.Frigo : new C.Frigo(groupe).set({x, y, s, ouvert (degrés), face, dedans, lum, …})   le reste : fonctions qui rendent du texte SVG.
+// Personnages, objets et décors de « Ses 20 derniers euros ». Chargé avant scenes.js et couverture.js.
+//   Yanis, Mere, Vendeur : new C.Yanis(groupe).set(pose, x, y, dir, s, t)
+//     pose = angles Toon + {v: visage, look: [x, y], main: [x, y], fmain: [x, y] (la main va à ce point), devant: true (les deux bras devant le corps),
+//     objet: SVG tenu entre le torse et les bras (repère du corps, bassin en 0, 0), …}
+//   Tel : new C.Tel(groupe).set({x, y, s, r, t, canard})   le téléphone avec le jeu.   Le reste : fonctions qui rendent du texte SVG.
 (() => {
   const OL = '#17111b', E = Toon.E;
   const n = v => Math.round(v * 10) / 10, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k;
@@ -24,162 +26,216 @@
   };
   const rayons = (x, y, c, nb = 16, t = 0, op = .5) => { let d = ''; for (let i = 0; i < nb; i++) { const a = i / nb * 6.2832 + t * .25, b = a + 3.1416 / nb; d += `M${x},${y}L${n(x + Math.cos(a) * 2400)},${n(y + Math.sin(a) * 2400)}L${n(x + Math.cos(b) * 2400)},${n(y + Math.sin(b) * 2400)}Z`; } return P(d, c, 0, `opacity="${op}"`); };
   const halo = (x, y, r, c, op = 1) => { const i = id('h'); return `<radialGradient id="${i}"><stop offset="0" stop-color="${c}" stop-opacity="${op}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient><circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="url(#${i})"/>`; };
-
-  // ---------------------------------------------------------------- objets
-  const PARFUMS = [['#ff7aa8', '#e0508a'], ['#7fe0b8', '#4dbb90'], ['#ffe58f', '#efc04f'], ['#9a5f3e', '#74432a'], ['#9d8cf2', '#7463cf'], ['#ff9f5a', '#e07a30']];
-  const glace = (x, y, s = 1, r = 0, i = 0, visage = false) => { const [a, b] = PARFUMS[((i % 6) + 6) % 6], w = s < .3 ? 10 : 8;
-    return G(P('M-46,0 L0,122 L46,0 Z', '#f2b35e', w) + L('M-26,10 L16,76 M4,8 L27,46 M26,10 L-16,76 M-4,8 L-27,46', '#c97f2e', 5)
-      + P('M-58,2 C-72,-84 72,-84 58,2 C46,20 34,2 22,12 C8,24 -6,2 -20,14 C-34,22 -46,16 -58,2 Z', a, w) + L('M34,-38 C44,-26 44,-14 42,-6', b, 8) + L('M-34,-34 C-28,-46 -20,-50 -12,-52', '#fff', 8)
-      + (visage ? O(-17, -22, 6, 8, OL, 0) + O(17, -22, 6, 8, OL, 0) + P('M-10,-8 Q0,6 10,-8 Z', '#7a1420', 4) : ''), x, y, s, r); };
-  const billet = (x, y, s = 1, r = 0, k = 1) => G(B(-62, -34, 124, 68, '#7ed492', 7, 6) + B(-50, -23, 100, 46, 'none', 0, 4, 'stroke="#3f9f5c" stroke-width="4"') + O(0, 0, 19, 19, '#d9f7dc', 0) + `<text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-family="Anton" font-size="29" fill="#2c7d46">€</text>`, x, y, [s, s * k], r);
-  const piece = (x, y, s = 1, r = 0, k = 1) => G(O(0, 0, 40, 40, '#ffc83a', 7) + O(0, 0, 28, 28, '#ffe07a', 0) + `<text y="2" text-anchor="middle" dominant-baseline="central" font-family="Anton" font-size="34" fill="#a86a08">1€</text>`, x, y, [s * Math.max(.12, Math.abs(k)), s], r);
-  const casserole = (x, y, s = 1, r = 0) => G(L('M118,-30 L236,-44', OL, 36) + L('M118,-30 L234,-43', '#5b4a6b', 20) + P('M-124,0 L-112,-108 Q0,-136 112,-108 L124,0 Q0,24 -124,0 Z', '#aeb9c9', 8) + P('M-104,-10 L-95,-96 Q-76,-102 -62,-104 L-66,-2 Z', '#e6eef7', 0) + L('M-124,0 Q0,24 124,0', '#7a879b', 6), x, y, s, r);
-  const passoire = (x, y, s = 1, r = 0) => { let p = ''; for (let j = 0; j < 3; j++) for (let i = -3 + j; i <= 3 - j; i++) p += O(i * 30, -26 - j * 30, 7, 7, OL, 0); return G(P('M-120,2 h-52 v-24 h52 M120,2 h52 v-24 h-52', 'none', 12) + P('M-130,0 C-124,-150 124,-150 130,0 Q0,24 -130,0 Z', '#ff8a5c', 8) + L('M-104,-30 C-96,-80 -70,-100 -50,-108', '#ffc3a6', 9) + p, x, y, s, r); };
-  const louche = (x, y, s = 1, r = 0) => G(L('M0,30 L0,-170', OL, 26) + L('M0,30 L0,-170', '#c3cedd', 13) + P('M-52,-222 C-52,-150 52,-150 52,-222 Z', '#c3cedd', 8) + O(0, -222, 52, 14, '#8593a8', 7) + L('M-32,-204 C-28,-186 -20,-180 -12,-176', '#fff', 7), x, y, s, r);
-  const prise = (x, y, s = 1, r = 0, visage = null) => G(L('M-22,-56 V-104 M22,-56 V-104', OL, 24) + L('M-22,-60 V-102 M22,-60 V-102', '#d5dce8', 11) + P('M-56,-58 H56 V-6 C56,34 26,46 16,62 H-16 C-26,46 -56,34 -56,-6 Z', '#6a5a86', 8) + L('M-40,-44 V-8', '#9c8cba', 9)
-    + (visage ? O(-18, -20, 13, 16, '#fff', 5) + O(20, -20, 13, 16, '#fff', 5) + O(-18 + visage[0] * 5, -18 + visage[1] * 5, 6, 7, OL, 0) + O(20 + visage[0] * 5, -18 + visage[1] * 5, 6, 7, OL, 0) + P('M-12,14 Q2,4 16,14', 'none', 6) : ''), x, y, s, r);
-  const papier = (x, y, s = 1, r = 0) => G(P('M-60,-44 L56,-50 L62,42 L-54,48 Z', '#f4fbff', 7) + L('M-38,-20 L36,-24 M-36,2 L40,-2 M-34,24 L10,22', '#3b6fb0', 7) + P('M-60,-44 l24,-1 -22,22 Z M62,42 l-26,1 24,-22 Z', '#aee2ff', 0), x, y, s, r);
-  const coeur = (x, y, s = 1, r = 0, f = '#ff4d79') => G(P('M0,34 C-60,-6 -44,-52 -16,-44 C-6,-42 0,-32 0,-24 C0,-32 6,-42 16,-44 C44,-52 60,-6 0,34 Z', f, 7), x, y, s, r);
-  const fraise = (x, y, s = 1, r = 0) => G(P('M0,60 C-56,26 -62,-32 -30,-36 C-16,-38 -8,-32 0,-28 C8,-32 16,-38 30,-36 C62,-32 56,26 0,60 Z', '#f0384a', 7) + P('M-34,-40 L-10,-30 L0,-14 L10,-30 L34,-40 L8,-46 L4,-62 L-6,-46 Z', '#3fae55', 6) + L('M-22,-4 v5 M0,10 v5 M22,-4 v5 M-10,28 v5 M12,30 v5', '#ffe08a', 6), x, y, s, r);
   const etincelle = (x, y, r, f = '#fff') => P(`M${n(x)},${n(y - r)} Q${n(x)},${n(y)} ${n(x + r)},${n(y)} Q${n(x)},${n(y)} ${n(x)},${n(y + r)} Q${n(x)},${n(y)} ${n(x - r)},${n(y)} Q${n(x)},${n(y)} ${n(x)},${n(y - r)} Z`, f, 0);
   const nuage = (x, y, r, f = '#efe6d8', w = 6, op = 1) => `<g opacity="${n(cl(op) * 100) / 100}">` + P(`M${n(x - r)},${n(y + r * .4)} a${n(r * .45)},${n(r * .45)} 0 0 1 ${n(r * .1)},${n(-r * .8)} a${n(r * .6)},${n(r * .6)} 0 0 1 ${n(r * 1.1)},${n(-r * .1)} a${n(r * .5)},${n(r * .5)} 0 0 1 ${n(r * .7)},${n(r * .9)} Z`, f, w) + '</g>';
 
-  // ---------------------------------------------------------------- le frigo : (x, y) = le sol sous ses pieds ; 550 px de haut à s = 1
-  class Frigo {
-    constructor(p) { this.root = E('g', {}, p); this.clip = id('f'); }
-    set(o = {}) {
-      const { x = 540, y = 1290, s = 1, rot = 0, t = 0, ouvert = 0, tremble = 0, face = 'calme', regard = [0, 0], poignee = true, tourne = 0, dedans = '', lum = 'froid', sq = 1, cordon = true } = o;
-      const ROSE = '#ff8fc0', FONCE = '#e2609e', CLAIR = '#ffc9e0', a = ouvert * Math.PI / 180, tx = tremble * Math.sin(t * 71), tr = tremble * .16 * Math.sin(t * 57);
-      const FOND = { froid: '#bfeaff', or: '#ffe27a', noir: '#131740', vide: '#d9f1fb' }[lum] || lum;
-      const pied = (px, r) => G(P('M-17,-14 L-22,30 Q0,42 24,30 L17,-14 Z', '#8c7aa8', 7), px, -32, 1, r);
-      const corps = P('M-152,-40 C-172,-200 -170,-420 -148,-500 C-130,-562 130,-562 148,-500 C170,-420 172,-200 152,-40 C150,-22 -150,-22 -152,-40 Z', ROSE, 9)
-        + P('M120,-534 C160,-520 166,-200 146,-36 L122,-32 C142,-200 142,-420 120,-534 Z', FONCE, 0) + L('M-126,-492 C-116,-522 -84,-530 -50,-532', '#fff', 10) + L('M-150,-374 H152', OL, 8)
-        + L('M88,-512 q14,14 34,8 M96,-498 q12,8 22,6', FONCE, 6) + G(B(-26, -9, 52, 18, '#ffe1b8', 5, 8) + B(-9, -26, 18, 52, '#ffe1b8', 5, 8), 116, -412, .7, 24);
-      const f = { calme: [0, 0, 0], choc: [1.25, 1, -14], peur: [1.12, .55, -8], serre: [1, 0, 6, 1], amour: [1.05, .3, -4], dort: [1, 0, 0, 2] }[face] || [0, 0, 0], re = 27 * (f[0] || 1), clin = f[3] || ((t + 1.7) % 2.9) < .1;
-      const oeil = (px, c) => clin ? P(f[3] === 1 ? `M${px - 20},-468 L${px + 8 * c},-452 L${px - 20},-438` : `M${px - 22},-452 Q${px},-436 ${px + 22},-452`, 'none', 9, f[3] === 1 && c < 0 ? `transform="rotate(180 ${px} -453)"` : '')
-        : O(px, -454, re, re, '#fff', 7) + O(px + regard[0] * 11, -454 + regard[1] * 11, face === 'choc' ? 8 : 12, face === 'choc' ? 8 : 13, OL, 0) + O(px + regard[0] * 11 + 4, -459 + regard[1] * 11, 4, 4, '#fff', 0);
-      const tete = O(-96, -422, 17, 10, '#ff5f9c', 0) + O(84, -422, 17, 10, '#ff5f9c', 0) + oeil(-46, 1) + oeil(46, -1)
-        + (face === 'choc' ? O(0, -406, 17, 20, '#5a1030', 7) : face === 'peur' || face === 'serre' ? P('M-28,-406 L-14,-416 L0,-406 L14,-416 L28,-406', 'none', 8) : face === 'amour' ? P('M-24,-414 Q0,-382 24,-414 Z', '#5a1030', 7) : P('M-18,-410 Q0,-400 18,-410', 'none', 8));
-      const chrome = (cx, cy) => G(L('M0,0 V96', OL, 28) + L('M0,0 V96', '#dfe7f1', 14) + L('M-3,4 V60', '#fff', 5), cx, cy, 1, -tourne);
-      const porteX = [-134, 134], y0 = -362, y1 = -54;
-      let porte;
-      if (ouvert < 1) porte = B(-134, y0, 268, 308, ROSE, 8, 26) + L('M-112,-322 C-110,-336 -100,-342 -84,-342', '#fff', 9) + L('M-60,-120 q20,16 44,2 M-52,-104 q14,8 26,2', FONCE, 6) + (poignee ? chrome(98, -262) : O(98, -258, 7, 7, OL, 0) + O(98, -170, 7, 7, OL, 0));
-      else {
-        const fx = porteX[0] + 268 * Math.cos(a), p = 48 * Math.sin(a), ext = ouvert < 90, X = k => n(lerp(porteX[0], fx, k)), Y = (k, v) => n(lerp(y0 - p * k, y1 + p * k, v));
-        porte = P(`M${X(0)},${Y(0, 0)} L${X(1)},${Y(1, 0)} L${X(1)},${Y(1, 1)} L${X(0)},${Y(0, 1)} Z`, ext ? ROSE : CLAIR, 9)
-          + (ext ? (poignee ? L(`M${X(.86)},${Y(.86, .34)} L${X(.86)},${Y(.86, .62)}`, OL, 24) + L(`M${X(.86)},${Y(.86, .34)} L${X(.86)},${Y(.86, .62)}`, '#dfe7f1', 11) : '')
-            : [.34, .62, .9].map(v => P(`M${X(.12)},${Y(.12, v - .1)} L${X(.88)},${Y(.88, v - .1)} L${X(.88)},${Y(.88, v)} L${X(.12)},${Y(.12, v)} Z`, '#fff', 6)).join(''));
-      }
-      const dans = ouvert >= 1 ? `<clipPath id="${this.clip}">${B(-130, -358, 260, 300, '#000', 0, 20)}</clipPath>` + B(-134, y0, 268, 308, FOND, 8, 24) + `<g clip-path="url(#${this.clip})">${dedans}</g>` + B(-134, y0, 268, 308, 'none', 8, 24) : '';
-      const sw = 12 * Math.sin(t * 3.4) + tx * 1.5, fil = `M158,-300 C214,-330 236,-250 ${n(212 + sw)},-168`;
-      this.root.setAttribute('transform', `translate(${n(x + tx * s)},${n(y)}) rotate(${n(rot + tr)}) scale(${(s / Math.sqrt(sq)).toFixed(3)},${(s * sq).toFixed(3)})`);
-      this.root.innerHTML = (cordon ? L(fil, OL, 17) + L(fil, '#6a5a86', 7) + prise(212 + sw, -132, .5, 180 - sw * .8) : '') + pied(-104, 14) + pied(104, -16) + corps + tete + dans + porte;
-      return this;
-    }
-  }
-  const douze = (t = 0, k = 1) => { let g = ''; for (let j = 0; j < 3; j++) { for (let i = 0; i < 4; i++) g += glace(-93 + i * 62, -312 + j * 98 - 5 * Math.abs(Math.sin(t * 5 + i + j)), .46 * k, 0, i + j * 5, true); g += B(-134, -258 + j * 98, 268, 9, '#fff', 4); } return g; };
-
   // ---------------------------------------------------------------- visages : f = décalage quand la tête tourne
   const V = { // sourcils [hauteur, pente], yeux, pupille, bouche
-    content: [0, 0, 1, 1, 'sourire'], joie: [-8, 0, 'arc', 1, 'rire'], choc: [-16, 0, 1.25, .5, 'o'], peur: [-12, -9, 1.18, .5, 'dents'], triste: [-4, -11, 1, 1.05, 'moue'],
-    pleure: [-10, -11, 'arc', 1, 'rire'], crie: [-18, -6, 1.3, .4, 'cri'], riche: [-14, 0, 1.3, 'euro', 'rire'], ruse: [6, 8, .62, .95, 'plat'], leche: [-10, -4, 'arc', 1, 'langue'] };
+    content: [0, 0, 1, 1, 'sourire'], joie: [-8, 0, 'arc', 1, 'rire'], riant: [-12, 0, 1.25, 1, 'rire'], choc: [-10, 0, 1.25, .62, 'o'], fige: [-12, -4, 1.3, .5, 'plat'], gene: [-6, -12, 1.1, .7, 'dents'], star: [2, 8, .62, .95, 'sourire'],
+    triste: [-4, -11, 1, 1.05, 'moue'], moue: [0, 0, 1, 1, 'moue'], pleure: [-10, -11, 'arc', 1, 'rire'], ruse: [6, 8, .62, .95, 'plat'], leche: [-10, -4, 'arc', 1, 'langue'] };
+  // paupière lourde : k = part de l'œil couverte (0 à .5)
+  const paupiere = (x, rx, ry, k, c) => { const y = -ry + 2 * ry * k, w = rx * Math.sqrt(Math.max(0, 1 - (y / ry) ** 2)); return P(`M${n(x - w)},${n(y)} A${n(rx)},${n(ry)} 0 0 1 ${n(x + w)},${n(y)} Z`, c, 6); };
   const visage = (o) => {
-    const { f = 0, look = [0, 0], v = 'content', blink = 0, open = 0, iris = '#2f8fe8', nez = '#f7a98a', by = 50, larmes = 0, t = 0, grand = 1 } = o, q = V[v] || V.content;
-    const oeil = (x, c) => { const br = G(P('M-17,0 Q0,-8 17,0', 'none', 10), x, -46 + q[0], 1, c * q[1]);
+    const { f = 0, look = [0, 0], v = 'content', blink = 0, open = 0, iris = '#2f8fe8', nez = '#f7a98a', by = 50, t = 0, paup = 0, peau = '#fff', sourcils = true } = o, q = V[v] || V.content;
+    const oeil = (x, c) => {
+      const br = !sourcils ? '' : G(P('M-17,0 Q0,-8 17,0', 'none', 10), x, -46 + q[0], 1, c * q[1]);
       if (q[2] === 'arc' || blink) return L(`M${x - 21},6 Q${x},${blink && q[2] !== 'arc' ? 16 : -22} ${x + 21},6`, OL, 9) + br;
-      const rx = 24 * (typeof q[2] === 'number' ? Math.sqrt(q[2]) : 1) * grand, ry = 29 * q[2] * grand;
-      if (q[3] === 'euro') return O(x, 0, rx, ry, '#ffe07a', 6) + `<text x="${n(x)}" y="2" text-anchor="middle" dominant-baseline="central" font-family="Anton" font-size="44" fill="#2c7d46">€</text>` + br;
-      const px = x + look[0] * 9, py = 2 + look[1] * 10, r = 15 * q[3];
-      return O(x, 0, rx, ry, '#fff', 6) + O(px, py, r, Math.min(r * 1.1, ry - 3), iris, 0) + O(px, py, r * .55, r * .6, OL, 0) + O(px + 5, py - 6, 4.5, 4.5, '#fff', 0) + br; };
+      const rx = 24 * Math.sqrt(q[2]), ry = 29 * q[2], px = x + look[0] * 9, py = 2 + look[1] * 10, r = 15 * q[3];
+      return O(x, 0, rx, ry, '#fff', 6) + O(px, py, r, Math.min(r * 1.1, ry - 3), iris, 0) + O(px, py, r * .55, r * .6, OL, 0) + O(px + 5, py - 6, 4.5, 4.5, '#fff', 0) + (paup ? paupiere(x, rx, ry, paup, peau) : '') + br; };
     const b = by, bouche = { sourire: P(`M${f - 20},${b - 4} Q${f},${b + 18} ${f + 20},${b - 4}`, 'none', 7), plat: P(`M${f - 16},${b} L${f + 16},${b - 3}`, 'none', 7), moue: P(`M${f - 20},${b + 8} Q${f},${b - 12} ${f + 20},${b + 8}`, 'none', 7),
       rire: P(`M${f - 27},${b - 8} Q${f},${b - 2} ${f + 27},${b - 8} Q${f + 22},${b + 28 + open * 8} ${f},${b + 28 + open * 8} Q${f - 22},${b + 28 + open * 8} ${f - 27},${b - 8} Z`, '#7a1420', 6) + O(f, b + 19 + open * 6, 13, 7, '#ff6f7d', 0),
-      o: O(f, b + 6, 15 + open * 6, 19 + open * 12, '#7a1420', 6), cri: O(f, b + 14, 27, 32 + open * 10, '#7a1420', 7) + O(f, b + 32 + open * 8, 15, 10, '#ff6f7d', 0) + B(f - 15, b - 16, 30, 9, '#fff', 0, 4),
+      o: O(f, b + 6, 15 + open * 6, 19 + open * 12, '#7a1420', 6),
       dents: P(`M${f - 25},${b - 6} Q${f},${b - 14} ${f + 25},${b - 6} L${f + 23},${b + 14} Q${f},${b + 7} ${f - 23},${b + 14} Z`, '#fff', 6) + L(`M${f - 9},${b - 8} V${b + 9} M${f + 9},${b - 8} V${b + 9}`, OL, 4),
-      langue: P(`M${f - 18},${b - 6} Q${f},${b + 2} ${f + 24},${b - 6} Q${f + 14},${b + 18} ${f},${b + 16} Z`, '#7a1420', 6) + P(`M${f + 2},${b + 4} Q${f + 44},${b + 24} ${f + 50},${b - 2 + 6 * Math.sin(t * 16)} Q${f + 38},${b - 8} ${f + 10},${b - 4} Z`, '#ff6f7d', 6) }[q[4]];
+      langue: P(`M${f - 18},${b - 6} Q${f},${b + 2} ${f + 24},${b - 6} Q${f + 14},${b + 18} ${f},${b + 16} Z`, '#7a1420', 6) + P(`M${f + 2},${b + 4} Q${f + 44},${b + 24} ${f + 50},${n(b - 2 + 6 * Math.sin(t * 16))} Q${f + 38},${b - 8} ${f + 10},${b - 4} Z`, '#ff6f7d', 6) }[q[4]];
     return O(f - 56, 26, 16, 11, '#ff7f8f', 0, 'opacity=".75"') + O(f + 56, 26, 16, 11, '#ff7f8f', 0, 'opacity=".75"') + bouche + oeil(f - 29, 1) + oeil(f + 29, -1) + O(f * 1.25, 21, 15, 12, nez, 6);
   };
 
   // marionnette Toon dont la tête et le torse sont habillés à la main
   class Perso {
-    constructor(parent, look, os, tete, habit, rayures) {
-      this.grp = E('g', {}, parent); const T = this.toon = new Toon(this.grp, Object.assign({ num: null, top: 'polo', legs: 'pants', stripe: false }, look)); Object.assign(T.L, os);
+    // buste = gros plan : les jambes descendent sous le bord de l'image. H = hauteur du centre de la tête au sol, à s = 1
+    constructor(parent, look, os, tete, habit, buste = false) {
+      this.grp = E('g', {}, parent); const T = this.toon = new Toon(this.grp, Object.assign({ num: null, top: 'polo', legs: 'pants', stripe: false }, look)); Object.assign(T.L, os, buste ? { th: 660, sh: 60 } : {});
+      this.H = T.L.neck + T.L.hr * .95 + T.L.tor + T.L.th + T.L.sh + 22;
       const cacher = (g, L) => { const c = E('g', { style: 'display:none' }, g); L.forEach(e => e && c.appendChild(e)); };
       cacher(T.head.g, [...T.head.g.children]); cacher(T.tor.g, [T.tor.shirt, T.tor.shade, T.tor.trim, T.tor.collar]);
       // de face, le bassin sans trait relie les deux jambes
       const w = 24 * T.o.build + 22; this.bassin = E('path', { d: `M${-w},16 H${w} V26 Q0,52 ${-w},26 Z`, fill: T.o.pants }); T.body.insertBefore(this.bassin, T.head.g);
+      if (buste && look.large) { const [a, b, fente] = look.large, g = E('g', {}); g.innerHTML = P(`M${-a},-10 H${a} L${b},700 H${-b} Z`, T.o.pants, 7) + (fente ? L('M0,60 V700', OL, 7) : ''); T.body.insertBefore(g, T.head.g); }   // bas large des personnages ronds
+      T.body.insertBefore(T.tor.g, T.head.g);        // le haut tombe par-dessus le pantalon
+      this.objet = E('g', {}); T.body.insertBefore(this.objet, T.nArm.g);
       this.tete = E('g', {}, T.head.g); this.habit = E('g', {}, T.tor.g); this.fT = tete; this.fH = habit; this.clip = id('g');
-      this.ray = rayures ? [T.nArm, T.fArm].flatMap(a => [a.fU, a.fF].map(src => { const e = E('path', { fill: 'none', stroke: rayures, 'stroke-width': src.getAttribute('stroke-width'), 'stroke-dasharray': '11 13', 'stroke-dashoffset': -9 }); a.g.insertBefore(e, a.sh); return [e, src]; })) : [];
+    }
+    // place les mains sur les points demandés ; 3e valeur = côté du coude (1 dehors, -1 dedans)
+    viser(q, x, y, dir, s, t) {
+      this.toon.set(q, x, y, dir, s, t); const T = this.toon, mN = cl(1 - 4 * ((q.turn ?? .35) - .5), -1, 1), r = Object.assign({}, q);
+      [['main', 'shoulder', 'nua', 'nfa', mN], ['fmain', 'fshoulder', 'fua', 'ffa', 1]].forEach(([k, ep, u, a, m]) => {
+        if (!q[k]) return;
+        const e = T.at(ep), vx = (q[k][0] - e[0]) / s * dir * (m < 0 ? -1 : 1), vy = (q[k][1] - e[1]) / s, l1 = T.L.ua, l2 = T.L.fa + T.L.hand * .7, D = cl(Math.hypot(vx, vy), 20, l1 + l2 - 1);
+        const phi = Math.atan2(vx, vy), a1 = phi + (q[k][2] ?? 1) * Math.acos(cl((l1 * l1 + D * D - l2 * l2) / (2 * l1 * D), -1, 1)), a2 = Math.atan2(D * Math.sin(phi) - l1 * Math.sin(a1), D * Math.cos(phi) - l1 * Math.cos(a1));
+        r[u] = a1 * 180 / Math.PI + (q.tor ?? 3); r[a] = (a2 - a1) * 180 / Math.PI;
+      });
+      return r;
     }
     set(p, x, y, dir = 1, s = 1, t = 0) {
+      if (p.main || p.fmain) p = this.viser(p, x, y, dir, s, t);
+      const corps = this.toon.body, fa = this.toon.fArm.g;
+      if (p.devant) corps.appendChild(fa); else if (corps.firstChild !== fa) corps.insertBefore(fa, corps.firstChild);
+      this.objet.innerHTML = p.objet || '';
       const turn = p.turn ?? .35, f = (1 - turn) * 26, q = Object.assign({ f, t, dir, blink: ((t + .8) % 2.7) < .09 ? 1 : 0 }, p, { look: Array.isArray(p.look) ? p.look : [0, 0] });
       this.toon.set(Object.assign({}, p, { look: 0, open: 0, blink: 0 }), x, y, dir, s, t);
       this.bassin.style.display = turn > .8 ? '' : 'none'; this.toon.seat.setAttribute('stroke', turn > .8 ? 'none' : OL);
       this.tete.innerHTML = this.fT(q); this.habit.setAttribute('transform', `rotate(${n(p.tor ?? 3)})`); this.habit.innerHTML = this.fH(q, this.clip);
-      this.ray.forEach(([e, src]) => e.setAttribute('d', src.getAttribute('d')));
-      this.grp.setAttribute('transform', p.rot ? `rotate(${n(p.rot)} ${n(x)} ${n(y - 250 * s)})` : ''); return this;
+      return this;
     }
     at(m) { return this.toon.at(m); }
   }
 
-  const bonnet = (x = 0, y = 0, s = 1, r = 0) => G(P('M-80,-48 C-84,-142 84,-142 80,-48 Z', '#ff8a1f', 8) + L('M-34,-112 V-66 M0,-120 V-66 M34,-112 V-66', '#d96a08', 7) + B(-90, -68, 180, 32, '#ffa84d', 8, 15) + O(0, -134, 29, 27, '#fff3d6', 8) + L('M-12,-140 l8,8 M8,-146 l-2,10 M10,-126 l-8,-4', '#e2c99a', 5), x, y, s, r);
-  const CH = '#9a5a2c';
-  const teteGus = q => { const f = q.f, dresse = q.bonnet === false;
-    return (dresse ? P('M-88,10 L-118,-50 L-84,-46 L-104,-124 L-54,-86 L-46,-166 L-4,-98 L26,-172 L46,-92 L98,-132 L84,-54 L120,-54 L88,10 Z', CH, 8) : P('M-84,20 L-116,8 L-94,-8 L-120,-34 L-84,-50 L84,-50 L118,-36 L94,-10 L116,8 L84,20 Z', CH, 8))
-      + O(-86, 10, 15, 20, '#ffc49c', 7) + O(86, 10, 15, 20, '#ffc49c', 7) + P('M-84,-10 C-86,-96 86,-96 84,-10 C88,50 54,90 0,90 C-54,90 -88,50 -84,-10 Z', '#ffd3b0', 8)
-      + P(`M-84,8 C-90,64 -58,104 0,106 C58,104 90,64 84,8 C74,20 70,34 ${n(f + 48)},34 C${n(f + 30)},22 ${n(f + 12)},24 ${n(f)},32 C${n(f - 12)},24 ${n(f - 30)},22 ${n(f - 48)},34 C-70,34 -76,20 -84,8 Z`, CH, 8) + L('M-60,58 l8,12 M-34,78 l6,10 M34,78 l-6,10 M60,58 l-8,12', '#6f3d1a', 6)
-      + (dresse ? '' : bonnet()) + visage(q)
-      + (q.tuba ? L(`M${n(f + 6)},58 C${n(f + 60)},76 112,50 112,0 V-150`, OL, 30) + L(`M${n(f + 6)},58 C${n(f + 60)},76 112,50 112,0 V-150`, '#ff4d4d', 15) + L('M112,-150 V-120', '#fff', 15) : ''); };
-  const habitGus = (q, c) => { const f = q.f * .7, corps = 'M-78,16 C-110,-36 -100,-118 -64,-148 Q0,-166 64,-148 C100,-118 110,-36 78,16 Z', V1 = '#3fa35a', V2 = '#2c7d43';
-    return `<clipPath id="${c}"><path d="${corps}"/></clipPath><g clip-path="url(#${c})">` + B(-120, -170, 240, 200, '#fdfaf0', 0) + L('M-120,-132 Q0,-116 120,-132 M-120,-106 Q0,-90 120,-106 M-120,-80 Q0,-64 120,-80 M-120,-54 Q0,-38 120,-54', '#1f3568', 12)
-      + L(`M${n(f - 44)},-92 L${n(f - 58)},-160 M${n(f + 44)},-92 L${n(f + 58)},-160`, OL, 30) + L(`M${n(f - 44)},-92 L${n(f - 58)},-160 M${n(f + 44)},-92 L${n(f + 58)},-160`, V1, 17)
-      + P(`M-130,-36 L${n(f - 56)},-46 L${n(f - 52)},-104 L${n(f + 52)},-104 L${n(f + 56)},-46 L130,-36 L130,40 L-130,40 Z`, V1, 7) + P('M-130,-30 L-84,-34 C-88,-10 -80,10 -70,30 L-130,40 Z', V2, 0) + P(`M${n(f - 30)},-72 H${n(f + 30)} V-40 Q${n(f)},-24 ${n(f - 30)},-40 Z`, V2, 6)
-      + G(B(-19, -17, 38, 34, '#ff9f5a', 5, 3) + L('M-19,-8 h-7 M-19,8 h-7 M19,-8 h7 M19,8 h7 M-8,-17 v-7 M8,-17 v-7', OL, 4), f + 62, -8, 1, 12) + '</g>' + O(f - 42, -90, 9, 9, '#ffd23f', 5) + O(f + 42, -90, 9, 9, '#ffd23f', 5) + P(corps, 'none', 8)
-      + (q.noeud ? G(P('M0,0 L-50,-27 L-50,27 Z M0,0 L50,-27 L50,27 Z', '#ffc83a', 7) + O(0, 0, 14, 15, '#ffe07a', 7) + L('M-40,-10 L-22,-2 M40,-10 L22,-2', '#fff3c4', 5), f, -128, 1) : ''); };
-  class Gus extends Perso { constructor(p) { super(p, { skin: '#ffd3b0', skinD: '#eba780', shirt: '#fdfaf0', shirtD: '#d9dbe8', pants: '#3fa35a', shoe: '#ffd23f', shoeD: '#dba414', sole: '#fff', build: 1.4 }, { th: 62, sh: 60, tor: 150, ua: 88, fa: 80, hr: 82 }, teteGus, habitGus, '#1f3568'); } }
+  // ---------------------------------------------------------------- Yanis
+  const CHV = '#2b2036', BOUCLE = '#57456b', PEAU = '#dfa274';
+  const boucles = L2 => L2.map(([x, y, r]) => O(x, y, r, r, CHV, 9)).join('') + L2.map(([x, y, r]) => O(x, y, r, r, CHV, 0)).join('')
+    + L2.map(([x, y, r], i) => i % 2 ? '' : L(`M${n(x - r * .4)},${n(y + r * .1)} a${n(r * .4)},${n(r * .4)} 0 1 1 ${n(r * .62)},${n(r * .24)}`, BOUCLE, 6)).join('');
+  const lunettes = (f, y) => {
+    const br = `M${f - 72},${y - 6} L-86,${y - 2} M${f + 72},${y - 6} L86,${y - 2}`;
+    return L(br, OL, 13) + L(br, '#ffc21a', 6) + [-1, 1].map(c => {
+      const d = `M${f + c * 6},${y - 22} H${f + c * 72} Q${f + c * 74},${y + 30} ${f + c * 40},${y + 30} Q${f + c * 10},${y + 30} ${f + c * 6},${y - 22} Z`;
+      return P(d, '#4a3208', 19) + L(d, '#ffc21a', 8) + L(`M${f + c * 38 - 14},${y + 12} l16,-24 M${f + c * 38 + 4},${y + 14} l10,-15`, '#fff', 5, 'opacity=".85"');
+    }).join('') + L(`M${f - 8},${y - 18} H${f + 8}`, '#ffc21a', 9);
+  };
+  const goutte = (x, y, s, c = '#8fdcff') => P(`M${n(x)},${n(y - 16 * s)} Q${n(x + 14 * s)},${n(y + 4 * s)} ${n(x)},${n(y + 10 * s)} Q${n(x - 14 * s)},${n(y + 4 * s)} ${n(x)},${n(y - 16 * s)} Z`, c, 4);
+  const teteYanis = q => {
+    const f = q.f, t = q.t || 0, arr = [], av = [];
+    for (let i = 0; i < 12; i++) { const a = (172 + i * 196 / 11) * Math.PI / 180; arr.push([Math.cos(a) * 98, -44 + Math.sin(a) * 88, 33 + (i % 3) * 3]); }
+    for (let i = 0; i < 6; i++) av.push([-70 + i * 28, -100 + Math.abs(i - 2.5) * 9, 21]);
+    return boucles(arr) + O(0, -60, 96, 80, CHV, 0) + O(-84, 12, 15, 20, PEAU, 7) + O(84, 12, 15, 20, PEAU, 7)
+      + P('M-82,-10 C-84,-100 84,-100 82,-10 C86,46 48,96 0,96 C-48,96 -86,46 -82,-10 Z', PEAU, 8) + boucles(av)
+      + visage(Object.assign({}, q, { iris: '#7a4522', nez: '#c98555', peau: PEAU, by: 56 }))
+      + (q.bave ? P(`M${f + 14},66 q18,0 16,${n(26 + 10 * Math.sin(t * 6))} q-8,14 -15,0 Z`, '#aee6ff', 4) + goutte(f + 23, 104 + (t * 1.4 % 1) * 70, 1) : '')
+      + (q.larme ? goutte(f + 52, 22 + (t * .9 % 1) * 44, 1.25) + goutte(f - 52, 22 + ((t * .9 + .5) % 1) * 44, 1.25) : '')
+      + (q.sueur ? goutte(76, -40 + (t * 1.1 % 1) * 60, 1.4) + goutte(-78, -30 + ((t * 1.1 + .5) % 1) * 60, 1.1) : '')
+      + (q.lun === 1 ? lunettes(f, 0) : q.lun === 2 ? lunettes(f, -92) : '');
+  };
+  const JA = '#ffcf24', JD = '#e09f00';
+  const habitYanis = (q, c) => {
+    const f = q.f * .7, corps = 'M-54,18 C-68,-40 -76,-118 -56,-150 Q0,-170 56,-150 C76,-118 68,-40 54,18 Z';
+    return O(0, -150, 66, 30, JD, 8) + `<clipPath id="${c}"><path d="${corps}"/></clipPath><g clip-path="url(#${c})">` + B(-120, -190, 240, 220, JA, 0)
+      + P('M-120,-190 L-54,-170 C-62,-90 -58,-40 -40,30 L-120,30 Z', JD, 0) + B(-120, -2, 240, 40, JD, 6) + '</g>' + P(corps, 'none', 8)
+      + P(`M${n(f - 28)},-66 H${n(f + 28)} L${n(f + 42)},-14 H${n(f - 42)} Z`, '#ffdf6b', 6) + P('M-50,-152 Q0,-96 50,-152 Q0,-128 -50,-152 Z', JD, 7)
+      + L(`M${n(f - 16)},-122 v34 M${n(f + 16)},-122 v28`, OL, 11) + L(`M${n(f - 16)},-122 v34 M${n(f + 16)},-122 v28`, '#fff', 5);
+  };
+  class Yanis extends Perso {
+    constructor(p, buste) {
+      super(p, { skin: PEAU, skinD: '#b87748', shirt: JA, shirtD: JD, pants: '#3f74c9', shoe: '#fff', shoeD: '#d5dae6', sole: '#c4cad8', build: .88 },
+        { th: 110, sh: 106, tor: 156, ua: 92, fa: 86, hr: 82 }, teteYanis, habitYanis, buste);
+    }
+    // assis en tailleur : cache les jambes ; les dessiner avec C.tailleur dans « objet »
+    assis() { for (const e of [this.toon.nLeg.g, this.toon.fLeg.g, this.toon.seat, this.bassin]) e.setAttribute('visibility', 'hidden'); return this; }
+  }
+  const tailleur = () => { const j = c => { const d = `M${-c * 34},2 L${-c * 108},20 L${c * 26},30`; return O(c * 62, 34, 34, 19, '#fff', 7) + L(d, OL, 58) + L(d, '#3f74c9', 45); }; return j(-1) + j(1); };
+  // Yanis fondu de honte : une flaque jaune et sa tête
+  const flaque = (x, y, s, t) => {
+    const w = 4 * Math.sin(t * 5);
+    return G(P(`M-190,40 C-210,6 -150,-6 -112,-10 C-90,-60 90,-60 112,-10 C150,-8 214,4 190,42 C160,72 60,${n(60 + w)} 10,66 C-60,${n(80 - w)} -160,72 -190,40 Z`, JA, 8)
+      + L('M-140,34 Q-100,48 -60,40', JD, 9) + G(teteYanis({ f: 0, v: 'gene', look: [.9, -.7], lun: 2, sueur: 1, t }), 0, -78 + w, [1.08, .86], -7), x, y, s);
+  };
 
-  const tronc = (c, d, extra = '') => (q, clip) => { const corps = 'M-66,16 C-88,-40 -92,-130 -66,-164 Q0,-182 66,-164 C92,-130 88,-40 66,16 Z'; return `<clipPath id="${clip}"><path d="${corps}"/></clipPath><g clip-path="url(#${clip})">` + B(-120, -190, 240, 220, c, 0) + P('M-120,-190 L-62,-190 C-70,-100 -66,-40 -46,30 L-120,30 Z', d, 0) + extra + '</g>' + P(corps, 'none', 8); };
-  const canardMotif = (x, y, r = 0) => G(P('M-16,2 C-16,16 14,16 16,0 C10,2 6,0 6,-6 C10,-18 -8,-22 -8,-8 C-8,0 -12,-2 -16,2 Z', '#ffb31a', 0) + P('M6,-10 l10,3 -10,3 Z', '#e8543d', 0), x, y, 1.15, r);
-  class Maire extends Perso { constructor(p) {
-    let m = ''; for (let j = 0; j < 5; j++) for (let i = 0; i < 4; i++) m += canardMotif(-72 + i * 48 + (j % 2) * 22, -150 + j * 38, (i * 37 + j * 20) % 30 - 15);
-    const echarpe = [['#2456b8', -17], ['#fff', 0], ['#e8343d', 17]].map(([c, o]) => L(`M${-84 + o},-176 L${70 + o},20`, c, 19)).join('');
-    super(p, { skin: '#f3c19b', skinD: '#d6946b', shirt: '#cfe6ff', shirtD: '#9cc3ee', pants: '#cfe6ff', shoe: '#ff9fbe', shoeD: '#e0709a', sole: '#fff', build: 1.25 }, { th: 78, sh: 76, tor: 166, ua: 88, fa: 80, hr: 80 },
-      q => O(-84, 10, 14, 20, '#f3c19b', 7) + O(84, 10, 14, 20, '#f3c19b', 7) + P('M-92,18 C-112,-4 -100,-40 -78,-44 L-70,14 Z M92,18 C112,-4 100,-40 78,-44 L70,14 Z', '#e9edf5', 7) + P('M-82,-10 C-84,-100 84,-100 82,-10 C86,54 54,92 0,92 C-54,92 -86,54 -82,-10 Z', '#f3c19b', 8)
-        + P('M-84,-44 C-70,-130 10,-172 96,-118 C130,-96 136,-60 128,-26 C112,-60 96,-74 78,-70 L84,-44 Q0,-66 -84,-44 Z', '#7f9cf0', 8) + O(128, -14, 20, 20, '#fff', 7) + B(-90, -62, 180, 26, '#fff', 7, 13) + visage(Object.assign({}, q, { iris: '#6b4a2c', by: 64, nez: '#e88f74' }))
-        + P(`M${q.f},36 C${q.f - 16},24 ${q.f - 50},30 ${q.f - 58},52 C${q.f - 36},56 ${q.f - 14},54 ${q.f},46 C${q.f + 14},54 ${q.f + 36},56 ${q.f + 58},52 C${q.f + 50},30 ${q.f + 16},24 ${q.f},36 Z`, '#e9edf5', 7),
-      tronc('#cfe6ff', '#aed0f5', m + L('M-101,-176 L53,20 M-50,-176 L104,20', OL, 5) + echarpe));
-  } }
-  const HAUTS = [['#e8543d', '#b93a28'], ['#4f8df0', '#3468bd'], ['#ffc83a', '#d99a14'], ['#9d6be0', '#7647b5'], ['#35b89a', '#218a72'], ['#ff8fc0', '#d9609a'], ['#f4f1ea', '#cfc7b6']], PEAUX = ['#ffd3b0', '#c98a5e', '#8a5a3c', '#f3c19b', '#5e3a26'], CHEV = ['#2a1a14', '#8a4a22', '#e8b64a', '#d8d8e2', '#c4472a'];
-  class Passant extends Perso { constructor(p, i = 0) {
-    const [c, d] = HAUTS[i % 7], pe = PEAUX[(i * 3 + 1) % 5], ch = CHEV[(i * 2 + (i >> 2)) % 5], st = i % 4;
-    super(p, { skin: pe, skinD: '#00000033', shirt: c, shirtD: d, pants: ['#34466e', '#6b4a3a', '#4a4258'][i % 3], build: 1.1 }, { th: 84, sh: 82, tor: 166, ua: 84, fa: 76, hr: 78 },
-      q => (st === 1 ? P('M-92,70 C-116,-90 116,-90 92,70 Z', ch, 8) : '') + O(-82, 10, 13, 18, pe, 7) + O(82, 10, 13, 18, pe, 7) + P('M-80,-10 C-82,-98 82,-98 80,-10 C84,52 52,90 0,90 C-52,90 -84,52 -80,-10 Z', pe, 8)
-        + (st === 2 ? P('M-88,-34 C-96,-130 96,-130 88,-34 C40,-54 -40,-54 -88,-34 Z', c, 8) + P('M30,-48 Q120,-54 126,-28 Q80,-26 30,-34 Z', d, 7) : P('M-86,-8 C-104,-120 104,-124 86,-8 C70,-40 40,-56 6,-46 C-30,-40 -66,-46 -86,-8 Z', ch, 8)) + visage(Object.assign({}, q, { iris: '#4a3324', nez: pe })), tronc(c, d));
-  } }
-  const doudou = (x, y, s = 1, r = 0) => G(O(-34, -92, 18, 18, '#c98a4e', 7) + O(34, -92, 18, 18, '#c98a4e', 7) + O(-46, 6, 17, 26, '#c98a4e', 7) + O(46, 6, 17, 26, '#c98a4e', 7) + O(-26, 58, 20, 24, '#c98a4e', 7) + O(26, 58, 20, 24, '#c98a4e', 7) + O(0, 14, 44, 50, '#dba266', 7) + O(0, -58, 46, 42, '#dba266', 7) + O(-16, -64, 5, 6, OL, 0) + O(16, -64, 5, 6, OL, 0) + O(0, -46, 18, 14, '#ffe6c4', 5) + O(0, -51, 6, 5, OL, 0) + B(-16, 6, 28, 26, '#7fa8f0', 5, 2), x, y, s, r);
+  // ---------------------------------------------------------------- sa mère et le vendeur
+  const tronc = (c, d, extra = '', k = [1, 1]) => (q, clip) => {
+    const corps = 'M-66,16 C-88,-40 -92,-130 -66,-164 Q0,-182 66,-164 C92,-130 88,-40 66,16 Z';
+    return G(`<clipPath id="${clip}"><path d="${corps}"/></clipPath><g clip-path="url(#${clip})">` + B(-120, -190, 240, 220, c, 0)
+      + P('M-120,-190 L-62,-190 C-70,-100 -66,-40 -46,30 L-120,30 Z', d, 0) + extra + '</g>' + P(corps, 'none', 7), 0, 0, k);
+  };
+  const teteMere = q => {
+    const f = q.f, r = d => L(d, OL, 15) + L(d, '#f0323f', 8);
+    return O(0, -134, 46, 42, CHV, 8) + L('M-22,-146 Q0,-164 22,-146', BOUCLE, 7) + P('M-98,30 C-120,-130 120,-130 98,30 C80,50 -80,50 -98,30 Z', CHV, 8)
+      + O(-90, 16, 14, 19, PEAU, 7) + O(90, 16, 14, 19, PEAU, 7) + P('M-88,-6 C-88,-92 88,-92 88,-6 C94,56 56,94 0,94 C-56,94 -94,56 -88,-6 Z', PEAU, 8)
+      + P('M-88,-6 C-96,-112 96,-112 88,-6 C70,-30 44,-66 0,-72 C-44,-66 -70,-30 -88,-6 Z', CHV, 7) + L('M-44,-76 Q-20,-92 6,-94', BOUCLE, 7)
+      + visage(Object.assign({}, q, { iris: '#7a4522', nez: '#c98555', peau: PEAU, by: 58, sourcils: false }))
+      + r(`M${f - 66},0 a34,36 0 1 0 68,0 a34,36 0 1 0 -68,0 Z`) + r(`M${f - 2},0 a34,36 0 1 0 68,0 a34,36 0 1 0 -68,0 Z`) + L(`M${f - 48},-50 l28,8 M${f + 48},-50 l-28,8`, OL, 9);
+  };
+  class Mere extends Perso {
+    constructor(p, buste) {
+      super(p, { skin: PEAU, skinD: '#b87748', shirt: '#9a5be0', shirtD: '#7440b5', pants: '#4a4258', shoe: '#f0323f', shoeD: '#b5222b', build: 1.5, large: [92, 150] },
+        { th: 56, sh: 54, tor: 138, ua: 84, fa: 78, hr: 82 }, teteMere, tronc('#9a5be0', '#7440b5', L('M-80,-20 H80', '#7440b5', 7), [1.42, .84]), buste);
+    }
+  }
+  const PV = '#f0b98f';
+  const teteVendeur = q => {
+    const f = q.f, l = q.leve || 0;
+    return O(-94, 14, 15, 21, PV, 7) + O(94, 14, 15, 21, PV, 7) + P('M-92,-14 C-92,-96 92,-96 92,-14 C100,70 62,100 0,100 C-62,100 -100,70 -92,-14 Z', PV, 8)
+      + visage(Object.assign({}, q, { iris: '#4a3324', nez: '#dd8f62', peau: '#dd9a6c', by: 84, sourcils: false }))
+      + P(`M${f},42 C${f - 16},28 ${f - 58},32 ${f - 82},66 C${f - 56},74 ${f - 20},78 ${f},62 C${f + 20},78 ${f + 56},74 ${f + 82},66 C${f + 58},32 ${f + 16},28 ${f},42 Z`, CHV, 7)
+      + L(`M${f - 54},56 q18,-10 34,-6 M${f + 54},56 q-18,-10 -34,-6`, BOUCLE, 5)
+      + P('M-98,-58 C-104,-160 104,-160 98,-58 Q0,-84 -98,-58 Z', '#e8343d', 8) + P('M-88,-66 Q0,-96 88,-66 Q104,-44 78,-46 Q0,-66 -78,-46 Q-104,-44 -88,-66 Z', '#b5222b', 7) + L('M-62,-104 Q-50,-122 -30,-128', '#ff8a8f', 8)
+      + L(`M${f - 52},-34 L${f - 10},-31`, OL, 14) + L(`M${f + 10},${n(-36 - l * 10)} Q${f + 34},${n(-42 - l * 30)} ${f + 56},${n(-34 - l * 8)}`, OL, 14);
+  };
+  class Vendeur extends Perso {
+    constructor(p, buste) {
+      super(p, { skin: PV, skinD: '#cf8c60', shirt: '#7d8aa3', shirtD: '#5d6981', pants: '#6b4a3a', build: 1.65, large: [98, 108, true] }, { th: 92, sh: 88, tor: 178, ua: 98, fa: 86, hr: 86 }, teteVendeur,
+        tronc('#7d8aa3', '#5d6981', L('M-40,-176 L-32,-118 M40,-176 L32,-118', OL, 20) + L('M-40,-176 L-32,-118 M40,-176 L32,-118', '#fff', 10) + P('M-46,-122 H46 L62,40 H-62 Z', '#fff', 6) + P('M-26,-56 H26 V-26 Q0,-12 -26,-26 Z', '#e3e9f2', 5), [1.55, 1.08]), buste);
+    }
+  }
 
-  // ---------------------------------------------------------------- décors (monde de x -600 à 1700)
-  const lune = (x, y, r) => P(`M${x + r * .3},${y - r} A${r},${r} 0 1 0 ${x + r * .3},${y + r} A${r * 1.35},${r * 1.35} 0 0 1 ${x + r * .3},${y - r} Z`, '#fff3b8', 6);
-  const cuisine = (o = {}) => { const { nuit = false, fenetre = [790, 560], evier = true, sol = 1200 } = o; let s = B(-700, -500, 2500, sol + 500, '#ffd45c', 0);
-    for (let i = -7; i < 19; i++) s += B(i * 100, -500, 46, sol + 500, '#ffdf82', 0);
-    let c = ''; for (let j = 0; j < 3; j++) for (let i = -9; i < 23; i++) c += B(i * 80, sol - 270 + j * 70, 74, 64, (i + j) % 2 ? '#fff4d8' : '#ffe9b8', 0, 6);
-    s += B(-700, sol - 280, 2500, 280, '#eebb45', 0) + c + L(`M-700,${sol - 284} H1800`, OL, 7) + B(-700, sol - 36, 2500, 36, '#c9713c', 7) + B(-700, sol, 2500, 1300, '#f0d9ae', 0) + L(`M-700,${sol} H1800`, OL, 7);
-    let d = ''; for (let i = -8; i < 20; i++) d += `M${540 + (i - 5.4) * 130},${sol} L${540 + (i - 5.4) * 330},${sol + 900} `; s += L(d, '#e2c48e', 6) + L(`M-700,${sol + 70} H1800 M-700,${sol + 175} H1800 M-700,${sol + 330} H1800 M-700,${sol + 550} H1800`, '#e2c48e', 6);
-    let v = ''; if (fenetre) { const [x, y] = fenetre; v = B(x - 140, y - 150, 280, 300, nuit ? '#1c2a6e' : '#8fdcff', 10, 8) + (nuit ? lune(x + 62, y - 14, 60) + [[-90, -90], [-60, 60], [100, 90], [-100, 0]].map(([a, b]) => etincelle(x + a, y + b, 12, '#fff')).join('') : O(x + 60, y - 70, 40, 40, '#ffe14a', 0) + nuage(x - 50, y + 20, 50, '#fff', 0)) + L(`M${x},${y - 150} V${y + 150} M${x - 140},${y} H${x + 140}`, OL, 9)
-      + P(`M${x - 172},${y - 172} H${x + 172} V${y - 110} Q${x + 130},${y - 80} ${x + 86},${y - 110} Q${x + 43},${y - 80} ${x},${y - 110} Q${x - 43},${y - 80} ${x - 86},${y - 110} Q${x - 130},${y - 80} ${x - 172},${y - 110} Z`, '#ff6b5e', 8) + B(x - 166, y + 146, 332, 26, '#fff', 8, 6); }
-    if (evier) { s += B(640, sol - 300, 560, 300, '#58b8c4', 9) + B(620, sol - 330, 600, 44, '#fff', 9, 8) + L(`M830,${sol - 286} V${sol} M1010,${sol - 286} V${sol}`, OL, 7) + O(806, sol - 160, 9, 9, '#ffd23f', 5) + O(856, sol - 160, 9, 9, '#ffd23f', 5) + vaisselle(730, sol - 330, .75) + vaisselle(930, sol - 330, .9, 4) + L(`M1060,${sol - 330} V${sol - 450} Q1060,${sol - 500} 1010,${sol - 490}`, OL, 32) + L(`M1060,${sol - 334} V${sol - 450} Q1060,${sol - 500} 1010,${sol - 490}`, '#c3cedd', 18); }
-    return nuit ? s + B(-700, -500, 2500, 3000, '#1d2c8c', 0, 0, 'opacity=".8"') + v : s + v; };
-  const vaisselle = (x, y, s = 1, k = 0) => { let q = ''; const C = ['#fff', '#ff9f8a', '#9adcf0', '#ffe07a', '#c9b4f5']; for (let i = 0; i < 6; i++) q += O((i % 2 ? 7 : -7) * (i % 3), -12 - i * 21, 78 - i * 4, 15, C[(i + k) % 5], 7); return G(q + P('M-34,-138 h60 v-52 h-60 Z M26,-178 q28,2 26,20 q-2,14 -26,12', C[(k + 2) % 5], 7), x, y, s); };
-  const immeuble = (x, y, w, ht, c, i) => { let s = B(x, y - ht, w, ht, c, 8); for (let j = 0; j < Math.floor((ht - 330) / 130); j++) for (let k = 0; k < 2; k++) s += B(x + w * (.16 + k * .42), y - ht + 40 + j * 130, w * .26, 80, '#d8f4ff', 7, 4) + B(x + w * (.13 + k * .42), y - ht + 118 + j * 130, w * .32, 12, '#fff', 5);
-    let a = ''; for (let k = 0; k < 6; k++) a += P(`M${n(x - 12 + k * (w + 24) / 6)},${y - 260} h${n((w + 24) / 6)} v52 a${n((w + 24) / 12)},22 0 0 1 ${n(-(w + 24) / 6)},0 Z`, (k + i) % 2 ? '#fff' : ['#ff6b5e', '#35b89a', '#5a8ff0'][i % 3], 6); return s + B(x + w * .12, y - 220, w * .76, 180, '#ffe9b0', 7) + a; };
-  const rue = () => B(-700, -500, 2500, 1700, '#7fd4ff', 0) + O(890, 420, 100, 100, '#ffe14a', 8) + nuage(250, 440, 110, '#fff', 0) + nuage(620, 380, 70, '#fff', 0) + immeuble(-420, 1180, 330, 760, '#c9b4f5', 2) + immeuble(-80, 1180, 330, 640, '#ffb38a', 0) + immeuble(258, 1180, 320, 780, '#ffe08a', 1) + immeuble(586, 1180, 300, 600, '#a8e6c4', 2) + immeuble(894, 1180, 330, 720, '#ff9fbe', 0) + immeuble(1232, 1180, 330, 640, '#9adcf0', 1)
-    + B(-700, 1180, 2500, 1200, '#e9dcc8', 0) + L('M-700,1180 H1800', OL, 8) + L('M-700,1330 H1800', '#cdbb9f', 7);
-  const brocante = () => { let s = B(-700, -500, 2500, 1700, '#9be3f7', 0) + O(150, 430, 80, 80, '#ffe14a', 8) + nuage(480, 400, 80, '#fff', 0) + P('M-700,1180 V860 Q-200,720 300,850 Q800,700 1800,860 V1180 Z', '#8fd67a', 7);
-    const tente = (x, c, d) => { let a = ''; for (let k = 0; k < 6; k++) a += P(`M${x - 40 + k * 13},620 L${x - 170 + k * 57 - 0},780 h57 L${x - 27 + k * 13},620 Z`, k % 2 ? '#fff' : c, 6) + P(`M${x - 170 + k * 57},780 h57 v26 a28,24 0 0 1 -57,0 Z`, k % 2 ? '#fff' : c, 6); return L(`M${x - 150},800 V1180 M${x + 150},800 V1180`, OL, 18) + a + B(x - 170, 1010, 340, 170, d, 8) + L(`M${x - 170},1050 H${x + 170}`, OL, 5); };
-    s += tente(130, '#ff6b5e', '#ffc46b') + tente(930, '#9d6be0', '#7fd6c2') + P('M60,1010 l14,-90 h44 l14,90 Z', '#5a8ff0', 7) + O(96, 916, 24, 9, '#345fb0', 6) + P('M200,1010 v-70 M160,940 l18,-64 h44 l18,64 Z', '#ffd23f', 7) + vaisselle(890, 1010, .6, 2) + G(O(0, 0, 44, 44, '#fff', 8) + L('M0,0 V-26 M0,0 L18,10', OL, 7), 1000, 966);
-    let g = '', d = 'M-100,560 Q540,700 1180,560'; for (let i = 0; i < 15; i++) { const k = (i + .5) / 15, x = -100 + 1280 * k, y = 560 + 280 * k * (1 - k); g += P(`M${n(x - 28)},${n(y)} h56 l-28,58 Z`, ['#ff6b5e', '#ffd23f', '#35b89a', '#5a8ff0'][i % 4], 6); }
-    return s + L(d, OL, 7) + g + B(-700, 1180, 2500, 1200, '#e8cf9a', 0) + L('M-700,1180 H1800', OL, 8); };
+  // ---------------------------------------------------------------- objets
+  const chiffre = (t, x, y, s, c) => `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="Anton" font-size="${s}" fill="${c}">${t}</text>`;
+  const billet = (x, y, s = 1, r = 0, k = 1) => G(B(-62, -34, 124, 68, '#7ed492', 7, 6) + B(-50, -23, 100, 46, 'none', 0, 4, 'stroke="#3f9f5c" stroke-width="4"') + O(0, 0, 19, 19, '#d9f7dc', 0) + chiffre('€', 0, 1, 29, '#2c7d46'), x, y, [s, s * k], r);
+  const billet20 = (x, y, s = 1, r = 0) => G(P('M-66,-30 L-34,-38 L2,-31 L36,-39 L65,-28 L59,2 L66,32 L30,37 L-4,31 L-38,39 L-64,30 L-58,0 Z', '#8fcbff', 5)
+    + P('M-34,-38 L-20,0 L-38,39 L-64,30 L-58,0 L-66,-30 Z M36,-39 L46,0 L30,37 L66,32 L59,2 L65,-28 Z', '#5fa6ea', 0) + L('M-34,-38 L-20,0 L-38,39 M36,-39 L46,0 L30,37 M-58,0 L-20,0 M46,0 L59,2', '#2f6fb3', 3) + mot('20 €', 8, 1, 40, '#fff', -3, 7, 'Anton'), x, y, s, r);
+  const billet500 = (x, y, s = 1, r = 0) => G(B(-74, -38, 148, 76, '#b78bff', 5, 6) + B(-65, -29, 130, 58, 'none', 0, 4, 'stroke="#7a4ad0" stroke-width="3"') + mot('500 €', 0, 2, 44, '#fff', 0, 7, 'Anton'), x, y, s, r);
+  const portefeuille = (x, y, s = 1, r = 0) => G(P('M-100,-46 Q0,-66 100,-46 L96,20 H-96 Z', '#5e3419', 6) + P('M-88,-34 Q0,-52 88,-34 L84,20 H-84 Z', '#2c1609', 0) + P('M-108,-14 Q0,14 108,-14 L102,66 Q0,86 -102,66 Z', '#a8622f', 6)
+    + L('M-92,4 Q0,28 92,4 M-90,54 Q0,72 90,54', '#e0a066', 3.5, 'stroke-dasharray="9 8"') + L('M0,10 V78', '#6d3d1a', 8) + B(24, 26, 52, 32, '#c67a40', 4, 5) + O(50, 42, 6, 6, '#ffd23f', 3), x, y, s, r);
+  const mouche = (x, y, s, t) => {
+    const b = 26 * Math.sin(t * 60);
+    return G(G(O(-20, -20, 14, 26, '#e8f6ff', 5), 0, 0, 1, -35 + b) + G(O(20, -20, 14, 26, '#e8f6ff', 5), 0, 0, 1, 35 - b) + O(0, 6, 22, 26, '#4a4460', 6) + O(-10, -12, 12, 13, '#fff', 5) + O(11, -12, 12, 13, '#fff', 5)
+      + O(-8, -10, 4.5, 5, OL, 0) + O(9, -10, 4.5, 5, OL, 0) + L('M-7,8 Q0,14 7,8', '#fff', 4), x, y, s, 8 * Math.sin(t * 9));
+  };
+  const vapeur = (x, y, s, t) => { let r = ''; for (let i = -1; i <= 1; i++) { const u = 10 * Math.sin(t * 4 + i * 2), d = `M${i * 58},0 C${n(i * 58 + 26 + u)},-26 ${n(i * 58 - 26 + u)},-48 ${n(i * 58 + u)},-78`; r += L(d, OL, 20) + L(d, '#fff', 10); } return G(r, x, y, s); };
+  // le kebab : centre (0, 0), environ 260 x 330 à s = 1
+  const kebab = (x, y, s = 1, r = 0, t = 0, o = {}) => {
+    const { v = 'joie', look = [0, 0] } = o; let g = '';
+    for (let i = 0; i < 6; i++) g += O(-85 + i * 34, -92 - 16 * Math.sin((i + .5) / 6 * Math.PI), 25, 23, i % 2 ? '#5fc24d' : '#7ddb62', 6);
+    for (const [a, b] of [[-58, -92], [4, -110], [64, -90]]) g += O(a, b, 28, 26, '#f0402f', 6) + O(a, b, 16, 15, '#ff8068', 0);
+    for (let i = 0; i < 6; i++) g += G(B(-28, -13, 56, 27, i % 2 ? '#c9782a' : '#e39a35', 6, 12) + L('M-14,-4 H8', '#ffd28a', 4), -76 + i * 31, -70 + (i % 2) * 9, 1, i % 2 ? 26 : -24);
+    return G(vapeur(0, -178, .85, t) + P('M-112,-50 C-126,-196 126,-196 112,-50 Z', '#e8b064', 8) + L('M-84,-112 C-70,-146 -40,-154 -14,-156', '#ffe0a8', 8) + g + P('M-114,-62 C-70,-40 70,-40 114,-62 C120,20 100,90 74,130 H-74 C-100,90 -120,20 -114,-62 Z', '#f5c57c', 8) + L('M-96,-26 Q-94,4 -86,28', '#ffe6b5', 9)
+      + G(visage({ v, look, f: 0, t, nez: '#e8a357', iris: '#5a3a1e', by: 44, blink: ((t + .4) % 2.3) < .09 ? 1 : 0 }), 0, -8, .74)
+      + P('M-118,40 L-88,58 L-59,40 L-29,58 L0,40 L29,58 L59,40 L88,58 L118,40 L70,166 Q68,176 56,176 H-56 Q-68,176 -70,166 Z', '#fff', 8) + mot('KEBAB', 0, 102, 50, '#f0402f', 0, 0) + L('M-62,142 H62', '#f0402f', 8), x, y, s, r);
+  };
+  // l'ordinateur : centre de l'écran (0, 0), environ 400 x 340 à s = 1. fente : une fente sous le mot
+  const ordi = (x, y, s = 1, r = 0, o = {}) => G(P('M-176,128 H176 L212,196 Q212,212 196,212 H-196 Q-212,212 -212,196 Z', '#5a5f6e', 8) + P('M-150,142 H150 L166,172 H-166 Z', '#2f323d', 0) + L('M-154,158 H154', '#6d7385', 5) + B(-42, 182, 84, 14, '#434855', 0, 5)
+    + B(-180, -130, 360, 258, '#454a58', 8, 18) + B(-158, -108, 316, 214, '#fff6e6', 5, 8)
+    + `<text x="0" y="${o.fente ? -46 : 2}" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="${o.fente ? 66 : 82}" fill="#2b2f3a">Claude</text>` + (o.fente ? B(-112, 28, 224, 24, OL, 0, 12) : ''), x, y, s, r);
+  const bulle = (x, y, r, f = '#fff', petits = []) => {
+    let d = ''; const N = 13;
+    for (let i = 0; i <= N; i++) { const a = i / N * 6.2832; d += i ? ` A${n(r * .27)},${n(r * .27)} 0 0 1 ${n(x + Math.cos(a) * r)},${n(y + Math.sin(a) * r)}` : `M${n(x + r)},${n(y)}`; }
+    return P(d + 'Z', f, 9) + petits.map(([a, b, q]) => O(a, b, q, q * .85, f, 8)).join('');
+  };
+  const terre = (x, y, r, t) => {
+    const i = id('t');
+    return O(x, y, r, r, '#3fa9f5', 0) + `<clipPath id="${i}"><circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}"/></clipPath><g clip-path="url(#${i})">`
+      + G(P('M-1.05,-.5 C-.8,-1 -.3,-.95 -.2,-.7 C-.1,-.5 -.45,-.5 -.5,-.3 C-.6,-.1 -.95,0 -1.1,-.2 Z M.2,-1 C.6,-1 1,-.7 1,-.3 C.8,-.2 .75,-.45 .5,-.5 C.3,-.55 .1,-.8 .2,-1 Z M-.8,.45 C-.5,.4 -.35,.6 -.45,.85 C-.6,1 -.9,.8 -.8,.45 Z M.6,.35 C.9,.25 1.1,.5 .9,.8 C.7,.95 .45,.6 .6,.35 Z', '#5fcf62', 0), x, y, r) + '</g>' + O(x, y, r, r, 'none', 10)
+      + G(visage({ v: 'riant', f: 0, t, nez: '#2f86cf', iris: '#3a2a1e', by: 48, look: [Math.sin(t * 5) * .5, 0] }), x, y - r * .08, r / 118);
+  };
+  // main qui montre du doigt : le bout du doigt est en (0, 0), la main en dessous
+  const doigt = (x, y, s, r, c = PEAU) => G(P('M-13,8 C-14,-10 14,-10 13,8 L16,62 C40,56 62,70 60,96 C58,130 -6,136 -20,108 C-28,90 -16,78 -14,62 Z', c, 5) + L('M22,74 q14,4 18,16 M8,96 q16,2 24,12', '#b87748', 4), x, y, s, r);
+
+  // le téléphone et son jeu : centre (0, 0), 300 x 480 à s = 1 ; le sol du jeu est à y = 128
+  const decorJeu = () => B(-135, -215, 270, 430, '#7fd4ff', 0) + nuage(-60, -120, 34, '#fff', 0) + nuage(70, -160, 26, '#fff', 0) + B(-135, 128, 270, 215, '#5fcf62', 0) + L('M-135,128 H135', OL, 5) + L('M-100,160 h30 M-20,180 h36 M60,156 h28', '#3fa84a', 6);
+  const souche = (x, y, s) => G(P('M-30,0 L-26,-52 H26 L30,0 Z', '#b0703a', 7) + O(0, -52, 26, 10, '#eac08a', 6) + L('M-10,-30 v16 M10,-34 v12', '#7d4a20', 5), x, y, s);
+  class Tel {
+    constructor(p) {
+      this.root = E('g', {}, p); this.bas = E('g', {}, this.root); const i = id('tel');
+      E('g', {}, this.root).innerHTML = `<clipPath id="${i}"><rect x="-135" y="-215" width="270" height="430" rx="16"/></clipPath>`;
+      this.ecran = E('g', { 'clip-path': `url(#${i})` }, this.root); this.fond = E('g', {}, this.ecran); this.canard = new Canard(this.ecran); this.haut = E('g', {}, this.root);
+    }
+    set(o = {}) {
+      const { x = 540, y = 830, s = 1, r = 0, t = 0, canard = {}, obstacle = true } = o;
+      this.root.setAttribute('transform', `translate(${n(x)},${n(y)}) rotate(${n(r)}) scale(${s.toFixed(3)})`);
+      this.bas.innerHTML = B(-150, -240, 300, 480, '#3a3f4e', 9, 34); this.fond.innerHTML = decorJeu() + (obstacle ? souche(98, 142, .95) : '');
+      this.canard.set(Object.assign({ x: -24, y: 146, s: .47, t }, canard)); this.haut.innerHTML = B(-135, -215, 270, 430, 'none', 6, 16) + B(-34, -231, 68, 8, OL, 0, 4); return this;
+    }
+  }
+  const comptoir = y => { let s = B(-200, y, 1500, 1200, '#e8543d', 9); for (let i = -1; i < 9; i++) s += B(-60 + i * 150, y + 60, 70, 1200, '#fff', 0, 0, 'opacity=".22"'); return s + B(-200, y - 34, 1500, 74, '#ffe1a6', 9); };
 
   // bout de l'aile du canard, pour lui mettre un objet « en main » (cote 1 = celle de droite, -1 = l'autre)
   const aile = (x, y, s, dir, a, cote = 1) => { const r = a * Math.PI / 180; return [x + s * dir * cote * (104 + 132 * Math.sin(r)), y + s * (-206 + 132 * Math.cos(r))]; };
-  window.C = { OL, E, n, cl, lerp, out, io, ressort, h, P, L, O, B, G, mot, boum, rayons, halo, glace, billet, piece, casserole, passoire, louche, prise, papier, coeur, fraise, etincelle, nuage, Frigo, douze, Gus, Maire, Passant, Perso, bonnet, doudou, vaisselle, cuisine, rue, brocante, lune, aile, HAUTS, PEAUX };
+  window.C = { OL, E, n, cl, lerp, out, io, ressort, h, P, L, O, B, G, mot, boum, rayons, halo, etincelle, nuage, visage, Perso, Yanis, Mere, Vendeur, tailleur, flaque, billet, billet20, billet500, portefeuille, mouche, kebab, ordi, bulle, terre, doigt, Tel, souche, comptoir, aile };
 })();

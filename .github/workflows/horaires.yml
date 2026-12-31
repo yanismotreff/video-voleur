@@ -7,13 +7,11 @@ on:
     - { cron: "47 18 * * *", timezone: "Europe/Paris" }   # secours
     - { cron: "7 22 * * *", timezone: "Europe/Paris" }    # sans réponse à 22 h : l'histoire est acceptée
     - { cron: "7 23 * * *", timezone: "Europe/Paris" }    # secours
-    - { cron: "53 6 * * *", timezone: "Europe/Paris" }    # partie 1, prête à 10 h
+    - { cron: "53 6 * * *", timezone: "Europe/Paris" }    # la vidéo, prête à 10 h
     - { cron: "53 7 * * *", timezone: "Europe/Paris" }    # secours
-    - { cron: "53 10 * * *", timezone: "Europe/Paris" }   # partie 2, prête à 14 h
-    - { cron: "53 11 * * *", timezone: "Europe/Paris" }   # secours
   workflow_dispatch:
     inputs:
-      essai: { description: "Essai : dit ce qui serait lancé, sans rien lancer", required: true, type: choice, default: "partie 1", options: ["histoire", "22 h", "partie 1", "partie 2"] }
+      essai: { description: "Essai : dit ce qui serait lancé, sans rien lancer", required: true, type: choice, default: "vidéo", options: ["histoire", "22 h", "vidéo"] }
 permissions: { contents: read, actions: write, issues: write }
 concurrency: { group: horaires, cancel-in-progress: false }
 jobs:
@@ -30,17 +28,16 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}", H: "${{ github.event.schedule }}", ESSAI: "${{ inputs.essai }}", REPO: "${{ github.repository }}", MOI: "${{ github.repository_owner }}" }
         run: |
           fais() { if [ -n "$ESSAI" ]; then echo "ESSAI, je lancerais : $*"; else "$@"; fi; }
-          case "$H$ESSAI" in "47 "*|histoire) fais gh workflow run histoire.yml; exit 0;; "7 "*|"22 h") C=0;; "53 6 "*|"53 7 "*|"partie 1") C=1;; *) C=2;; esac
+          case "$H$ESSAI" in "47 "*|histoire) fais gh workflow run histoire.yml; exit 0;; "7 "*|"22 h") C=0;; *) C=1;; esac
           # une histoire attend encore : sans réponse à 22 h (ou au plus tard le matin), elle est acceptée
           N=$(jq -r '[.[]|select(.statut=="proposée")][0].id // ""' histoires/liste.json)
-          if [ -n "$N" ] && [ "$C" != 2 ]; then
-            I=$(gh issue list --state open --limit 100 --json number,title --jq ".[]|select(.title==\"Histoire $N à lire\")|.number" | head -1); [ -z "$I" ] || fais gh issue comment "$I" --body "@$MOI Pas de réponse à 22 h : je fabrique cette histoire avec mes choix. La partie 1 sera prête vers 10 h et la partie 2 vers 14 h."
+          if [ -n "$N" ]; then
+            I=$(gh issue list --state open --limit 100 --json number,title --jq ".[]|select(.title==\"Histoire $N à lire\")|.number" | head -1); [ -z "$I" ] || fais gh issue comment "$I" --body "@$MOI Pas de réponse à 22 h : je fabrique cette histoire avec mes choix. La vidéo sera prête vers 10 h."
             fais gh workflow run decision.yml -f reponse="oui, fabrique-la"; exit 0
           fi
           [ "$C" != 0 ] || exit 0
           CRENEAU=$C GITHUB_OUTPUT=/tmp/etat node usine/jour.mjs etat
-          if grep -qx go=true /tmp/etat; then fais gh workflow run fabriquer.yml -f creneau=$C; exit 0; fi
-          [ "$C" = 1 ] || exit 0
+          if grep -qx go=true /tmp/etat; then fais gh workflow run fabriquer.yml; exit 0; fi
           # rien n'est prêt : prévenir une seule fois par jour
           J=$(TZ=Europe/Paris date +%d/%m/%Y)
           if ! jq -e 'any(.[]; .statut=="acceptée")' histoires/liste.json > /dev/null; then

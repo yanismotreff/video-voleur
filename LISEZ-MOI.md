@@ -1,29 +1,28 @@
 # L'usine à vidéos
 
-Chaque histoire raconte quelqu'un parti de zéro qui devient riche, vu par le canard, témoin et narrateur (« Le canard a tout vu »). Elle est complète, coupée en 2 parties de 45 à 60 secondes, avec un compteur d'argent en haut de l'image et une couverture par partie. Tout se fabrique sur GitHub, avec `cartoon-shorts`, le look « comic » et une copie de ta voix (Pocket TTS, gratuit).
+Chaque histoire raconte quelqu'un parti de zéro qui devient riche, avec le canard du compte « Le canard a tout vu ». Elle est complète, en une seule partie d'environ 30 secondes, avec un compteur d'argent et une couverture. La vidéo n'a aucune voix : elle arrive avec le texte pour ElevenLabs et la seconde où commence chaque phrase. Tout se fabrique sur GitHub, avec `cartoon-shorts` et le look « comic ».
 
 ## Les boutons (onglet Actions, puis « Run workflow »)
 
 1. **Raconter une nouvelle histoire** : l'usine invente une histoire et la range dans l'onglet Issues. Si tu lui donnes une idée, l'histoire est acceptée d'avance.
 2. **Accepter ou refuser l'histoire** : « oui » prévoit la fabrication aux prochains horaires (tu peux choisir un autre titre ou une autre première phrase), « non » fait écrire une autre histoire.
-3. **Fabriquer la suite** : fabrique tout de suite la prochaine partie. À relancer aussi après une panne.
+3. **Fabriquer la suite** : fabrique tout de suite la prochaine vidéo. À relancer aussi après une panne.
 
 Les vidéos finies sont dans l'onglet Releases, en brouillon. Rien n'est publié sur TikTok.
 
 ## La clé
 
-Deux secrets sont nécessaires (Settings, Secrets and variables, Actions) : `CLAUDE_CODE_OAUTH_TOKEN`, obtenu avec `claude setup-token`, et `HF_TOKEN` pour Pocket TTS.
+Un secret est nécessaire (Settings, Secrets and variables, Actions) : `CLAUDE_CODE_OAUTH_TOKEN`, obtenu avec `claude setup-token`.
 
-## Ta voix
+## La musique
 
-Ton enregistrement est dans la release brouillon « Ma-voix2 », et chaque vidéo la nettoie comme en studio (l'ancien est dans « Ma-voix »). Ne les publie jamais. Si tu changes celui de « Ma-voix2 », il doit être vérifié avant que les vidéos puissent l'utiliser. Ta voix et les vidéos vont seulement dans des brouillons, jamais dans le dépôt.
+Elle est dans la release brouillon « musique » et passe en boucle, très bas, dans chaque vidéo. Pour en changer, remplace le fichier. Ne publie jamais ce brouillon.
 
 ## Les horaires (heure de Paris)
 
 - 17 h 47 : nouvelle histoire, à lire vers 18 h dans l'onglet Issues. Réponds avec le bouton 2.
 - 22 h 07 : sans réponse, l'histoire est acceptée avec les choix de l'usine.
-- 6 h 53 : partie 1, prête à 10 h.
-- 10 h 53 : partie 2, prête à 14 h.
+- 6 h 53 : la vidéo, prête à 10 h.
 
 Chaque lancement a un secours une heure plus tard. Pour tout arrêter : Actions, « Horaires (automatique) », menu « … », Disable workflow.
 

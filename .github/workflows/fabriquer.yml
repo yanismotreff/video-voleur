@@ -1,26 +1,23 @@
 name: "3. Fabriquer la suite"
-run-name: Fabriquer la prochaine partie
+run-name: Fabriquer la prochaine vidéo
 on:
-  workflow_dispatch:
-    inputs:
-      creneau: { description: "1 = seulement une partie 1 ; 2 = la prochaine partie à faire", required: true, type: choice, default: "2", options: ["1", "2"] }
+  workflow_dispatch: {}
 permissions: { contents: read }
 concurrency: { group: fabriquer, cancel-in-progress: false }
 jobs:
   ecrire:
-    name: Voix
+    name: Quelle histoire ?
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    permissions: { contents: write }
+    timeout-minutes: 10
     outputs: { go: "${{ steps.e.outputs.go }}", id: "${{ steps.q.outputs.id }}", partie: "${{ steps.q.outputs.partie }}", dossier: "${{ steps.q.outputs.dossier }}", dessine: "${{ steps.q.outputs.dessine }}", titre: "${{ steps.q.outputs.titre }}" }
     steps:
       - uses: actions/checkout@v7
-        with: { ref: main }
+        with: { ref: main, persist-credentials: false }
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
-      - name: Quelle partie ?
+      - name: Quelle histoire ?
         id: q
-        env: { CRENEAU: "${{ inputs.creneau }}" }
+        env: { CRENEAU: "1" }
         run: node usine/jour.mjs etat
       - name: Vérifier la clé
         id: e
@@ -28,34 +25,6 @@ jobs:
         run: |
           if [ "$GO" = true ] && [ "$DESSINE" != true ] && [ -z "$C" ]; then GO=false; echo "::warning::En attente : ajoute le secret CLAUDE_CODE_OAUTH_TOKEN."; echo "## En attente : il manque le secret CLAUDE_CODE_OAUTH_TOKEN" >> "$GITHUB_STEP_SUMMARY"; fi
           echo "go=$GO" >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-python@v7
-        if: steps.e.outputs.go == 'true'
-        with: { python-version: "3.12" }
-      # Dépôt public : la voix va seulement dans une release BROUILLON. Ni commit (.gitignore), ni artefact, ni cache.
-      - name: Récupérer mon enregistrement
-        if: steps.e.outputs.go == 'true'
-        env: { GH_TOKEN: "${{ github.token }}", D: "${{ steps.q.outputs.dossier }}", V: "voix-${{ steps.q.outputs.id }}-${{ steps.q.outputs.partie }}" }
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null
-          bash usine/enregistrement.sh; rm -f "$D"/voix*.mp3
-          if [ "$(gh release view "$V" --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then gh release download "$V" --dir "$D" > /dev/null; fi
-          bash usine/outils_voix.sh
-      - name: Lire l'histoire avec ma voix
-        if: steps.e.outputs.go == 'true'
-        env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}", D: "${{ steps.q.outputs.dossier }}" }
-        run: MA_VOIX="$RUNNER_TEMP/voix/voix.wav" python usine/voix.py "$D" clonee
-      - name: Garder la voix dans un brouillon
-        if: steps.e.outputs.go == 'true'
-        env: { GH_TOKEN: "${{ github.token }}", D: "${{ steps.q.outputs.dossier }}", V: "voix-${{ steps.q.outputs.id }}-${{ steps.q.outputs.partie }}" }
-        run: |
-          if [ "$(gh release view "$V" --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then gh release delete "$V" --yes; fi
-          gh release create "$V" --draft --title "Voix provisoire $V" --notes "Brouillon privé, effacé quand la vidéo est prête." "$D"/voix*.mp3 > /dev/null
-          [ "$(gh release view "$V" --json isDraft --jq .isDraft)" = true ]
-      - name: Garder les temps de la voix
-        if: steps.e.outputs.go == 'true'
-        run: |
-          git config user.name "Studio automatique"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add histoires; git diff --cached --quiet || git commit -qm "Temps de la voix"; for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done; git fetch -q origin main; git merge-base --is-ancestor HEAD origin/main
   dessiner:
     name: Animer les scènes
     needs: ecrire
@@ -71,7 +40,7 @@ jobs:
       - name: Animer
         env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", MODELE_DESSIN: "${{ vars.MODELE_DESSIN }}", D: "${{ needs.ecrire.outputs.dossier }}" }
         run: |
-          /usr/bin/python3 usine/factice.py "$D"; node usine/dessine.mjs "$D"
+          node usine/muet/dessine.mjs "$D"
           if grep -rqF -- "$CLAUDE_CODE_OAUTH_TOKEN" histoires; then echo "::error::une clé se trouvait dans les fichiers, rien n'est gardé"; exit 1; fi
           mkdir -p /tmp/envoi && tar cf /tmp/envoi/scenes.tar "$D/scenes" "$(dirname "$D")/commun.js"
       - uses: actions/upload-artifact@v7
@@ -104,7 +73,7 @@ jobs:
     if: "!cancelled() && needs.garder.result == 'success'"
     runs-on: ubuntu-24.04
     timeout-minutes: 180
-    permissions: { contents: write }   # pour lire la voix et créer le brouillon
+    permissions: { contents: write }   # pour lire la musique et créer le brouillon
     env: { ID: "${{ needs.ecrire.outputs.id }}", K: "${{ needs.ecrire.outputs.partie }}", D: "${{ needs.ecrire.outputs.dossier }}", TITRE: "${{ needs.ecrire.outputs.titre }}" }
     steps:
       - uses: actions/checkout@v7
@@ -112,22 +81,20 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - run: bash usine/installe.sh
-      - name: Récupérer la voix
-        env: { GH_TOKEN: "${{ github.token }}" }
-        run: gh release download "voix-$ID-$K" --dir "$D" > /dev/null
+      # Dépôt public : la musique reste dans une release BROUILLON. Aucune voix : elle est ajoutée à la main après.
       - name: Musique, bruitages et images
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          mkdir /tmp/fini; /usr/bin/python3 usine/cartoon.py planche "$D" /tmp/fini/planche.png
-          if [ "$(jq -r .format "$D/histoire.json")" = canard ]; then /usr/bin/python3 usine/cartoon.py couverture "$D" "/tmp/fini/couverture-partie-$K.png"; fi
-          /usr/bin/python3 usine/cartoon.py video "$D" /tmp/fini/video.mp4
+          M=""; if [ "$(gh release view musique --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then gh release download musique --dir "$RUNNER_TEMP/musique" > /dev/null; M=$(find "$RUNNER_TEMP/musique" -type f | sort | head -1); fi
+          mkdir /tmp/fini; C="/usr/bin/python3 usine/muet/cartoon.py"; $C texte "$D" /tmp/fini/texte-avec-les-secondes.txt; $C planche "$D" /tmp/fini/planche.png; $C couverture "$D" /tmp/fini/couverture.png
+          jq -r '.scenes[].plans[].dit' "$D/histoire.json" > /tmp/fini/texte-pour-elevenlabs.txt; MUSIQUE="$M" $C video "$D" /tmp/fini/video.mp4
       - name: Ranger la vidéo dans les brouillons
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          jq -r '"**Légende :** \(.legende)\n\n**Hashtags :** \(.hashtags)\n\n**Commentaire à épingler :** \(.epingle)"' "$D/histoire.json" > /tmp/notes.md
-          B="histoire-$ID-partie-$K"; T="$B"; n=2; while gh release view "$T" > /dev/null 2>&1; do T="$B-version-$n"; n=$((n+1)); done
+          jq -r '"**Légende :** \(.legende)\n\n**Hashtags :** \(.hashtags)\n\n**Commentaire à épingler :** \(.epingle)\n"' "$D/histoire.json" > /tmp/notes.md; { echo '```'; cat /tmp/fini/texte-avec-les-secondes.txt; echo '```'; } >> /tmp/notes.md
+          B="histoire-$ID"; T="$B"; n=2; while gh release view "$T" > /dev/null 2>&1; do T="$B-version-$n"; n=$((n+1)); done
           mv /tmp/fini/video.mp4 "/tmp/fini/$T.mp4"; gh release create "$T" --draft --title "$TITRE" --notes-file /tmp/notes.md /tmp/fini/* > /dev/null
           [ "$(gh release view "$T" --json isDraft,assets --jq '"\(.isDraft) \(.assets|length)"')" = "true $(ls /tmp/fini | wc -l)" ]
-          gh release delete "voix-$ID-$K" --yes
           echo "La vidéo est rangée ici : https://github.com/$GITHUB_REPOSITORY/releases" >> "$GITHUB_STEP_SUMMARY"
   ranger:
     name: Noter que c'est fait
