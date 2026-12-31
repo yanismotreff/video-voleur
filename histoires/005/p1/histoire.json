@@ -1,0 +1,179 @@
+{
+ "format": "canard",
+ "titre": "Payé pour ronfler, partie 1",
+ "partie": 1,
+ "sur": 2,
+ "personnages": "LE CANARD (narrateur) : petit canard blanc tout rond, bec orange, grands yeux ronds, pattes orange. Il porte toujours un bonnet de nuit bleu à pompon jaune. Il prend des airs importants, mais sursaute au moindre bruit.\nBASILE (héros) : homme de cinquante ans, grand et large, ventre rond comme un ballon, énorme nez rose, longue moustache rousse qui s'envole quand il ronfle, crâne chauve avec une seule mèche. Pyjama à rayures vertes et blanches, pantoufles marron trouées à un orteil. Air doux et endormi.\nLA VOISINE DU DESSUS : dame de soixante ans, grande et très maigre, bigoudis roses sur cheveux gris, robe de chambre violette, lunettes pointues rouges, une poêle à la main. En partie 1, on la voit seulement crier le matin, sans gants. NE PAS MONTRER en partie 1 que c'est elle qui paie : pendant les scènes d'enveloppe, on ne voit qu'un gant de vaisselle jaune ou une ombre sans forme reconnaissable, sans bigoudis ni violet.\nLE DOCTEUR : petit homme à barbe blanche pointue, blouse blanche trop longue, lampe sur le front. Uniquement en partie 2.\nLE RONFLEMENT : toujours dessiné de la même façon, de grosses vagues orange qui sortent du nez et font trembler le décor.\nL'ENVELOPPE : grande enveloppe bleu ciel, fermée par un autocollant en forme de lune.\nDÉCORS : la chambre de Basile, petite, murs jaunes fissurés, lit en fer grinçant, panier à linge en osier près de la porte. L'immeuble étroit et penché, façade rose, quatre étages. En partie 2 seulement : l'hôtel du ronflement, grande salle ronde bleu nuit avec le lit au centre ; le stade la nuit, lit posé au milieu de la pelouse, gradins remplis de gens en pyjama. L'hôtel, le stade et le docteur ne doivent pas être montrés en partie 1.\nLE CANARD : déjà dessiné, voir canard.js. Témoin et narrateur.",
+ "argent_depart": 2,
+ "couverture": {
+  "titre": "Payé pour ronfler",
+  "lignes": [
+   "PAYÉ POUR",
+   "RONFLER"
+  ],
+  "image": "Très gros plan sur l'énorme nez rose de Basile endormi, d'où sortent des vagues orange qui font voler des billets. Le canard, en bonnet de nuit, s'accroche à la moustache, à l'horizontale, comme dans une tempête."
+ },
+ "scenes": [
+  {
+   "plans": [
+    {
+     "dit": "Quelqu'un paie cet homme très cher pour ronfler !",
+     "cap": "Quelqu'un *paie cet homme* très cher *pour ronfler* !",
+     "argent": 2,
+     "image": "Plan large et spectaculaire de la chambre : Basile ronfle, les vagues orange soulèvent le toit de l'immeuble. Un gant de vaisselle jaune glisse sous la porte une enveloppe bleue pleine de billets. Le canard, sur le ventre de Basile, est projeté en l'air."
+    },
+    {
+     "dit": "Moi, le canard, je dors sur son ventre, ça rebondit.",
+     "cap": "Moi, *le canard*, je dors *sur son ventre*, ça rebondit.",
+     "argent": 2,
+     "image": "Plan moyen de côté : le ventre de Basile monte et descend comme un trampoline. Le canard, couché dessus avec un petit oreiller, monte jusqu'au plafond et redescend sans se réveiller."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Lui, c'est Basile, et il a deux euros en poche.",
+     "cap": "Lui, c'est *Basile*, et il a *deux euros* en poche.",
+     "argent": 2,
+     "image": "Basile debout face à nous retourne sa poche de pyjama : une pièce de deux euros et une mite en sortent. Le canard, à ses pieds, mord la pièce pour vérifier qu'elle est vraie."
+    },
+    {
+     "dit": "Il était gardien de nuit, mais il dormait toute la nuit.",
+     "cap": "Il était *gardien de nuit*, mais il *dormait* toute la nuit.",
+     "argent": 2,
+     "image": "Souvenir aux couleurs passées : Basile en casquette de gardien dort debout dans un musée. Derrière lui, des pigeons repartent tranquillement avec une statue. Le canard leur tient la porte, l'air gêné."
+    },
+    {
+     "dit": "Quand il ronfle, les assiettes dansent, et les chats déménagent.",
+     "cap": "Quand il ronfle, les *assiettes dansent*, et les *chats déménagent*.",
+     "argent": 2,
+     "image": "Coupe de l'immeuble penché : les assiettes dansent sur les étagères, et trois chats sortent par la porte avec de petites valises. Le canard leur dit au revoir par la fenêtre avec un mouchoir."
+    },
+    {
+     "dit": "Chaque matin, la voisine du dessus crie : « Silence, vieux tracteur ! »",
+     "cap": "Chaque matin, la *voisine du dessus* crie : « *Silence, vieux tracteur !* »",
+     "argent": 2,
+     "image": "Contre-plongée : la voisine en bigoudis, penchée à sa fenêtre, hurle et agite sa poêle. En dessous, Basile s'excuse, et le canard ouvre un parapluie contre les postillons."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Mais un jour, il trouve une enveloppe sous sa porte.",
+     "cap": "Mais un jour, il trouve une *enveloppe* sous sa porte.",
+     "argent": 2,
+     "image": "Gros plan au ras du sol : l'enveloppe bleue à autocollant lune dépasse de la porte. Basile la regarde à quatre pattes. Le canard la touche du bout d'une patte, prêt à s'enfuir."
+    },
+    {
+     "dit": "Dedans, il y a mille euros et un petit mot !",
+     "cap": "Dedans, il y a *mille euros* et un petit mot !",
+     "argent": 1002,
+     "image": "Plan moyen : des billets jaillissent de l'enveloppe comme un feu d'artifice. La mèche de Basile se dresse. Le canard s'évente avec un billet, très chic."
+    },
+    {
+     "dit": "C'est écrit : « Ce soir, ronflez plus fort. »",
+     "cap": "C'est écrit : « Ce soir, *ronflez plus fort*. »",
+     "argent": 1002,
+     "image": "Très gros plan sur le mot, tenu par les gros doigts de Basile. Le canard surgit derrière le papier avec une loupe qui lui fait un œil géant."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Alors, il mange trois fondues, et ronfle comme un avion.",
+     "cap": "Alors, il mange *trois fondues*, et ronfle *comme un avion*.",
+     "argent": 962,
+     "image": "Trois caquelons vides au pied du lit, un fil de fromage dans la moustache. Le lit décolle dans la chambre. Le canard, avec des lunettes d'aviateur, pilote sur son ventre."
+    },
+    {
+     "dit": "Le lendemain, il reçoit cinq mille euros !",
+     "cap": "Le lendemain, il reçoit *cinq mille euros* !",
+     "argent": 5962,
+     "image": "Une enveloppe énorme est coincée sous la porte. Basile tire dessus, un pied contre le mur, et part en arrière dans une pluie de billets. Le canard en attrape un avec son bonnet."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Moi aussi, j'ai essayé de ronfler.",
+     "cap": "*Moi aussi*, j'ai essayé de *ronfler*.",
+     "argent": 5962,
+     "image": "Gros plan sur le canard dans une boîte à chaussures, un œil fermé et l'autre ouvert. Il fait un minuscule ronflement et surveille la porte, une patte tendue pour recevoir l'argent."
+    },
+    {
+     "dit": "J'ai reçu une pantoufle.",
+     "cap": "J'ai reçu *une pantoufle*.",
+     "argent": 5962,
+     "image": "Même cadrage : une pantoufle à carreaux arrive à toute vitesse et s'écrase sur le bec du canard. Il reste digne, la pantoufle sur la tête à la place du bonnet."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Trop gentil, il offre des bouchons d'oreilles à tout l'immeuble.",
+     "cap": "Trop gentil, il offre des *bouchons d'oreilles* à *tout l'immeuble*.",
+     "argent": 5562,
+     "image": "Dans l'escalier, Basile distribue des bouchons roses avec un grand sourire. Des mains sortent de toutes les portes. Le canard porte le panier et en a déjà mis deux dans ses narines."
+    },
+    {
+     "dit": "Bizarre : le lendemain, une paire revient, coupée en petits morceaux !",
+     "cap": "*Bizarre* : le lendemain, une paire revient, *coupée en petits morceaux* !",
+     "argent": 5562,
+     "image": "Vue de dessus : sur le paillasson, des miettes de bouchons roses forment un visage fâché. Basile se gratte la tête. Le canard dessine un contour à la craie, comme un détective."
+    },
+    {
+     "dit": "Mais qui peut aimer ce bruit affreux ?",
+     "cap": "Mais *qui* peut aimer ce *bruit affreux* ?",
+     "argent": 5562,
+     "image": "Basile et le canard réfléchissent devant un tableau couvert de points d'interrogation, de ficelles rouges et d'une photo de fromage. Le canard s'est emmêlé dans la ficelle."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Cette nuit-là, Basile fait semblant de dormir, avec un filet.",
+     "cap": "Cette nuit-là, Basile *fait semblant de dormir*, avec *un filet*.",
+     "argent": 5562,
+     "image": "Lumière bleue de lune : Basile au lit, un œil ouvert, imite un ronflement. Un immense filet de pêche dépasse de la couverture. Le canard, au pied du lit, lui dit chut avec une aile."
+    },
+    {
+     "dit": "Moi, je monte la garde, dans le panier à linge.",
+     "cap": "Moi, je *monte la garde*, dans le *panier à linge*.",
+     "argent": 5562,
+     "image": "Gros plan sur le panier en osier qui tremble. Seuls les deux yeux du canard dépassent, sous un caleçon à pois posé sur sa tête."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Soudain, des pas s'arrêtent devant la porte.",
+     "cap": "Soudain, *des pas* s'arrêtent *devant la porte*.",
+     "argent": 5562,
+     "image": "Plan au ras du sol : la lumière sous la porte est coupée par une ombre sans forme reconnaissable. Un gant jaune pousse le coin d'une enveloppe bleue. Au premier plan, le panier du canard recule tout seul."
+    },
+    {
+     "dit": "Il ouvre d'un coup, et moi, je connais ce visage !",
+     "cap": "Il *ouvre d'un coup*, et moi, je *connais ce visage* !",
+     "argent": 5562,
+     "image": "Basile, vu de face, ouvre la porte et reste bouche bée, moustache dressée. On ne voit pas la personne, seulement la lumière du couloir. Le canard bondit du panier, le bec grand ouvert."
+    },
+    {
+     "dit": "La réponse t'attend en partie deux !",
+     "cap": "La réponse t'attend en *partie deux* !",
+     "argent": 5562,
+     "image": "Très gros plan sur le canard affolé qui claque la porte devant nous. Une enveloppe bleue avec un grand point d'interrogation reste coincée dans le battant."
+    }
+   ]
+  }
+ ],
+ "legende": "Il ronfle, et quelqu'un le paie pour ça. Mais qui ? 😴🦆 Partie 1 sur 2",
+ "hashtags": "#histoire #drole #ronflement #mystere #canard #dessinanime",
+ "epingle": "À ton avis, qui glisse les enveloppes sous la porte ? 👀"
+}

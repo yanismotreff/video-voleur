@@ -1,0 +1,175 @@
+{
+ "format": "canard",
+ "titre": "Payé pour ronfler, partie 2",
+ "partie": 2,
+ "sur": 2,
+ "personnages": "LE CANARD (narrateur) : petit canard blanc tout rond, bec orange, grands yeux ronds, pattes orange. Il porte toujours un bonnet de nuit bleu à pompon jaune. Il prend des airs importants, mais sursaute au moindre bruit.\nBASILE (héros) : homme de cinquante ans, grand et large, ventre rond comme un ballon, énorme nez rose, longue moustache rousse qui s'envole quand il ronfle, crâne chauve avec une seule mèche. Pyjama à rayures vertes et blanches, pantoufles marron trouées à un orteil. Air doux et endormi.\nLA VOISINE DU DESSUS : dame de soixante ans, grande et très maigre, bigoudis roses sur cheveux gris, robe de chambre violette, lunettes pointues rouges, une poêle à la main. En partie 1, on la voit seulement crier le matin, sans gants. NE PAS MONTRER en partie 1 que c'est elle qui paie : pendant les scènes d'enveloppe, on ne voit qu'un gant de vaisselle jaune ou une ombre sans forme reconnaissable, sans bigoudis ni violet.\nLE DOCTEUR : petit homme à barbe blanche pointue, blouse blanche trop longue, lampe sur le front. Uniquement en partie 2.\nLE RONFLEMENT : toujours dessiné de la même façon, de grosses vagues orange qui sortent du nez et font trembler le décor.\nL'ENVELOPPE : grande enveloppe bleu ciel, fermée par un autocollant en forme de lune.\nDÉCORS : la chambre de Basile, petite, murs jaunes fissurés, lit en fer grinçant, panier à linge en osier près de la porte. L'immeuble étroit et penché, façade rose, quatre étages. En partie 2 seulement : l'hôtel du ronflement, grande salle ronde bleu nuit avec le lit au centre ; le stade la nuit, lit posé au milieu de la pelouse, gradins remplis de gens en pyjama. L'hôtel, le stade et le docteur ne doivent pas être montrés en partie 1.\nLE CANARD : déjà dessiné, voir canard.js. Témoin et narrateur.",
+ "argent_depart": 5562,
+ "couverture": {
+  "titre": "Payé pour ronfler",
+  "lignes": [
+   "PAYÉ POUR",
+   "RONFLER"
+  ],
+  "image": "Le canard, minuscule et l'air très important, est assis dans un immense lit de roi à rideaux dorés, au milieu d'un stade plein de gens en pyjama, tous penchés vers lui."
+ },
+ "scenes": [
+  {
+   "plans": [
+    {
+     "dit": "C'est la voisine fâchée qui payait ses ronflements !",
+     "cap": "C'est *la voisine fâchée* qui *payait ses ronflements* !",
+     "argent": 5562,
+     "image": "Plan choc dans l'encadrement de la porte : la voisine en bigoudis et gants jaunes est prise dans le filet, une montagne d'enveloppes bleues dans les bras. Basile en tombe de ses pantoufles. Le canard la montre de l'aile, le bec ouvert jusqu'au sol."
+    },
+    {
+     "dit": "Moi, le canard, j'en ai avalé mon bonnet.",
+     "cap": "Moi, *le canard*, j'en ai *avalé mon bonnet*.",
+     "argent": 5562,
+     "image": "Gros plan sur le canard, les joues gonflées. Seul le pompon jaune dépasse de son bec. Il hoquette, et le pompon sautille."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Depuis vingt ans, elle ne dormait plus.",
+     "cap": "Depuis *vingt ans*, elle *ne dormait plus*.",
+     "argent": 5562,
+     "image": "Souvenir : la voisine dans son lit, les yeux grands ouverts, d'énormes cernes, entourée de dizaines de moutons qui, eux, dorment tous. Le canard est caché parmi eux, déguisé en mouton."
+    },
+    {
+     "dit": "Mais avec ce bruit, elle dort comme un bébé !",
+     "cap": "Mais avec ce bruit, elle *dort comme un bébé* !",
+     "argent": 5562,
+     "image": "Coupe de l'immeuble : en bas, Basile ronfle ; en haut, les vagues orange bercent le lit de la voisine, qui dort en serrant sa poêle comme un doudou. Le canard rebondit sur le ventre de Basile."
+    },
+    {
+     "dit": "Le matin, elle criait pour cacher son secret.",
+     "cap": "Le matin, elle criait pour *cacher son secret*.",
+     "argent": 5562,
+     "image": "La voisine crie à la fenêtre avec sa poêle, puis se retourne et fait un clin d'œil à une photo encadrée du nez de Basile. Le canard, posé sur le rebord, voit tout et lève les yeux au ciel."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Alors, Basile a une idée : ouvrir l'hôtel du ronflement !",
+     "cap": "Alors, Basile a *une idée* : ouvrir *l'hôtel du ronflement* !",
+     "argent": 562,
+     "image": "Devant un bâtiment bleu nuit, Basile accroche une enseigne en forme de nez géant. La voisine tient l'échelle. Le canard, en costume de portier, tend l'aile pour un pourboire."
+    },
+    {
+     "dit": "Les clients dorment autour de lui, rangés comme des sardines.",
+     "cap": "Les clients dorment *autour de lui*, rangés *comme des sardines*.",
+     "argent": 562,
+     "image": "Vue de dessus : Basile ronfle au centre d'une salle ronde, et des dizaines de clients dorment dans des petits lits serrés, comme dans une boîte de conserve. Le canard dort encore sur son ventre, bien visible."
+    },
+    {
+     "dit": "Tout est complet, et il gagne cent mille euros !",
+     "cap": "Tout est *complet*, et il gagne *cent mille euros* !",
+     "argent": 100562,
+     "image": "La file en pyjama fait le tour du pâté de maisons. À l'accueil, Basile remplit de billets une taie d'oreiller. Le canard s'assoit dessus pour réussir à la fermer."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Bientôt, dix mille personnes veulent l'écouter ronfler dans un stade !",
+     "cap": "Bientôt, *dix mille personnes* veulent l'écouter ronfler *dans un stade* !",
+     "argent": 300562,
+     "image": "Immense plan large : un stade la nuit, gradins remplis de gens en pyjama avec oreillers et peluches. Une affiche montre le nez de Basile. Le canard vend des tisanes dans les gradins."
+    },
+    {
+     "dit": "Pour l'occasion, il m'offre mon propre lit, avec des rideaux.",
+     "cap": "Pour l'occasion, il m'offre *mon propre lit*, avec *des rideaux*.",
+     "argent": 299562,
+     "image": "Basile dévoile un immense lit de roi à rideaux dorés, posé loin du sien, au bord de la pelouse. Le canard, minuscule à côté et très ému, se tamponne les yeux avec le rideau."
+    },
+    {
+     "dit": "Fini de dormir sur son ventre, je suis une vedette !",
+     "cap": "Fini de dormir *sur son ventre*, je suis *une vedette* !",
+     "argent": 299562,
+     "image": "Le canard, lunettes de soleil et peignoir à paillettes, s'étale dans son lit et salue la foule. Au loin, Basile tapote son ventre vide, un peu seul."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Le grand soir, il s'endort, et là, pas un seul ronflement !",
+     "cap": "Le grand soir, il s'endort, et là, *pas un seul ronflement* !",
+     "argent": 299562,
+     "image": "Plan large silencieux : Basile dort sous un projecteur, un micro géant devant le nez, et rien ne sort. Dix mille personnes tendent l'oreille. Un criquet tousse. Le canard écarte son rideau, inquiet."
+    },
+    {
+     "dit": "Dans son nez, le docteur trouve juste un petit pois.",
+     "cap": "Dans son nez, *le docteur* trouve juste *un petit pois*.",
+     "argent": 299562,
+     "image": "Gros plan : le docteur, la tête presque entière dans la narine de Basile, en ressort avec un petit pois au bout d'une pince. Le canard regarde le petit pois, puis nous regarde, dégoûté."
+    },
+    {
+     "dit": "Il rembourse tout, paie le stade, et garde quatre euros.",
+     "cap": "Il *rembourse tout*, paie le stade, et garde *quatre euros*.",
+     "argent": 4,
+     "image": "Basile, courageux, rend leurs billets aux gens qui font la queue sur la pelouse. Sa taie d'oreiller se dégonfle comme un ballon, et deux dernières pièces en tombent. Le canard cache son peignoir à paillettes."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Épuisé, il se rendort, quand soudain, l'orage éclate !",
+     "cap": "Épuisé, il se rendort, quand soudain, *l'orage éclate* !",
+     "argent": 4,
+     "image": "Contre-plongée : un éclair en zigzag illumine le stade encore plein. Basile dort au milieu, sous un petit parapluie. Les rideaux du canard s'envolent, et ses plumes se dressent toutes ensemble."
+    },
+    {
+     "dit": "J'ai très peur, alors je saute sur son ventre !",
+     "cap": "J'ai *très peur*, alors je saute *sur son ventre* !",
+     "argent": 4,
+     "image": "Ralenti comique : le canard traverse la pelouse en volant, ailes en croix, yeux énormes, et s'écrase au milieu du ventre rond de Basile, qui se creuse comme un coussin."
+    },
+    {
+     "dit": "Et là, il ronfle si fort que l'orage s'enfuit !",
+     "cap": "Et là, il *ronfle si fort* que *l'orage s'enfuit* !",
+     "argent": 4,
+     "image": "Explosion de vagues orange : le nuage noir prend peur et s'enfuit sur deux petites jambes. Dans tout le stade, les dix mille personnes s'endorment d'un coup, comme des dominos. Le canard rebondit au centre."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Le secret du ronflement, c'était moi !",
+     "cap": "Le *secret* du ronflement, *c'était moi* !",
+     "argent": 4,
+     "image": "Plan héroïque : le canard debout sur le ventre de Basile, une aile sur la hanche, bonnet au vent, éclairé par la lune. Le docteur, à moitié endormi, note tout sur son carnet."
+    },
+    {
+     "dit": "La voisine enregistre tout, et les radios du monde l'achètent !",
+     "cap": "*La voisine* enregistre tout, et *les radios du monde* l'achètent !",
+     "argent": 6000000,
+     "image": "La voisine, qui lutte pour garder les yeux ouverts, tend un vieux magnétophone. Écran partagé : un cow-boy, un ours blanc et un astronaute s'endorment devant leur radio. Le canard signe des autographes."
+    },
+    {
+     "dit": "De deux euros, il passe à six millions !",
+     "cap": "De *deux euros*, il passe à *six millions* !",
+     "argent": 6000000,
+     "image": "Basile, toujours en pyjama vert, dort sur un lit fait de billets, un grand sourire sous la moustache. La voisine ronfle dans un fauteuil à côté. Le canard, sur le ventre de Basile, porte une minuscule couronne par-dessus son bonnet."
+    },
+    {
+     "dit": "Et chez toi, qui ronfle le plus fort ?",
+     "cap": "Et *chez toi*, qui *ronfle le plus fort* ?",
+     "argent": 6000000,
+     "image": "Très gros plan : le canard se penche vers nous et tend le micro géant. Derrière lui, un ronflement orange de Basile fait trembler le bord de l'image."
+    }
+   ]
+  }
+ ],
+ "legende": "On sait enfin qui payait. Mais le grand soir, rien ne se passe comme prévu. 😴🦆 Partie 2 sur 2",
+ "hashtags": "#histoire #drole #ronflement #canard #dessinanime #partie2",
+ "epingle": "Dénonce le plus gros ronfleur de ta famille : c'est qui ? 😂"
+}
