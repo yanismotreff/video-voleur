@@ -5,7 +5,7 @@ import json, re, subprocess, sys
 from pathlib import Path
 import numpy as np
 SR = 44100; B = json.loads(Path(sys.argv[2]).read_text())
-if sys.argv[1] == 'demande': Path(sys.argv[3]).write_text(json.dumps({'sounds': [{'name': f's{i:02d}', 'want': w} for i, (_, w, _g) in enumerate(B)]})); sys.exit()
+if sys.argv[1] == 'demande': Path(sys.argv[3]).write_text(json.dumps({'sounds': [{'name': f's{i:02d}', 'want': w} for i, (_, w, *_g) in enumerate(B) if w != 'ancien']})); sys.exit()
 SONS, E, MUS, V, S = Path(sys.argv[3]), Path(sys.argv[4]), sys.argv[5], sys.argv[6], sys.argv[7]; TL = json.loads((E/'timeline.json').read_text()); N = int(TL['total']*SR)
 def lit(f): return np.frombuffer(subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', str(f), '-vn', '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, '<i2').astype(float)/32768
 def T(e):
@@ -13,8 +13,9 @@ def T(e):
     if m: l = TL['lines'][int(m[1])]; return l['t'] + l['d']*float(m[2] or 0)/100 + float(m[3] or 0)
     m = re.fullmatch(r'(s\d+)([+-][\d.]+)?', e); return next(s['start'] for s in TL['scenes'] if s['id'] == m[1]) + float(m[2] or 0)
 fx = np.zeros(N)
-for i, (t, w, g) in enumerate(B):
-    x = lit(SONS/f's{i:02d}.wav'); c = np.abs(x).max()
+AV = lit(E/'audio/fx.wav')
+for i, (t, w, g, *deb) in enumerate(B):                                             # « ancien » : le bruitage d'avant, quand Earshot n'a pas ce son ; deb : secondes à sauter au début
+    x = AV[int(T(t)*SR):int((T(t) + 1.2)*SR)].copy() if w == 'ancien' else lit(SONS/f's{i:02d}.wav')[int((deb or [0])[0]*SR):]; c = np.abs(x).max()
     if c < 1e-3: sys.exit(f'::error::son vide : {w}')
     x = x[np.flatnonzero(np.abs(x) > .02*c)[0]:][:int(2*SR)]; r = min(len(x), int(.15*SR)); x[-r:] *= np.linspace(1, 0, r)       # sans silence au début, 2 s au plus
     a = int(T(t)*SR); x = x[:N - a]; fx[a:a + len(x)] += x*g/c; print(f'{T(t):5.1f} s  {len(x)/SR:.2f} s  {w}')
