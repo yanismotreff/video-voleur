@@ -12,7 +12,7 @@ jobs:
         with: { persist-credentials: false }
       - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
-      - run: pip install -q faster-whisper==1.2.1
+      - run: pip install -q faster-whisper==1.2.1 "av<15"
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: gh release download voix-ville -p voix.mp3 --dir "$RUNNER_TEMP" > /dev/null
       - run: |
