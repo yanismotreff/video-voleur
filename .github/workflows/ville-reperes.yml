@@ -1,0 +1,26 @@
+# Essai « Dans cette ville » : à quelle seconde chaque mot est dit. La voix est lue dans un brouillon privé, jamais gardée ici.
+name: "Essai ville : repères de la voix"
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  reperes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions: { contents: write }   # pour lire le brouillon
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - run: pip install -q faster-whisper==1.2.1
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release download voix-ville -p voix.mp3 --dir "$RUNNER_TEMP" > /dev/null
+      - run: |
+          python - <<'P'
+          import os
+          from faster_whisper import WhisperModel
+          m = WhisperModel('small', device='cpu', compute_type='int8')
+          s, _ = m.transcribe(os.environ['RUNNER_TEMP'] + '/voix.mp3', language='fr', word_timestamps=True, beam_size=5)
+          for x in s:
+              print('REPERE', ' '.join(f'{w.word.strip()}@{w.start:.2f}-{w.end:.2f}' for w in x.words))
+          P
