@@ -1,0 +1,187 @@
+{
+ "format": "canard",
+ "muet": true,
+ "titre": "Ses 20 derniers euros",
+ "partie": 1,
+ "sur": 1,
+ "personnages": "YANIS : jeune homme de 20 ans, grand et tout maigre, cheveux noirs bouclés en boule, grands yeux marron, sweat à capuche jaune vif avec une poche ventrale, jean bleu, baskets blanches. Même tenue partout ; riche, il ajoute seulement des lunettes de soleil dorées. Il doit être beau à voir et très expressif.\nLE CANARD DU JEU : c'est le canard du compte, déjà dessiné, voir canard.js. Il vit dans le jeu, puis il apparaît à côté de Yanis à la fin.\nSA MÈRE : petite dame ronde, chignon noir, lunettes rouges, pull violet.\nLE VENDEUR : homme costaud, grosse moustache noire, tablier blanc, casquette rouge.\nL'ORDINATEUR : portable gris foncé tout simple ; à l'écran, le mot « Claude » en lettres ordinaires, jamais de logo.\nLE KEBAB : sandwich dodu dans son papier, tomate, salade, viande dorée, avec de la vapeur.\nDÉCORS : fonds simples et colorés, une couleur franche par moment (jaune, bleu nuit, vert, violet).",
+ "argent_depart": 20,
+ "couverture": {
+  "titre": "Ses 20 derniers euros",
+  "lignes": [
+   "Ses 20",
+   "derniers euros"
+  ],
+  "image": "Yanis, en très grand, les yeux ronds et inquiets, serre contre lui son unique billet de 20 euros tout froissé."
+ },
+ "scenes": [
+  {
+   "plans": [
+    {
+     "dit": "Yanis a 20 euros.",
+     "cap": "Yanis a *20 euros*.",
+     "duree": 1.22,
+     "argent": 20,
+     "image": "Dès l'image 0 : Yanis en très grand, les yeux ronds, tient un seul billet de 20 euros tout froissé à bout de bras. Le billet tremble. Fond uni avec des rayons."
+    },
+    {
+     "dit": "C'est tout ce qu'il lui reste.",
+     "cap": "C'est *tout* ce qu'il lui reste.",
+     "duree": 1.44,
+     "argent": 20,
+     "image": "Il ouvre son portefeuille vide et le secoue : une petite mouche s'envole."
+    },
+    {
+     "dit": "Il peut manger.",
+     "cap": "Il peut *manger*.",
+     "duree": 1.03,
+     "argent": 20,
+     "image": "À gauche, un énorme kebab tout chaud dans une bulle, qui sent bon. Yanis bave, son ventre fait GROUIK."
+    },
+    {
+     "dit": "Ou acheter Claude.",
+     "cap": "Ou acheter *Claude*.",
+     "duree": 1.12,
+     "argent": 20,
+     "image": "La bulle bascule : à droite, un ordinateur portable qui brille, avec le simple mot « Claude » à l'écran, en lettres ordinaires, sans logo. Yanis hésite entre les deux."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Il achète Claude.",
+     "cap": "Il *achète* Claude.",
+     "duree": 1.12,
+     "argent": 0,
+     "image": "Le billet file dans l'ordinateur comme dans une fente : SLURP ! Yanis regarde, pétrifié, son ventre vide."
+    },
+    {
+     "dit": "Il écrit : « Rends-moi riche. »",
+     "cap": "Il écrit : « *Rends-moi riche.* »",
+     "duree": 1.71,
+     "argent": 0,
+     "image": "Gros plan sur l'écran : une fenêtre de discussion toute simple où le message « Rends-moi riche. » s'écrit lettre par lettre. Le menton de Yanis dépasse en bas, éclairé."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Claude lui crée un jeu : un canard qui saute.",
+     "cap": "Claude lui crée un jeu : *un canard qui saute*.",
+     "duree": 2.48,
+     "argent": 0,
+     "image": "POUF ! Un jeu apparaît sur l'écran d'un téléphone géant : le canard du compte, un sol vert, un ciel bleu, un petit obstacle. Il prend la pose."
+    },
+    {
+     "dit": "C'est tout.",
+     "cap": "C'est tout.",
+     "duree": 0.8,
+     "argent": 0,
+     "image": "Très gros plan : le canard du jeu regarde le spectateur, immobile, blasé. Un cri-cri de criquet."
+    },
+    {
+     "dit": "Il saute.",
+     "cap": "Il *saute*.",
+     "duree": 0.8,
+     "argent": 0,
+     "image": "Le canard fait un unique petit saut : BOING ! Il retombe, toujours blasé."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Le premier jour, un seul joueur.",
+     "cap": "Le premier jour, *un seul* joueur.",
+     "duree": 1.75,
+     "argent": 0,
+     "image": "Un immense tableau de score presque vide affiche « 1 JOUEUR ». Yanis, tout petit devant, attend."
+    },
+    {
+     "dit": "Sa mère.",
+     "cap": "*Sa mère.*",
+     "duree": 0.81,
+     "argent": 0,
+     "image": "Gros plan sur la mère de Yanis, lunettes et chignon, collée à son téléphone, très concentrée, qui tape l'écran avec un doigt."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Le lendemain, 1 000 joueurs.",
+     "cap": "Le lendemain, *1 000 joueurs*.",
+     "duree": 1.67,
+     "argent": 0,
+     "image": "Une foule simple de téléphones levés, avec un canard qui saute sur chacun, tous en même temps. « 1 000 » en grand."
+    },
+    {
+     "dit": "Une semaine après, un million !",
+     "cap": "Une semaine après, *un million* !",
+     "duree": 1.89,
+     "argent": 0,
+     "image": "La Terre entière, avec deux yeux ravis, entourée de canards qui sautent partout. « 1 000 000 » explose en grand."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Yanis est millionnaire.",
+     "cap": "Yanis est *millionnaire*.",
+     "duree": 1.48,
+     "argent": 1000000,
+     "image": "Yanis jaillit, bras en l'air, sous une pluie de billets, lunettes de soleil dorées sur le nez. Le canard saute à côté de lui."
+    },
+    {
+     "dit": "Il peut enfin manger.",
+     "cap": "Il peut *enfin* manger.",
+     "duree": 1.26,
+     "argent": 1000000,
+     "image": "Il se fige, les mains sur son ventre qui gargouille très fort, une larme de joie à l'œil."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Il commande un kebab.",
+     "cap": "Il commande un *kebab*.",
+     "duree": 1.35,
+     "argent": 1000000,
+     "image": "Devant le comptoir du vendeur de kebab : un kebab gigantesque glisse vers lui, brillant comme un trésor."
+    },
+    {
+     "dit": "Il paie avec un billet de 500.",
+     "cap": "Il paie avec un *billet de 500*.",
+     "duree": 1.89,
+     "argent": 1000000,
+     "image": "Yanis, très fier, pose un billet violet de 500, énorme, avec un petit geste de star."
+    },
+    {
+     "dit": "Le vendeur : « T'as pas la monnaie ? »",
+     "cap": "Le vendeur : « T'as pas *la monnaie* ? »",
+     "duree": 1.84,
+     "argent": 1000000,
+     "image": "Gros plan sur le vendeur, moustache et tablier, complètement blasé, sourcil levé, le billet entre deux doigts. Yanis fond de honte dans un coin."
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Et toi, tu manges ou tu achètes Claude ?",
+     "cap": "Et toi, tu *manges* ou tu *achètes Claude* ?",
+     "duree": 2.25,
+     "argent": 1000000,
+     "image": "Le canard, en grand au centre, regarde le spectateur : un kebab dans une aile, l'ordinateur « Claude » dans l'autre. Il les soulève l'un après l'autre."
+    }
+   ]
+  }
+ ],
+ "legende": "Manger ou acheter Claude ? Il a choisi. 🦆💸",
+ "hashtags": "#histoire #cartoon #humour #canard #riche",
+ "epingle": "Et toi, avec tes 20 derniers euros, tu fais quoi ? 👇"
+}

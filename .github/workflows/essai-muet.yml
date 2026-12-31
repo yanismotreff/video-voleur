@@ -1,0 +1,56 @@
+# Essai d'une vidéo SANS VOIX, en une partie. À part : l'automatisation de tous les jours ne s'en sert pas.
+name: "Essai : vidéo sans voix"
+run-name: "Essai sans voix : ${{ inputs.histoire }}"
+on:
+  workflow_dispatch:
+    inputs:
+      histoire: { description: "Dossier dans essais/", required: true, type: string, default: "yanis" }
+      quoi: { description: "Étape", required: true, type: choice, default: "tout", options: ["tout", "rendu seulement"] }
+permissions: { contents: read }
+concurrency: { group: essai-muet, cancel-in-progress: false }
+env: { H: "${{ inputs.histoire }}" }
+jobs:
+  dessin:
+    name: Dessiner
+    if: inputs.quoi == 'tout'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: bash usine/installe.sh && npm install -g --silent @anthropic-ai/claude-code
+      - name: Animer
+        env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", MODELE_DESSIN: "${{ vars.MODELE_DESSIN }}" }
+        run: |
+          [[ "$H" =~ ^[a-z0-9-]+$ ]]; node usine/muet/dessine.mjs "essais/$H/p1"
+          if grep -rqF -- "$CLAUDE_CODE_OAUTH_TOKEN" essais; then echo "::error::une clé se trouvait dans les fichiers, rien n'est gardé"; exit 1; fi
+          tar cf /tmp/scenes.tar "essais/$H/p1/scenes" "essais/$H/commun.js"
+      - uses: actions/upload-artifact@v7
+        with: { name: dessins, path: /tmp/scenes.tar, retention-days: 5, if-no-files-found: error }
+  rendu:
+    name: Vidéo, couverture et repères
+    needs: dessin
+    if: "!cancelled() && (needs.dessin.result == 'success' || inputs.quoi == 'rendu seulement')"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v8
+        if: inputs.quoi == 'tout'
+        with: { name: dessins, path: /tmp/recu }
+      - run: bash usine/installe.sh
+      - name: Fabriquer
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          [[ "$H" =~ ^[a-z0-9-]+$ ]]; D="essais/$H/p1"; T="essai-$H"; if [ -f /tmp/recu/scenes.tar ]; then tar xf /tmp/recu/scenes.tar; fi
+          mkdir /tmp/fini; C="/usr/bin/python3 usine/muet/cartoon.py"; $C texte "$D" /tmp/fini/texte-avec-les-secondes.txt; cat /tmp/fini/texte-avec-les-secondes.txt
+          $C planche "$D" /tmp/fini/planche.png; $C couverture "$D" /tmp/fini/couverture.png; $C video "$D" "/tmp/fini/$T.mp4"
+          { jq -r '"**Légende :** \(.legende)\n\n**Hashtags :** \(.hashtags)\n\n**Commentaire à épingler :** \(.epingle)\n"' "$D/histoire.json"; echo '```'; cat /tmp/fini/texte-avec-les-secondes.txt; echo '```'; } > /tmp/notes.md
+          if [ "$(gh release view "$T" --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then gh release delete "$T" --yes; fi
+          gh release create "$T" --draft --title "ESSAI SANS VOIX : $(jq -r .titre "$D/histoire.json")" --notes-file /tmp/notes.md /tmp/fini/* > /dev/null; [ "$(gh release view "$T" --json isDraft --jq .isDraft)" = true ]
