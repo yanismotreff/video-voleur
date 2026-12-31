@@ -3,7 +3,7 @@ name: "Banc d'essai du son"
 run-name: "Banc d'essai du son"
 on: { workflow_dispatch: { inputs: { quoi: { description: "Que faire", type: choice, default: tout, options: [tout, cause, ecoute] } } } }
 permissions: { contents: write }   # nécessaire pour lire et compléter les brouillons
-concurrency: { group: labo-voix, cancel-in-progress: false }
+concurrency: { group: "labo-voix-${{ inputs.quoi }}", cancel-in-progress: false }
 jobs:
   labo:
     name: ${{ matrix.mode }}
@@ -19,6 +19,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           bash usine/outils_voix.sh; pip install -q --no-cache-dir torchaudio --extra-index-url https://download.pytorch.org/whl/cpu
+          mkdir -p "$RUNNER_TEMP/juge"; curl -sSfL --retry 4 https://github.com/tarepan/SpeechMOS/archive/ed25eacbfa42b99156c36ebec67a733b5dbb9b79.tar.gz | tar xz --strip-components=1 -C "$RUNNER_TEMP/juge"; echo "JUGE=$RUNNER_TEMP/juge" >> "$GITHUB_ENV"   # v1.2.0, version exacte
           bash usine/enregistrement.sh
       - name: Tester
         env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}", MODE: "${{ matrix.mode }}" }

@@ -11,7 +11,7 @@ MODE, VOIX, OUT = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3]); OUT.mkdir(p
 TEXTE = ["Quelqu'un paie cet homme très cher pour ronfler !", "Moi, le canard, je dors sur son ventre, et ça rebondit !", 'Et chez toi, qui ronfle le plus fort ?']
 SOX = 'aresample={}:resampler=soxr:precision=28'
 FINAL = 'highpass=f=80,afftdn=nr=4:nf=-60,equalizer=f=250:t=q:w=1:g=-1.5,equalizer=f=3500:t=q:w=1:g=2,highshelf=f=9000:g=1.5,acompressor=threshold=-20dB:ratio=2:attack=15:release=180,deesser=i=0.25'
-oreille = WhisperModel('small', device='cpu', compute_type='int8'); juge = torch.hub.load('tarepan/SpeechMOS:v1.2.0', 'utmos22_strong', trust_repo=True)
+oreille = WhisperModel('small', device='cpu', compute_type='int8'); juge = torch.hub.load(os.environ['JUGE'], 'utmos22_strong', source='local')
 n = 0
 def filtre(x, sr, f, sr2=None, ext='wav', *codec):                                  # passe un son dans ffmpeg, en wav flottant sauf si un codec est demandé
     global n; n += 1; a, b, c = W/f'{n}a.wav', W/f'{n}b.{ext}', W/f'{n}c.wav'; sf.write(a, x, sr, subtype='FLOAT'); q = ['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i']
