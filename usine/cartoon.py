@@ -47,6 +47,8 @@ M, a = [], H.get('argent_depart')                                               
 if a is not None:
     for i, p in enumerate(p for s in H['scenes'] for p in s['plans']):
         if p['argent'] != a: M.append([i, p['argent']]); cfg['sfx'] = cfg.get('sfx', []) + [[f'L{i}%55', 'ding' if p['argent'] > a else 'plop', .5]]; a = p['argent']
+if CANARD:                                                                        # la ponctuation reste collée au mot : jamais un « ! » tout seul à l'écran
+    for l in L: l['cap'] = re.sub(r'«\s+', '«', re.sub(r'\s+(?=[!?:;»])', '', l['cap'])).replace('«*', '*«').replace('*»', '»*')
 cfg['lines'] = L; ecrit(E/'short.json', json.dumps(cfg, ensure_ascii=False, indent=1))
 tete = re.search(r'<style>.*?</style>', (SKILL/'examples/comic/short.html').read_text(), re.S)[0]; orig = E/'gabarit.html'
 if not orig.exists(): shutil.copy(E/'short.html', orig)

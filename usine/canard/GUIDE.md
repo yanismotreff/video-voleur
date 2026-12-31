@@ -9,7 +9,7 @@ Dans ce dossier :
 ## Ce que tu écris, dans `scenes/`
 - `scenes.js` : `window.buildEpisode = (world, S) => { … }` avec une scène par identifiant `s1`, `s2`…
 - `commun.js` : les personnages et décors qui reviennent, chargé avant `scenes.js`. S'il existe déjà, il vient de la partie 1 : garde les personnages identiques, ajoute seulement ce qui manque.
-- `couverture.js` : `window.illustration = (g, S) => { … }` dessine dans `g` (un `<g>` SVG, 1080 x 1920) la scène de la couverture, avec les fonctions de `commun.js`. Reste entre x 400 et 990, y 800 et 1390 : un seul sujet, énorme, compris en une demi-seconde, immobile (temps fixe). Le fond, le titre, le canard (en bas à gauche) et « PARTIE 1 ou 2 » sont ajoutés tout seuls : ne les dessine pas. Tu peux choisir `window.COULEURS = [centre, bord, rayons]` et `window.POSE = {face, bras, regard…}` pour le canard.
+- `couverture.js` : `window.illustration = (g, S) => { … }` dessine dans `g` (un `<g>` SVG, 1080 x 1920) la scène de la couverture, avec les fonctions de `commun.js`. Reste entre x 400 et 990, y 780 et 1390 : un seul sujet, énorme, compris en une demi-seconde, immobile (temps fixe). Le fond, le titre, le canard (en bas à gauche) et « PARTIE 1 ou 2 » sont ajoutés tout seuls : ne les dessine pas. Tu peux choisir `window.COULEURS = [centre, bord, rayons]` et `window.POSE = {face, bras, regard…}` pour le canard.
 - `son.json` : `{"score": […], "sfx": […], "amb": […], "no_whoosh": […]}` au format de `short.json` (engine-api.md). Musique joueuse et légère (`groove`, `rise`, `waltz`), 18 bruitages au plus, jamais deux en même temps : la voix doit rester claire.
 
 Rien d'autre n'est gardé. La page charge déjà `toon.js`, `fx.js`, `core.js` et `canard.js`.
