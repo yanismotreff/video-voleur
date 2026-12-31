@@ -27,6 +27,7 @@
     effort: {b: [7, -3], hi: .32, lo: .2, w: 1, m: 'serre'}, malin: {b: [3, -8], hi: .22, lo: .15, w: 1, m: 'coin'},
     mechant: {b: [10, -7], hi: .3, lo: .08, w: 1, m: 'mechant'}, rire: {b: [4, -8], heureux: 1, m: 'cri'},
     decide: {b: [8, -4], hi: .16, lo: .06, w: 1.05, m: 'ferme'}, rage: {b: [11, -6], hi: .22, lo: .15, w: 1.1, m: 'serre', iris: .7},
+    emu: {b: [-12, 3], hi: .06, lo: .16, w: 1.12, m: 'sourire', eclat: 1},
     dort: {b: [0, 0], ferme: 1, m: 'plat'}, pleure: {b: [-13, 6], ferme: 1, m: 'cri'}, croque: {b: [-6, -3], heureux: 1, m: 'mache'},
   };
 
@@ -40,12 +41,16 @@
     fille: {toon: {kid: true, skin: '#8a5433', skinD: '#673a20', top: 'tee', shirt: '#ff8a1f', shirtD: '#d9660a', trim: '#ff8a1f', num: null, shorts: '#ff8a1f', shortsD: '#d9660a', stripe: false,
       shoe: '#8b5a2b', shoeD: '#6a4018', sole: '#3a2412', sock: null, hair: '#1f1722', hairStyle: 'short'}, L: {},
       iris: '#9a5f24', oeil: [15.5, 18.5], poil: '#1f1722', poilD: '#3a2c40', sourcil: 6.5, bouche: 1},
+    // la voisine dix ans plus tard : mêmes couettes, salopette orange
+    jeune: {toon: {skin: '#8a5433', skinD: '#673a20', top: 'tee', shirt: '#fff6dc', shirtD: '#ddcfae', trim: '#fff6dc', num: null, legs: 'pants', pants: '#ff8a1f',
+      shoe: '#8b5a2b', shoeD: '#6a4018', sole: '#3a2412', hair: '#1f1722', hairStyle: 'short', build: .78}, L: {tor: 160, hr: 52}, jambe: 46,
+      iris: '#9a5f24', oeil: [15, 18], poil: '#1f1722', poilD: '#3a2c40', sourcil: 6.5, bouche: 1},
   };
 
   // ---- marionnette Toon habillée : regard, bouche, chapeau et costume redessinés à chaque image
   class Perso {
     constructor(parent, type, o = {}) {
-      const d = this.d = LOOKS[type], T = this.t = new Toon(parent, {...d.toon, back: !!o.dos});
+      const d = this.d = LOOKS[type], T = this.t = new Toon(parent, {...d.toon, ...(o.toon || {}), back: !!o.dos});
       this.type = type; this.o = o; this.ph = o.ph || 0;
       Object.assign(T.L, d.L);
       if (d.jambe) for (const l of [T.nLeg, T.fLeg]) {
@@ -59,6 +64,8 @@
       this.av = E('g', {}, h.g);
       this.entre = E('g', {}); T.body.insertBefore(this.entre, T.nArm.g);   // objet serré entre le corps et le bras
       if (o.dos) for (const b of [T.nArm.g, T.fArm.g]) T.body.insertBefore(b, T.body.firstChild);
+      if (o.sansF) T.fArm.g.style.display = 'none';     // bras remplacé par une grande main au premier plan
+      if (o.sansN) T.nArm.g.style.display = 'none';
       if (o.brasDevant) T.body.insertBefore(T.fArm.g, T.nArm.g);
       this.botte = [T.nLeg, T.fLeg].map(l => { const g = E('g', {}); l.g.insertBefore(g, l.shoe); return g; });
       this.piece = [T.nLeg, T.fLeg].map(l => E('g', {}, l.g));
@@ -83,7 +90,7 @@
           const k = [hx + sin(th * R) * m * L.th, cos(th * R) * L.th], an = [k[0] + sin((th + sh) * R) * m * L.sh, k[1] + cos((th + sh) * R) * L.sh];
           const at = u => `${n(lerp(k[0], an[0], u))},${n(lerp(k[1], an[1], u))}`;
           this.botte[i].innerHTML = Li(`M${at(.5)} L${at(1.09)}`, OL, 58, 'style="stroke-linecap:butt"') + Li(`M${at(.54)} L${at(1.09)}`, '#ffd02e', 46, 'style="stroke-linecap:butt"') + Li(`M${at(.54)} L${at(.64)}`, '#fff0a0', 46, 'style="stroke-linecap:butt"');
-          const gauche = dir > 0 ? i === 1 : i === 0;
+          const gauche = !this.o.neuf && (dir > 0 ? i === 1 : i === 0);
           this.piece[i].innerHTML = gauche ? G(B(-17, -18, 34, 36, '#ffd02e', 4, 4) + Li('M-11,-12 h5 M4,-12 h6 M-11,11 h6 M4,11 h6', '#8a6414', 3), k[0], k[1], 1, -th + 5) : '';
         });
       }
@@ -91,28 +98,31 @@
     }
     costume(p, turn, bd, t) {
       const L = this.t.L, Lt = L.tor, hs = lerp(42, 80, turn) * bd, hc = lerp(46, 72, turn) * bd, hw = lerp(38, 56, turn) * bd * (this.t.o.kid ? 1.1 : 1), f = lerp(12, 0, turn);
-      if (this.type === 'firmin') {
-        const bl = '#7ba7cf', bw = hc * .78, x = f * .8, y1 = -Lt * .6;
+      if (this.type === 'firmin' || this.type === 'jeune') {
+        const bl = this.type === 'jeune' ? '#ff8a1f' : '#7ba7cf', bw = hc * .78, x = f * .8, y1 = -Lt * .6;
         const bas = P(`M${n(-hw - 3)},12 L${n(hw + f * .3 + 3)},12 L${n(hc + f * .8)},${n(-Lt * .3)} L${n(-hc)},${n(-Lt * .3)} Z`, bl, 5);
         if (this.o.dos) return bas + Tr(`M${n(-hw * .7)},${n(-Lt * .3)} L${n(hs * .55)},${n(-Lt * .96)} M${n(hw * .7)},${n(-Lt * .3)} L${n(-hs * .55)},${n(-Lt * .96)}`, bl, 13, 9);
         return Tr(`M${n(x - bw * .72)},${n(y1 + 8)} L${n(-hs * .46 + f * .4)},${n(-Lt * .97)} M${n(x + bw * .72)},${n(y1 + 8)} L${n(hs * .5 + f * .5)},${n(-Lt * .97)}`, bl, 12, 9) + bas
           + P(`M${n(x - bw)},${n(-Lt * .28)} L${n(x - bw * .9)},${n(y1)} L${n(x + bw * .9)},${n(y1)} L${n(x + bw)},${n(-Lt * .28)}`, bl, 5) + B(x - bw - 4, -Lt * .3 + 3, bw * 2 + 8, 14, bl, 0)
-          + P(`M${n(x - bw * .5)},${n(-Lt * .48)} h${n(bw)} v24 q0,10 -10,10 h${n(-bw + 20)} q-10,0 -10,-10 Z`, '#6794bd', 4)
+          + P(`M${n(x - bw * .5)},${n(-Lt * .48)} h${n(bw)} v24 q0,10 -10,10 h${n(-bw + 20)} q-10,0 -10,-10 Z`, this.type === 'jeune' ? '#ffa64a' : '#6794bd', 4)
           + C(x - bw * .72, y1 + 9, 6, 6, '#ffd02e', 3) + C(x + bw * .72, y1 + 9, 6, 6, '#ffd02e', 3);
       }
       if (this.type === 'noir') {
         const v = p.ventre || 0, cx = f * .9, rx = hc * 1.16, cy = -Lt * .34 + v, ry = Lt * .5;
-        let s = C(cx, cy, rx, ry, '#7b3fa8', 6) + P(`M${n(cx - rx * .82)},${n(cy + ry * .5)} Q${n(cx - rx * .3)},${n(cy + ry * 1.02)} ${n(cx + rx * .3)},${n(cy + ry * .92)} Q${n(cx - rx * .4)},${n(cy + ry * .8)} ${n(cx - rx * .82)},${n(cy + ry * .5)} Z`, '#592a80', 0);
+        const us = this.o.use;
+        let s = C(cx, cy, rx, ry, us ? '#8d759c' : '#7b3fa8', 6) + P(`M${n(cx - rx * .82)},${n(cy + ry * .5)} Q${n(cx - rx * .3)},${n(cy + ry * 1.02)} ${n(cx + rx * .3)},${n(cy + ry * .92)} Q${n(cx - rx * .4)},${n(cy + ry * .8)} ${n(cx - rx * .82)},${n(cy + ry * .5)} Z`, us ? '#6c5879' : '#592a80', 0);
         s += P(`M${n(cx - rx * .42)},${n(cy - ry * .93)} L${n(cx)},${n(cy - ry * .2)} L${n(cx + rx * .42)},${n(cy - ry * .93)} Q${n(cx)},${n(cy - ry * 1.12)} ${n(cx - rx * .42)},${n(cy - ry * .93)} Z`, '#fbf6ea', 5);
         s += Li(`M${n(cx)},${n(cy - ry * .2)} V${n(cy + ry * .98)}`, OL, 4) + [0, .32, .64].map(k => C(cx + 9, cy + ry * k, 6, 6, '#ffc83a', 3)).join('');
-        if (p.cle !== 0) s += Li(`M${n(-hs * .34)},${n(-Lt * .98)} Q${n(cx - 24)},${n(cy - ry * .5)} ${n(cx - 6)},${n(cy - ry * .3)} M${n(hs * .4)},${n(-Lt * .98)} Q${n(cx + 26)},${n(cy - ry * .5)} ${n(cx - 2)},${n(cy - ry * .3)}`, '#c98a10', 5) + G(cle(), cx - 4, cy - ry * .3, .62, 6 * sin(t * 2.6));
+        if (us) s += G(B(-20, -18, 40, 36, '#b99a6a', 4, 3) + Li('M-14,-12 h6 M4,-12 h7 M-14,12 h6 M4,12 h7', OL, 3), cx - rx * .52, cy + ry * .28, 1, -9) + G(B(-15, -15, 30, 30, '#7d8a5a', 4, 3) + Li('M-9,-9 h5 M4,9 h5', OL, 3), cx + rx * .58, cy - ry * .1, 1, 12)
+          + [[-.2, .62, 15], [.3, .5, 11], [-.66, -.2, 10], [.45, .72, 13]].map(q => C(cx + rx * q[0], cy + ry * q[1], q[2], q[2] * .6, '#d9c39a', 0, 'opacity=".75"')).join('');
+        if (p.cle !== 0 && !us) s += Li(`M${n(-hs * .34)},${n(-Lt * .98)} Q${n(cx - 24)},${n(cy - ry * .5)} ${n(cx - 6)},${n(cy - ry * .3)} M${n(hs * .4)},${n(-Lt * .98)} Q${n(cx + 26)},${n(cy - ry * .5)} ${n(cx - 2)},${n(cy - ry * .3)}`, '#c98a10', 5) + G(cle(), cx - 4, cy - ry * .3, .62, 6 * sin(t * 2.6));
         return s;
       }
       const po = p.poche || 0, sw = 5 * sin(t * 2.4 + this.ph) + (p.vent || 0), yb = 62;
       return P(`M${n(-hs * .8)},${n(-Lt * .84)} Q0,${n(-Lt * .7)} ${n(hs * .8 + f)},${n(-Lt * .84)} L${n(hc * .95 + f)},${n(-Lt * .35)} Q${n(64 + sw)},20 ${n(68 + sw)},${yb} Q0,${yb + 14} ${n(-64 + sw)},${yb} Q${n(-60 + sw)},20 ${n(-hc * .95)},${n(-Lt * .35)} Z`, '#ff8a1f', 5)
         + P(`M${n(-62 + sw)},${yb - 3} Q${n(-56 + sw)},20 ${n(-hc * .95 + 3)},${n(-Lt * .35)} l14,4 Q${n(-42 + sw)},24 ${n(-44 + sw)},${yb + 3} Z`, '#d9660a', 0)
         + (po ? [-24, -6, 12, 28, 2].map((a, i) => G(noyau(), a + f * .5, -22 - (i % 2) * 8 - po * 8, .42, a * 3)).join('') : '')
-        + P(`M${n(-34 - po * 12 + f * .5)},-16 H${n(34 + po * 12 + f * .5)} Q${n(44 + po * 26)},${n(34 + po * 14)} ${n(f * .5)},${n(38 + po * 20)} Q${n(-44 - po * 26)},${n(34 + po * 14)} ${n(-34 - po * 12 + f * .5)},-16 Z`, '#ffa64a', 5);
+        + (this.o.dos ? '' : P(`M${n(-34 - po * 12 + f * .5)},-16 H${n(34 + po * 12 + f * .5)} Q${n(44 + po * 26)},${n(34 + po * 14)} ${n(f * .5)},${n(38 + po * 20)} Q${n(-44 - po * 26)},${n(34 + po * 14)} ${n(-34 - po * 12 + f * .5)},-16 Z`, '#ffa64a', 5));
     }
     visage(p, turn, t) {
       const d = this.d, ty = this.type, r = this.t.L.hr, rx = r * .92, ry = r * 1.05, fs = lerp(14, 0, turn), sk = d.toon.skin, skD = d.toon.skinD;
@@ -180,18 +190,17 @@
           v += P(`M${-rx - 1},-44 L${-rx + 1},2 L${-rx + 9},-14 L${-rx + 15},-2 L${-rx + 22},-30 Z`, poil, 4);
           if (this.o.nu) v += P(`M${-rx - 4},-8 L${-rx - 18},-34 L${-rx - 4},-36 L${-rx - 8},-66 L-26,-56 L-22,-90 L-2,-64 L18,-92 L22,-62 L46,-72 L40,-46 L${rx + 14},-38 L${rx},-12 L34,-38 L18,-30 L4,-42 L-12,-30 L-28,-40 Z`, poil, 5);
         }
-        if (!this.o.nu) v += G(P('M-48,2 C-52,-66 -30,-74 0,-74 C30,-74 54,-66 48,2 Z', '#f2c75c', 5.5) + Li('M-40,-34 Q0,-26 42,-36 M-34,-54 Q0,-46 36,-56 M-18,-70 L-22,-24 M14,-71 L18,-24', '#c9962e', 3)
-          + P('M12,-58 l14,-5 8,12 -7,13 -14,-4 Z', poil, 4) + Li('M16,-60 l-3,-15 M23,-62 l5,-16 M29,-55 l12,-8', poil, 5)
-          + P('M-50,-16 Q0,-4 50,-17 L50,1 Q0,12 -50,1 Z', '#c4452e', 4.5)
-          + P('M-96,8 Q-60,-14 0,-9 Q60,-14 96,6 L82,14 L72,9 L58,18 Q0,26 -52,18 L-64,24 L-72,15 Z', '#f6d372', 5.5) + Li('M-78,8 Q0,-6 78,7 M-52,14 Q0,8 50,14', '#c9962e', 3), fs * .3, -51 + ch * 60 + bob, 1, -3 - ch * 2);
+        if (this.o.neuf && !dos) v += Li(`M${-rx - 6},-14 l-6,15 M${-rx + 5},-32 l3,24 M${rx + 5},-20 l7,13`, '#fff', 5);   // quelques cheveux blancs
+        if (!this.o.nu) v += G(chapPaille(this.o.neuf), fs * .3, -51 + ch * 60 + bob, 1, -3 - ch * 2);
       } else if (ty === 'noir') {
         a += P(`M${-rx + 8},-30 L${-rx - 12},-6 L${-rx - 2},22 L${-rx + 16},14 Z M${rx - 8},-30 L${rx + 12},-6 L${rx + 2},18 Z`, d.poil, 5);
-        v += G(P('M-46,4 L-54,-118 Q0,-134 54,-118 L46,4 Z', '#2b2433', 6) + P('M-42,0 L-50,-112 Q-38,-120 -28,-120 L-24,0 Z', '#453a55', 0) + P('M-48,-26 Q0,-14 48,-26 L46,2 Q0,14 -46,2 Z', '#7b3fa8', 5)
-          + P('M-88,4 Q-50,-10 0,-7 Q50,-10 88,4 Q50,22 0,22 Q-50,22 -88,4 Z', '#2b2433', 6), fs * .3, -50 + (p.chap || 0) * 44, 1, (p.chapr || 0) + sin(t * 2.3));
+        if (this.o.tete) v += Li('M-28,-42 q10,-9 24,-9', '#fff', 5, 'opacity=".6"');   // tête nue
+        else v += G(chapNoir(this.o.use), fs * .3, -50 + (p.chap || 0) * 44, 1, (p.chapr || 0) + sin(t * 2.3));
       } else {
         const sw = 5 * sin(t * 3.1 + this.ph) + (p.couette || 0);
         const pom = i => { const m = [[0, -20, 21], [19, -9, 20], [22, 13, 20], [4, 24, 21], [-17, 15, 19], [-18, -8, 18]]; return m.map(q => C(q[0], q[1], q[2] + 5, q[2] + 5, OL, 0)).join('') + m.map(q => C(q[0], q[1], q[2], q[2], '#2b2031', 0)).join('') + C(2, 2, 24, 24, '#2b2031', 0) + Li('M-8,-16 q8,-8 16,0 M8,4 q8,-6 14,2 M-12,10 q8,-6 14,4', '#57455f', 4); };
         a += G(pom(), -rx * 1.28, -ry * .42, 1, sw) + G(pom(), rx * 1.28, -ry * .42, [-1, 1], -sw);
+        if (dos) v += P(`M${n(-rx)},${n(-ry * .1)} C${n(-rx)},${n(-ry * 1.08)} ${n(rx)},${n(-ry * 1.08)} ${n(rx)},${n(-ry * .1)} C${n(rx)},${n(ry * .6)} ${n(rx * .5)},${n(ry * .9)} 0,${n(ry * .9)} C${n(-rx * .5)},${n(ry * .9)} ${n(-rx)},${n(ry * .6)} ${n(-rx)},${n(-ry * .1)} Z`, '#2b2031', 5) + Li(`M0,${n(-ry * .8)} V${n(ry * .8)}`, '#57455f', 4);
         v += Li(`M${n(fs * .4)},${n(-ry * .52)} Q${n(fs * .2)},${n(-ry * .8)} 0,${n(-ry * .88)}`, '#57455f', 3.5) + C(-rx * .93, -ry * .38, 7, 11, '#ff8a1f', 4) + C(rx * .93, -ry * .38, 7, 11, '#ff8a1f', 4);
       }
       if ((p.chap || 0) < .3) v += sourcils;      // sourcils par-dessus le chapeau : l'expression reste lisible
@@ -223,7 +232,7 @@
     + (ouv > .5 ? '' : P(`M-306,-196 L0,${n(-196 + 210 * (1 - ouv * 2))} L306,-196 Z`, '#ffe9bf', 8));
   const soleilTampon = (t = 0) => G([...Array(12)].map((_, i) => G(P('M-13,-74 L0,-112 L13,-74 Z', '#ff8f2b', 5), 0, 0, 1, i * 30)).join(''), 0, 0, 1, t * 14) + C(0, 0, 64, 64, '#ffd02e', 7) + C(-20, -8, 6, 9, OL, 0) + C(20, -8, 6, 9, OL, 0) + Li('M-22,16 Q0,38 22,16', OL, 6);
   // grosse main au premier plan (bras vers le bas), paume tournée vers nous
-  const main = (sk = '#d9935c', skD = '#b06f40', manche = '#fbf6ea') => B(-46, 60, 92, 420, sk, 8) + B(-66, 170, 132, 330, manche, 8, 14) + Li('M-60,206 H60', '#cfc7ba', 7) + P('M-60,70 Q-72,0 -50,-30 H50 Q72,0 60,70 Q0,100 -60,70 Z', sk, 8)
+  const main = (sk = '#d9935c', skD = '#b06f40', manche = '#fbf6ea') => B(-46, 60, 92, 520, sk, 8) + (manche ? B(-66, 170, 132, 430, manche, 8, 14) + Li('M-60,206 H60', '#cfc7ba', 7) : '') + P('M-60,70 Q-72,0 -50,-30 H50 Q72,0 60,70 Q0,100 -60,70 Z', sk, 8)
     + [-42, -14, 14, 42].map((x, i) => B(x - 16, -104 + [16, 2, 0, 14][i], 32, 100, sk, 7, 16)).join('') + B(-52, -34, 104, 50, sk, 0) + P('M52,40 Q98,16 92,-28 Q74,-44 64,-20 Q58,0 40,4', sk, 7) + Li('M-30,30 Q0,14 34,34', skD, 6);
 
   // ---- l'arbre : tronc en S reconnaissable, sec ou couvert de feuilles et de pêches
@@ -312,6 +321,45 @@
   const mite = t => { const a = .35 + .65 * Math.abs(sin(t * 15)); return G(P('M0,0 Q-50,-46 -58,-6 Q-50,30 0,8 Z', '#d8c8a8', 5), 0, 0, [a, 1]) + G(P('M0,0 Q50,-46 58,-6 Q50,30 0,8 Z', '#eadcc0', 5), 0, 0, [a, 1]) + C(0, 2, 9, 19, '#8a7458', 5) + Li('M-3,-16 q-6,-14 -16,-14 M3,-16 q6,-14 16,-14', OL, 4) + C(-4, -10, 3, 3, '#fff', 0) + C(5, -10, 3, 3, '#fff', 0); };
   const toile = r => { let s = ''; for (let i = 0; i < 5; i++) s += `M0,0 L${n(cos(i * 22.5 * R) * r)},${n(sin(i * 22.5 * R) * r)} `; for (let j = 1; j < 5; j++) for (let i = 0; i < 4; i++) { const q = r * j / 4.6, a = i * 22.5 * R, b = (i + 1) * 22.5 * R; s += `M${n(cos(a) * q)},${n(sin(a) * q)} Q${n(cos((a + b) / 2) * q * .84)},${n(sin((a + b) / 2) * q * .84)} ${n(cos(b) * q)},${n(sin(b) * q)} `; } return Li(s, '#f0ecff', 4.5, 'opacity=".9"'); };
 
+  // ---- ajouts de la partie 2
+  const chapPaille = neuf => P('M-48,2 C-52,-66 -30,-74 0,-74 C30,-74 54,-66 48,2 Z', '#f2c75c', 5.5) + Li('M-40,-34 Q0,-26 42,-36 M-34,-54 Q0,-46 36,-56 M-18,-70 L-22,-24 M14,-71 L18,-24', '#c9962e', 3)
+    + (neuf ? '' : P('M12,-58 l14,-5 8,12 -7,13 -14,-4 Z', '#d9541e', 4) + Li('M16,-60 l-3,-15 M23,-62 l5,-16 M29,-55 l12,-8', '#d9541e', 5))
+    + P('M-50,-16 Q0,-4 50,-17 L50,1 Q0,12 -50,1 Z', '#c4452e', 4.5)
+    + P('M-96,8 Q-60,-14 0,-9 Q60,-14 96,6 L82,14 L72,9 L58,18 Q0,26 -52,18 L-64,24 L-72,15 Z', '#f6d372', 5.5) + Li('M-78,8 Q0,-6 78,7 M-52,14 Q0,8 50,14', '#c9962e', 3);
+  const chapNoir = use => { const f = use ? '#5b5260' : '#2b2433'; return P('M-46,4 L-54,-118 Q0,-134 54,-118 L46,4 Z', f, 6) + P('M-42,0 L-50,-112 Q-38,-120 -28,-120 L-24,0 Z', use ? '#756b7a' : '#453a55', 0) + P('M-48,-26 Q0,-14 48,-26 L46,2 Q0,14 -46,2 Z', use ? '#8d759c' : '#7b3fa8', 5)
+    + P('M-88,4 Q-50,-10 0,-7 Q50,-10 88,4 Q50,22 0,22 Q-50,22 -88,4 Z', f, 6)
+    + (use ? Li('M10,-116 L22,-84 L8,-60', OL, 5) + C(-14, -70, 16, 9, '#cbb48c', 0, 'opacity=".7"') + C(30, -38, 13, 7, '#cbb48c', 0, 'opacity=".7"') + C(-48, 8, 18, 6, '#cbb48c', 0, 'opacity=".7"') : ''); };
+  // grande scie : poignée à gauche (0,0), lame vers la droite, dents en bas
+  const scie = (l = 460) => { const nb = 17, yb = x => 12 + (l - x) / (l - 20) * 40; let d = `M20,-62 L${l},-22 L${l},12 `;
+    for (let i = 0; i < nb; i++) { const x = l - (l - 20) * (i + .5) / nb, x2 = l - (l - 20) * (i + 1) / nb; d += `L${n(x)},${n(yb(x) + 24)} L${n(x2)},${n(yb(x2))} `; }
+    return P(d + 'Z', '#cfd8e2', 7) + P(`M34,-48 L${l - 14},-14 L${l - 14},-4 L34,-24 Z`, '#fff', 0, 'opacity=".75"')
+      + `<path d="M40,-70 L-60,-84 Q-118,-80 -112,-10 Q-108,60 -56,72 L40,64 Z M-14,-38 L-54,-44 Q-80,-40 -76,-6 Q-74,26 -50,34 L-14,32 Z" fill="#c4452e" fill-rule="evenodd" stroke="${OL}" stroke-width="7" stroke-linejoin="round"/>` + C(18, -40, 8, 8, '#ffc83a', 4) + C(18, 34, 8, 8, '#ffc83a', 4); };
+  const sciure = (l = 700) => P(`M${-l / 2},20 Q${-l * .42},-22 ${-l * .28},-14 Q${-l * .14},-52 0,-38 Q${l * .16},-60 ${l * .26},-18 Q${l * .42},-26 ${l / 2},20 Q0,58 ${-l / 2},20 Z`, '#f5dca0', 6) + [...Array(18)].map((_, i) => C(-l * .4 + i * l * .047, (i * 37 % 26) - 12, 8, 5, i % 2 ? '#dcb566' : '#fff3cc', 0)).join('');
+  // stylo : pointe en (0,0), corps vers le haut
+  const stylo = () => P('M0,0 L-15,-46 H15 Z', '#ffc83a', 5) + Li('M0,-6 V-30', OL, 3) + B(-19, -200, 38, 156, '#7b3fa8', 6, 5) + B(-19, -76, 38, 16, '#ffc83a', 5) + P('M-19,-200 Q0,-246 19,-200 Z', '#592a80', 6) + Li('M-9,-184 V-90', '#c79be0', 6);
+  // poing fermé vu de côté : doigts à gauche, bras vers la droite
+  const poing = (sk = '#d9935c', skD = '#b06f40', manche = '#fbf6ea', long = 620) => B(30, -48, long, 96, sk, 8) + B(190, -70, long, 140, manche, 8, 16) + Li('M228,-62 V62', 'rgba(0,0,0,.2)', 7) + P('M-40,-66 Q50,-92 84,-46 V46 Q50,86 -34,70 Z', sk, 8)
+    + [-50, -16, 18, 52].map((y, i) => B(-72 + [6, 0, 2, 12][i], y - 18, 82, 36, sk, 7, 18)).join('') + P('M44,-58 Q0,-104 -52,-88 Q-74,-72 -50,-56 Q-10,-58 20,-30', sk, 7) + Li('M30,-20 Q44,0 30,24', skD, 6);
+  const feuille = (f = '#4fd04a') => P('M0,0 Q-34,-30 0,-84 Q34,-30 0,0 Z', f, 5) + Li('M0,-6 V-60', '#2fae3f', 5);
+  // petite branche verte à trois feuilles ; k = pousse 0..1
+  const pousse = (k, t = 0) => { if (k <= 0) return ''; const f = i => clamp(k * 2.2 - .5 - i * .3), s = 3 * sin(t * 2.2); return G(Tr('M0,4 Q14,-30 2,-62 Q-6,-88 6,-112', '#6fbf3a', 11, 9) + G(feuille(), 4, -44, .8 * f(0), 62 + s) + G(feuille('#5fdc52'), -1, -70, .8 * f(1), -58 - s) + G(feuille('#7be85c'), 6, -106, .95 * f(2), 8 + s), 0, 0, Math.min(1, k * 1.5)); };
+  const soucheVerte = (k, t, rac = 0) => (rac ? Tr('M-34,-4 Q-60,24 -88,34 M-10,4 Q-14,44 -34,66 M16,4 Q24,40 14,74 M38,-4 Q62,20 90,24', '#a8703c', 13, 11) : '') + G(pousse(k, t), 6, -84) + souche();
+  const papier = (w, h) => { let s = B(-w / 2, 0, w, h, '#fff3d8', 7) + C(0, 0, w / 2 + 14, 15, '#e8d2a4', 6); if (h > 90) s += Tx('CONTRAT', 0, 76, w * .25, '#8a1f2b'); for (let y = 112, i = 0; y < h - 40; y += 34, i++) s += Li(`M${-w * .38},${y} H${n(w * (.38 - (i * 7 % 4) * .06))}`, '#a89878', 7); return s + C(0, h, w / 2 + 14, 15, '#e8d2a4', 6); };
+  // cloche suspendue en (0,0) ; bat = angle du battant
+  const cloche = (bat = 0) => B(-20, -14, 40, 34, '#8a5a30', 6, 6) + G(Tr('M0,120 V236', '#8a5a30', 12) + C(0, 246, 25, 25, '#c98a10', 6), 0, 0, 1, bat) + P('M-128,214 Q-92,170 -88,100 Q-84,16 0,14 Q84,16 88,100 Q92,170 128,214 Q0,250 -128,214 Z', '#ffc83a', 8) + P('M-108,208 Q-74,168 -70,100 Q-66,40 -30,28 Q-44,60 -44,110 Q-44,180 -66,218 Z', '#fff0a8', 0) + Li('M-94,150 Q0,176 94,150', '#c98a10', 8);
+  // coffre ouvrable, base au centre ; k = ouverture 0..1
+  const coffreO = k => { const h = 150 * k; return (k > .05 ? P(`M-128,-108 L-118,${n(-108 - h)} Q0,${n(-150 - h * 1.25)} 118,${n(-108 - h)} L128,-108 Z`, '#c4780a', 8) + C(0, -112, 118, 22 + 12 * k, '#fff0a8', 0) + [-84, -50, -14, 24, 58, 88].map((x, i) => G(sou(26), x, -116 - (i % 2) * 20 * k, k)).join('') : P('M-128,-108 Q-124,-176 -66,-176 H66 Q124,-176 128,-108 Z', '#ffcf3a', 8))
+    + B(-128, -110, 256, 112, '#f0a81a', 8, 5) + B(-94, -110, 26, 112, '#c4780a', 5) + B(68, -110, 26, 112, '#c4780a', 5) + B(-24, -118, 48, 48, '#fff0a8', 6, 6) + C(0, -94, 7, 9, OL, 0); };
+  // tas de pièces, base au centre
+  const tas = (nb, l = 190, r = 25) => { let s = '', k = 0; for (let j = 0; k < nb; j++) { const m = Math.max(1, Math.floor(2 * l / (r * 1.7)) - j); for (let i = 0; i < m && k < nb; i++, k++) s += G(sou(r), (i - (m - 1) / 2) * r * 1.7, -r - j * r * 1.05, 1, (i * 47 + j * 31) % 40 - 20); } return s; };
+  const calendrier = () => B(-150, 0, 300, 360, '#fffdf6', 8, 6) + B(-150, 0, 300, 74, '#e2483a', 8, 6) + C(-80, 4, 10, 18, '#cfd8e2', 5) + C(80, 4, 10, 18, '#cfd8e2', 5) + Tx('7 JOURS', 0, 60, 58, '#fff')
+    + G(P('M-80,0 H80 L56,40 H-56 Z', '#fffdf6', 7) + B(-30, -40, 66, 40, '#fff', 6) + B(6, -84, 22, 44, '#e2483a', 6) + Li('M-104,56 q26,-16 52,0 q26,16 52,0 q26,-16 52,0 q26,16 52,0', '#1fa8c4', 9), 0, 180, 1.05) + [...Array(7)].map((_, i) => B(-126 + i * 37, 270, 28, 34, i === 6 ? '#ffc83a' : '#ece4d0', 4)).join('') + Li('M-126,330 H126', '#cbbfa4', 6);
+  // bulle ronde dont la pointe va vers (px,py)
+  const bulle = (w, h, px, py, f = '#fffdf6') => { const a = Math.atan2(py, px), q = d => `${n(cos(a + d) * w * .92)},${n(sin(a + d) * h * .92)}`; return P(`M${q(-.24)} L${px},${py} L${q(.24)} Z`, f, 8) + C(0, 0, w, h, f, 7) + P(`M${q(-.2)} L${n(px * .95)},${n(py * .95)} L${q(.2)} Z`, f, 0); };
+  // mur en ruine de l'école, base y
+  const muret = (x0, x1, y, h, f = '#b8705a', seed = 3) => { const r = rng(seed); let d = `M${x0},${y} V${n(y - h)} `, s = ''; for (let x = x0 + 60; x < x1; x += 60) d += `L${x},${n(y - h * (.72 + r() * .36))} `; s = P(d + `L${x1},${n(y - h)} V${y} Z`, f, 7); for (let i = 0; i < 26; i++) s += B(x0 + 20 + r() * (x1 - x0 - 80), y - 24 - r() * h * .55, 44, 18, 'rgba(0,0,0,.13)', 0, 4); return s; };
+
   window.C1 = {OL, R, E, n, lerp, clamp, P, C, B, Li, Tr, G, Tx, mk, rng, Perso, goutte, cle, noyau, peche, piece, sou, billet, verre, pot, confiture, etincelle, pelle, pioche, seau, arrosoir, lanterne, coffre, enveloppe, rabat, soleilTampon, main,
-    arbre, souche, ciel, soleil, lune, mer, sable, nuage, cabane, puits, barriere, ecole, habitant, bateau, lezard, araignee, mite, toile};
+    arbre, souche, ciel, soleil, lune, mer, sable, nuage, cabane, puits, barriere, ecole, habitant, bateau, lezard, araignee, mite, toile,
+    chapPaille, chapNoir, scie, sciure, stylo, poing, feuille, pousse, soucheVerte, papier, cloche, coffreO, tas, calendrier, bulle, muret};
 })();
