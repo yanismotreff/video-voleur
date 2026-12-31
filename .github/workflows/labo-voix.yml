@@ -1,0 +1,34 @@
+# Dépôt public : la voix ne quitte jamais cette machine, sauf vers la release BROUILLON « test-voix ». Ni artefact, ni cache, ni commit. N'est appelé par aucune vidéo.
+name: "Banc d'essai du son"
+run-name: "Banc d'essai du son"
+on: { workflow_dispatch: { inputs: { quoi: { description: "Que faire", type: choice, default: tout, options: [tout, cause, ecoute] } } } }
+permissions: { contents: write }   # nécessaire pour lire et compléter les brouillons
+concurrency: { group: labo-voix, cancel-in-progress: false }
+jobs:
+  labo:
+    name: ${{ matrix.mode }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy: { fail-fast: false, matrix: { mode: "${{ fromJSON(inputs.quoi == 'tout' && '[\"cause\", \"ecoute\"]' || format('[\"{0}\"]', inputs.quoi)) }}" } }
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - name: Récupérer une copie de l'enregistrement
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          bash usine/outils_voix.sh; pip install -q --no-cache-dir torchaudio --extra-index-url https://download.pytorch.org/whl/cpu
+          bash usine/enregistrement.sh
+      - name: Tester
+        env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}", MODE: "${{ matrix.mode }}" }
+        run: python -W ignore usine/labo_voix.py "$MODE" "$RUNNER_TEMP/voix/voix.wav" "$RUNNER_TEMP/voix/sortie"
+      - name: Ranger les sons dans le brouillon « test-voix »
+        if: matrix.mode == 'ecoute'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          [ "$(gh release view test-voix --json isDraft --jq .isDraft)" = true ]
+          gh release upload test-voix "$RUNNER_TEMP"/voix/sortie/*.wav --clobber > /dev/null
+      - name: Effacer la voix de la machine
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/voix"
