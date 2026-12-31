@@ -31,6 +31,9 @@ C'est lui qui raconte, dans toutes les vidéos. Utilise `new Canard(groupe)` et 
 9. Peu de texte à l'écran, en français, sans faute, avec les accents.
 10. Fin de la partie 1 : l'image s'arrête juste avant la révélation. Ne montre jamais la réponse, ni dans la vidéo ni sur la couverture. Fin de la partie 2 : le canard regarde le spectateur et pose la question.
 
+11. Après chaque changement de plan, le sujet est déjà là dès la première image du plan : pas de décor vide qui attend quelqu'un.
+12. La couverture : le titre occupe le haut jusqu'à y 760, ne dessine rien au-dessus de y 780.
+
 ## Contrôler
 - `apercu` : prépare le son et dessine `planche.png`, une image toutes les 1,5 seconde.
 - `apercu 0 2.5 7.1` : dessine `image-0.png`, `image-2.5.png` et `image-7.1.png` en grand.

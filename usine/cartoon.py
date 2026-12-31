@@ -41,6 +41,9 @@ if (D/'scenes/son.json').exists():
     except ValueError as e: stop(f'son.json : {e}')
 cfg = {'title': H['titre'], 'lang': 'fr', 'voice': {'engine': 'file', 'dir': 'rec'}, 'fallback': {'engine': 'file', 'dir': 'rec'}, 'lead': .15, 'gap': .35, 'scene_gap': .5, 'end_hold': 1.6, 'music_gain': .15, 'fx_gain': .14, 'amb_gain': .12}   # la voix d'abord : musique et bruitages restent loin derrière
 if CANARD: cfg.update(lead=.03, gap=.22, scene_gap=.12, end_hold=1.2)               # format « Le canard a tout vu » : court et rapide
+if CANARD:                                                                        # 45 à 60 secondes : la voix est un peu accélérée ou ralentie si besoin
+    v = sum(p['t1'] - p['t0'] for s in T.values() for p in s['phrases']); r = (n-1)*.22 + (len(T)-1)*.12 + .1; k = v/(min(max(v + r, 47.), 57.5) - r)
+    if abs(k - 1) > .005: cfg['voice']['tempo'] = cfg['fallback']['tempo'] = round(min(max(k, .88), 1.18), 3)
 cfg.update({k: son[k] for k in ('score', 'sfx', 'amb', 'no_whoosh') if k in son}); cfg.setdefault('score', [['0', 'groove', .7]])
 if len(cfg.get('sfx', [])) > 40: fort = sorted(cfg['sfx'], key=lambda x: -(x[2] if len(x) > 2 else .5))[:40]; cfg['sfx'] = [x for x in cfg['sfx'] if x in fort][:40]   # 40 bruitages au plus : les plus importants
 M, a = [], H.get('argent_depart')                                                # le compteur d'argent : [phrase, somme]

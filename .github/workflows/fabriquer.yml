@@ -94,7 +94,7 @@ jobs:
         with: { name: dessins, path: /tmp/recu }
       - id: s
         run: |
-          if [ -f /tmp/recu/scenes.tar ]; then if tar tf /tmp/recu/scenes.tar | grep -vE '^histoires/[0-9]+/(p[0-9]/scenes/((commun|scenes)\.js|son\.json)?|commun\.js)$'; then echo "::error::fichier inattendu"; exit 1; fi; tar xf /tmp/recu/scenes.tar; fi
+          if [ -f /tmp/recu/scenes.tar ]; then if tar tf /tmp/recu/scenes.tar | grep -vE '^histoires/[0-9]+/(p[0-9]/scenes/((commun|scenes|couverture)\.js|son\.json)?|commun\.js)$'; then echo "::error::fichier inattendu"; exit 1; fi; tar xf /tmp/recu/scenes.tar; fi
           git config user.name "Studio automatique"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add histoires; git diff --cached --quiet || git commit -qm "Scènes animées"; for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done; test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)" || git merge-base --is-ancestor HEAD origin/main
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -118,14 +118,15 @@ jobs:
       - name: Musique, bruitages et images
         run: |
           mkdir /tmp/fini; /usr/bin/python3 usine/cartoon.py planche "$D" /tmp/fini/planche.png
+          if [ "$(jq -r .format "$D/histoire.json")" = canard ]; then /usr/bin/python3 usine/cartoon.py couverture "$D" "/tmp/fini/couverture-partie-$K.png"; fi
           /usr/bin/python3 usine/cartoon.py video "$D" /tmp/fini/video.mp4
       - name: Ranger la vidéo dans les brouillons
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           jq -r '"**Légende :** \(.legende)\n\n**Hashtags :** \(.hashtags)\n\n**Commentaire à épingler :** \(.epingle)"' "$D/histoire.json" > /tmp/notes.md
           B="histoire-$ID-partie-$K"; T="$B"; n=2; while gh release view "$T" > /dev/null 2>&1; do T="$B-version-$n"; n=$((n+1)); done
-          mv /tmp/fini/video.mp4 "/tmp/fini/$T.mp4"; gh release create "$T" --draft --title "$TITRE" --notes-file /tmp/notes.md "/tmp/fini/$T.mp4" /tmp/fini/planche.png > /dev/null
-          [ "$(gh release view "$T" --json isDraft,assets --jq '"\(.isDraft) \(.assets|length)"')" = "true 2" ]
+          mv /tmp/fini/video.mp4 "/tmp/fini/$T.mp4"; gh release create "$T" --draft --title "$TITRE" --notes-file /tmp/notes.md /tmp/fini/* > /dev/null
+          [ "$(gh release view "$T" --json isDraft,assets --jq '"\(.isDraft) \(.assets|length)"')" = "true $(ls /tmp/fini | wc -l)" ]
           gh release delete "voix-$ID-$K" --yes
           echo "La vidéo est rangée ici : https://github.com/$GITHUB_REPOSITORY/releases" >> "$GITHUB_STEP_SUMMARY"
   ranger:

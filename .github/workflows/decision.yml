@@ -4,6 +4,8 @@ on:
   workflow_dispatch:
     inputs:
       reponse: { description: "Ta réponse", required: true, type: choice, default: "oui, fabrique-la", options: ["oui, fabrique-la", "non, écris-en une autre"] }
+      titre: { description: "Titre de couverture", required: true, type: choice, default: "le préféré", options: ["le préféré", "1", "2", "3"] }
+      phrase: { description: "Première phrase", required: true, type: choice, default: "le préféré", options: ["le préféré", "1", "2", "3"] }
 permissions: { contents: write, actions: write, issues: write }
 concurrency: { group: histoires, cancel-in-progress: false }
 jobs:
@@ -17,7 +19,7 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - id: d
-        env: { R: "${{ inputs.reponse }}" }
+        env: { R: "${{ inputs.reponse }}", TITRE: "${{ inputs.titre }}", PHRASE: "${{ inputs.phrase }}" }
         run: node usine/jour.mjs decision "${R%%,*}"
       - name: Garder
         run: |

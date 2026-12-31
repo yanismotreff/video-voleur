@@ -25,5 +25,14 @@
   "parties": 2,
   "faites": 2,
   "statut": "finie"
+ },
+ {
+  "id": "004",
+  "titre": "Le frigo qui rend riche",
+  "heros": "Gus",
+  "ressort": "La richesse vient d'un frigo cassé qui se remplit de glaces chaque nuit ; la révélation : un pingouin évadé du zoo, qui rêvait d'être glacier, y habite, et Gus finit par acheter le zoo entier.",
+  "parties": 2,
+  "faites": 2,
+  "statut": "finie"
  }
 ]

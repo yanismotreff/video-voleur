@@ -34,5 +34,5 @@ jobs:
         if: steps.h.outputs.nouvelle == 'true'
         env: { GH_TOKEN: "${{ github.token }}", N: "${{ steps.h.outputs.id }}" }
         run: |
-          { cat /tmp/histoire.md; echo; echo; echo "Pour répondre : https://github.com/$GITHUB_REPOSITORY/actions/workflows/decision.yml, bouton Run workflow. Sans ton oui, rien n'est fabriqué."; } > /tmp/message.md
+          { cat /tmp/histoire.md; echo; echo; echo "Pour répondre : https://github.com/$GITHUB_REPOSITORY/actions/workflows/decision.yml, bouton Run workflow. Tu peux y choisir un autre titre ou une autre première phrase. Sans réponse à 22 h, je la fabrique avec mes choix."; } > /tmp/message.md
           gh issue create --title "Histoire $N à lire" --body-file /tmp/message.md
