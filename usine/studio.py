@@ -16,6 +16,12 @@ def nettoie(brut, sr):                                                          
 def purete(x, sr):                                                                # pureté en dB, et part de sauts bizarres dans la hauteur
     s = parselmouth.Sound(x.astype(np.float64), sr); h = s.to_harmonicity_cc(minimum_pitch=70).values; h = h[h > -100]; p = s.to_pitch(pitch_floor=70, pitch_ceiling=450).selected_array['frequency']; p = p[p > 0]
     return (float(np.mean(h)) if h.size else 0.), (float(np.mean(np.abs(np.diff(12*np.log2(p))) > 5)) if len(p) > 20 else 1.)
-def finit(x, sr, vitesse):                                                        # une phrase : clics, souffle, égaliseur, compression, même volume partout
-    a, b, c, d = (W/f'{n}.wav' for n in 'pqrs'); sf.write(a, x, sr); ff(a, b, 'adeclick,aresample=48000:filter_size=64,apad=pad_dur=0.1', '-ar', '48000'); sans_bruit(b, c); ff(c, d, f'atempo={vitesse},{FINITION}', '-ar', str(SORTIE)); y = sf.read(d)[0].astype(np.float32)
+def vivant(ref, duree=9.):                                                         # l'extrait le plus enjoué de l'enregistrement : voix haute et forte, coupé dans des silences
+    x, f = sf.read(ref); p = f//50; e = np.sqrt((x[:len(x)//p*p].reshape(-1, p)**2).mean(1)); q = parselmouth.Sound(x, f).to_pitch(time_step=.02, pitch_floor=70, pitch_ceiling=450).selected_array['frequency']; N = min(len(e), len(q)); L = int(duree*50)
+    if N <= L + 50: return ref
+    note = lambda i: float(np.median(12*np.log2(q[i:i+L][q[i:i+L] > 0]/100))) + 4*float(np.log10(e[i:i+L].mean() + 1e-6)); i = max(range(0, N - L, 5), key=note); creux = lambda j: max(0, j-30) + int(np.argmin(e[max(0, j-30):j+30])); a, b = creux(i), creux(min(N-1, i+L)); print(f'extrait enjoué : {a/50:.1f} à {b/50:.1f} s'); g = W/'vivant.wav'; sf.write(g, x[a*p:b*p], f); return g
+def hauteur(x, sr):                                                               # hauteur moyenne de la voix et ses variations, en demi-tons
+    q = parselmouth.Sound(x.astype(np.float64), sr).to_pitch(pitch_floor=70, pitch_ceiling=450).selected_array['frequency']; q = q[q > 0]; return (12*float(np.log2(np.median(q)/100)), float(np.std(12*np.log2(q)))) if len(q) > 20 else (0., 0.)
+def finit(x, sr, vitesse, demi=0):                                                        # une phrase : clics, souffle, égaliseur, compression, même volume partout
+    a, b, c, d = (W/f'{n}.wav' for n in 'pqrs'); sf.write(a, x, sr); ff(a, b, 'adeclick,aresample=48000:filter_size=64,apad=pad_dur=0.1', '-ar', '48000'); sans_bruit(b, c); ff(c, d, f'atempo={vitesse},' + (f'rubberband=pitch={2**(demi/12):.4f}:formant=preserved,' if demi else '') + FINITION, '-ar', str(SORTIE)); y = sf.read(d)[0].astype(np.float32)
     v = np.abs(y) > .03*np.abs(y).max(); y = y*(.15/max(float(np.sqrt(np.mean(y[v]**2))), 1e-6)); return np.tanh(y/.89*1.0)*.89 if np.abs(y).max() > .89 else y

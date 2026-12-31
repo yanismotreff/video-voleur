@@ -70,18 +70,19 @@ def clonee():                                                                   
     import studio
     from faster_whisper import WhisperModel
     from pocket_tts import TTSModel
+    vit, temps, gaite, demi = {'1': (.96, (.3, .5), .3, 0), '2': (1.0, (.5, .7), .8, .7), '3': (1.04, (.6, .8), 1.2, 1.6)}.get(os.environ.get('TON', ''), (VITESSE, (.3, .5), 0, 0))   # TON : 1 naturel, 2 joyeux, 3 très joyeux
     m = TTSModel.load_model(language='french', sampler_decode_steps=4); sr = m.sample_rate
     if not m.has_voice_cloning: stop('Le modèle de clonage est refusé : accepte les conditions sur https://huggingface.co/kyutai/pocket-tts avec le compte du HF_TOKEN.')
-    etat = m.get_state_for_audio_prompt(studio.nettoie(Path(os.environ['MA_VOIX']), sr)); oreille = WhisperModel('small', device='cpu', compute_type='int8'); net = lambda s: re.sub(r'\W', '', s.lower().replace('€', ' euros')); notes, P = [], []
+    ref = studio.nettoie(Path(os.environ['MA_VOIX']), sr); ref = studio.vivant(ref) if os.environ.get('TON') in ('2', '3') else ref; etat = m.get_state_for_audio_prompt(ref); oreille = WhisperModel('small', device='cpu', compute_type='int8'); net = lambda s: re.sub(r'\W', '', s.lower().replace('€', ' euros')); notes, P = [], []
     def dire(txt):                                                                # jusqu'à 10 lectures, réécoutées par un logiciel ; parmi les bien dites (3 suffisent), on garde la plus pure
         L, n = [], len(txt.split())
         for i in range(10):
-            m.temp = (.3, .5)[i % 2]; x = m.generate_audio(etat, txt).numpy().astype(np.float32); x = x/max(float(np.abs(x).max()), 1e-6)*.8; d = len(x)/sr
+            m.temp = temps[i % 2]; x = m.generate_audio(etat, txt).numpy().astype(np.float32); x = x/max(float(np.abs(x).max()), 1e-6)*.8; d = len(x)/sr
             y = np.interp(np.arange(0, len(x), sr/16000), np.arange(len(x)), x).astype(np.float32); lu = ' '.join(s.text for s in oreille.transcribe(y, language='fr', beam_size=5)[0]).strip()
-            note = difflib.SequenceMatcher(None, net(txt), net(lu), autojunk=False).ratio() - (.3 if d > n*.7+2 else 0); p, sauts = studio.purete(x, sr); L.append((note, p - 20*sauts, p, x, lu))
+            note = difflib.SequenceMatcher(None, net(txt), net(lu), autojunk=False).ratio() - (.3 if d > n*.7+2 else 0); p, sauts = studio.purete(x, sr); hh, va = studio.hauteur(x, sr) if gaite else (0, 0); L.append((note, p - 20*sauts + gaite*(hh + min(va, 5)), p, x, lu))
             if sum(l[0] > .97 for l in L) >= 3: break
         h = min(.97, max(l[0] for l in L)); b = max((l for l in L if l[0] >= h), key=lambda l: l[1]); notes.append(b[0]); P.append(b[2])
-        print(f'{b[0]:.2f}  pureté {b[2]:.1f}  {txt}' + ('' if b[0] > .93 else f'   [entendu : {b[4]}]'), flush=True); return studio.finit(b[3], sr, VITESSE), studio.SORTIE
+        print(f'{b[0]:.2f}  pureté {b[2]:.1f}  {txt}' + ('' if b[0] > .93 else f'   [entendu : {b[4]}]'), flush=True); return studio.finit(b[3], sr, vit, demi), studio.SORTIE
     yield from par_phrase(dire, PAUSE)
     print(f'ressemblance avec le texte : {np.mean(notes):.2f} en moyenne, {min(notes):.2f} au pire ; pureté {np.mean(P):.1f} dB en moyenne')
     if np.mean(notes) < .8: stop('La voix clonée ne dit pas assez clairement le texte.')

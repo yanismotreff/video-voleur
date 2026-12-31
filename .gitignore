@@ -12,3 +12,5 @@ __pycache__/
 histoires/**/voix*.mp3
 *.wav
 *.m4a
+
+essais/**/voix*.mp3

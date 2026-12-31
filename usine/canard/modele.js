@@ -1,0 +1,10 @@
+// La couverture : 1080 x 1920. Titre très gros, canard, « PARTIE 1 ou 2 », le tout loin des bords (la grille du profil ne montre que y 240 à 1680).
+window.couverture = (world, S, I) => {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 1080 1920'); svg.style.cssText = 'position:absolute;inset:0;width:1080px;height:1920px'; world.appendChild(svg);
+  svg.defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs'); svg.appendChild(svg.defs); const [c1, c2, c3] = window.COULEURS || ['#ffb81c', '#ff7a1c', '#ffe27a'];
+  FX.rect(svg, 0, 0, 1080, 1920, FX.rad(svg, [[0, c1], [1, c2]], .5, .55, .8)); FX.rays(FX.g(svg), 540, 1060, 22, c3, .5, 0);
+  if (window.illustration) window.illustration(FX.g(svg), S); new Canard(FX.g(svg)).set(Object.assign({ x: 285, y: 1545, s: 1.02, t: 2, face: 'choc', parle: .9, bras: [30, 120], regard: [.8, -.3] }, window.POSE || {}));
+  const h = document.createElement('div'); h.style.cssText = 'position:absolute;inset:0'; world.appendChild(h);
+  h.innerHTML = `<div id="titre" style="position:absolute;left:110px;width:860px;top:310px;text-align:center;font:400 200px/1.02 Anton;color:#fff;-webkit-text-stroke:30px #17111b;paint-order:stroke fill;text-transform:uppercase;text-shadow:0 14px 0 #17111b"></div><div id="partie" style="position:absolute;left:520px;top:1410px;width:440px;height:150px;display:grid;place-items:center;background:#e8343d;border:12px solid #17111b;border-radius:34px;box-shadow:0 14px 0 #17111b;font:400 104px/1 Anton;color:#fff;transform:rotate(-4deg);letter-spacing:.02em">PARTIE ${I.partie}</div>`;
+  const T = h.querySelector('#titre'); I.lignes.forEach((l, i) => { const d = document.createElement('div'), s = document.createElement('span'); s.textContent = l; s.style.cssText = 'white-space:nowrap;display:inline-block' + (i % 2 ? ';color:#ffe14a' : ''); d.appendChild(s); T.appendChild(d); let z = 250; do { s.style.fontSize = (z -= 4) + 'px'; } while (s.offsetWidth > 830 && z > 60); });
+};

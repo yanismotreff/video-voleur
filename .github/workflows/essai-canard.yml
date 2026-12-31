@@ -1,0 +1,116 @@
+# Essai du nouveau format « Le canard a tout vu ». À part : l'automatisation de tous les jours ne s'en sert pas.
+# Dépôt public : la voix va seulement dans des releases BROUILLON. Ni artefact, ni cache, ni commit.
+name: "Essai : le canard"
+run-name: "Essai du canard : ${{ inputs.quoi }}"
+on:
+  workflow_dispatch:
+    inputs:
+      quoi: { description: "Étape", required: true, type: choice, default: "canard et voix", options: ["canard et voix", "vidéos", "rendu seulement"] }
+      histoire: { description: "Dossier dans essais/", required: true, type: string, default: "frigo" }
+      ton: { description: "Ton de la voix", required: true, type: choice, default: "2", options: ["1", "2", "3"] }
+permissions: { contents: read }
+concurrency: { group: essai-canard, cancel-in-progress: false }
+env: { H: "${{ inputs.histoire }}" }
+jobs:
+  fiche:
+    name: Fiche du canard
+    if: inputs.quoi == 'canard et voix'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - run: |
+          cp usine/canard/canard.js usine/canard/planche.html.js /tmp/; echo '<!doctype html><meta charset="utf-8"><body style="margin:0"><div id="w" style="position:relative;width:1080px;height:1920px"></div><script src="canard.js"></script><script src="planche.html.js"></script><script>couverture(document.getElementById("w"),{})</script>' > /tmp/fiche.html
+          google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=1080,1920 --screenshot=/tmp/canard.png file:///tmp/fiche.html 2>&1 | tail -1
+      - uses: actions/upload-artifact@v7
+        with: { name: canard, path: /tmp/canard.png, retention-days: 5 }
+  tons:
+    name: Trois tons de voix
+    if: inputs.quoi == 'canard et voix'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - name: Lire la même phrase de 3 façons
+        env: { GH_TOKEN: "${{ github.token }}", HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
+        run: |
+          bash usine/outils_voix.sh; export DEEP_FILTER="$RUNNER_TEMP/deep-filter"; umask 077; bash usine/enregistrement.sh; V="$RUNNER_TEMP/voix"
+          for n in 1 2 3; do mkdir -p "$V/$n"; echo '{"scenes":[{"plans":[{"dit":"Ce frigo cassé va rendre cet homme millionnaire !"},{"dit":"Moi, le canard, j'"'"'ai tout vu, caché dans l'"'"'évier."}]}]}' > "$V/$n/histoire.json"; echo "== ton $n"; TON=$n MA_VOIX="$V/voix.wav" python usine/voix.py "$V/$n" clonee; done
+          mv "$V/1/voix1.mp3" "$V/demo-canard-1-naturel.mp3"; mv "$V/2/voix1.mp3" "$V/demo-canard-2-joyeux.mp3"; mv "$V/3/voix1.mp3" "$V/demo-canard-3-tres-joyeux.mp3"
+          [ "$(gh release view test-voix --json isDraft --jq .isDraft)" = true ] && gh release upload test-voix "$V"/demo-canard-*.mp3 --clobber > /dev/null
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/voix"
+  voix:
+    name: Voix
+    if: inputs.quoi == 'canard et voix'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions: { contents: write }
+    strategy: { matrix: { k: [1, 2] } }
+    env: { K: "${{ matrix.k }}" }
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - name: Lire la partie
+        env: { GH_TOKEN: "${{ github.token }}", HF_TOKEN: "${{ secrets.HF_TOKEN }}", TON: "${{ inputs.ton }}" }
+        run: |
+          [[ "$H" =~ ^[a-z0-9-]+$ ]]; D="essais/$H/p$K"; T="voix-essai-$H-$K"; bash usine/outils_voix.sh; export DEEP_FILTER="$RUNNER_TEMP/deep-filter"; bash usine/enregistrement.sh; rm -f "$D"/voix*.mp3 "$D/temps.json"
+          MA_VOIX="$RUNNER_TEMP/voix/voix.wav" python usine/voix.py "$D" clonee
+          if [ "$(gh release view "$T" --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then gh release delete "$T" --yes; fi
+          gh release create "$T" --draft --title "Voix provisoire ($H, partie $K)" --notes "Brouillon privé." "$D"/voix*.mp3 > /dev/null; mkdir /tmp/t; cp "$D/temps.json" "/tmp/t/temps-$K.json"
+      - uses: actions/upload-artifact@v7
+        with: { name: "temps-${{ matrix.k }}", path: "/tmp/t/temps-${{ matrix.k }}.json", retention-days: 5 }
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/voix" essais
+  dessin:
+    name: Dessiner les deux parties
+    if: inputs.quoi == 'vidéos'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: bash usine/installe.sh && npm install -g --silent @anthropic-ai/claude-code
+      - name: Animer
+        env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", MODELE_DESSIN: "${{ vars.MODELE_DESSIN }}" }
+        run: |
+          [[ "$H" =~ ^[a-z0-9-]+$ ]]; for k in 1 2; do /usr/bin/python3 usine/factice.py "essais/$H/p$k"; node usine/dessine.mjs "essais/$H/p$k"; done
+          if grep -rqF -- "$CLAUDE_CODE_OAUTH_TOKEN" essais; then echo "::error::une clé se trouvait dans les fichiers, rien n'est gardé"; exit 1; fi
+          tar cf /tmp/scenes.tar "essais/$H/p1/scenes" "essais/$H/p2/scenes" "essais/$H/commun.js"
+      - uses: actions/upload-artifact@v7
+        with: { name: dessins, path: /tmp/scenes.tar, retention-days: 5, if-no-files-found: error }
+  rendu:
+    name: Vidéo et couverture
+    needs: dessin
+    if: "!cancelled() && (needs.dessin.result == 'success' || inputs.quoi == 'rendu seulement')"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions: { contents: write }
+    strategy: { fail-fast: false, matrix: { k: [1, 2] } }
+    env: { K: "${{ matrix.k }}" }
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v8
+        if: inputs.quoi == 'vidéos'
+        with: { name: dessins, path: /tmp/recu }
+      - run: bash usine/installe.sh
+      - name: Fabriquer
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          [[ "$H" =~ ^[a-z0-9-]+$ ]]; D="essais/$H/p$K"; T="essai-$H-partie-$K"; if [ -f /tmp/recu/scenes.tar ]; then tar xf /tmp/recu/scenes.tar; fi; gh release download "voix-essai-$H-$K" --dir "$D" > /dev/null
+          mkdir /tmp/fini; /usr/bin/python3 usine/cartoon.py planche "$D" /tmp/fini/planche.png; /usr/bin/python3 usine/cartoon.py couverture "$D" "/tmp/fini/couverture-partie-$K.png"; /usr/bin/python3 usine/cartoon.py video "$D" "/tmp/fini/$T.mp4"
+          jq -r '"**Légende :** \(.legende)\n\n**Hashtags :** \(.hashtags)\n\n**Commentaire à épingler :** \(.epingle)"' "$D/histoire.json" > /tmp/notes.md
+          if [ "$(gh release view "$T" --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then gh release delete "$T" --yes; fi
+          gh release create "$T" --draft --title "ESSAI : $(jq -r .titre "$D/histoire.json")" --notes-file /tmp/notes.md /tmp/fini/* > /dev/null; [ "$(gh release view "$T" --json isDraft --jq .isDraft)" = true ]

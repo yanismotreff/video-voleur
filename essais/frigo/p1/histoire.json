@@ -1,0 +1,192 @@
+{
+ "format": "canard",
+ "titre": "Le frigo qui rend riche, partie 1",
+ "partie": 1,
+ "sur": 2,
+ "personnages": "GUS : homme de 35 ans, petit et rond, joues roses, grosse barbe courte châtain, cheveux en pétard, grands yeux bleus naïfs. Bonnet orange à pompon, marinière à rayures blanches et bleu marine sous une salopette verte rapiécée, baskets jaunes. Même tenue partout ; quand il devient riche, il garde tout et ajoute un nœud papillon doré.\nLE FRIGO : vieux frigo bombé rose bonbon, un peu cabossé, poignée chromée, pieds tordus, prise électrique qui pend, jamais branchée. Il a presque l'air vivant : il tremble et sursaute. Le rendre très reconnaissable.\nLE CANARD : déjà dessiné, voir canard.js. Témoin et narrateur.\nLE PINGOUIN (partie 2 seulement, ne jamais le montrer en partie 1) : petit pingouin tout rond, noir et blanc, bec orange, sourcils épais très sérieux, grande toque blanche de chef penchée, foulard bleu, cuillère à glace en argent.\nLE DIRECTEUR DU ZOO (partie 2) : grand et tout maigre, long nez, moustache en guidon, costume beige d'explorateur, casquette verte marquée ZOO.\nDÉCORS : petite cuisine de Gus aux murs jaunes, évier plein de vaisselle ; brocante colorée ; rue ensoleillée ; boutique de glaces rose et menthe ; zoo.",
+ "argent_depart": 3,
+ "couverture": {
+  "titre": "Le frigo qui rend riche",
+  "lignes": [
+   "Le frigo",
+   "qui rend",
+   "riche"
+  ],
+  "image": "Le frigo rose entrouvert, énorme, qui tremble : de la lumière froide, des glaces et des billets en sortent, et deux yeux ronds brillent dans le noir à l'intérieur. On ne doit pas deviner qui c'est."
+ },
+ "scenes": [
+  {
+   "plans": [
+    {
+     "dit": "Ce frigo cassé va rendre cet homme millionnaire !",
+     "cap": "Ce *frigo cassé* va rendre cet homme *millionnaire* !",
+     "image": "Dès l'image 0 : le frigo rose grand ouvert crache un geyser de glaces et de billets, Gus est soulevé dans les airs, bouche ouverte. Le canard, au premier plan, tombe à la renverse.",
+     "argent": 3
+    },
+    {
+     "dit": "Moi, le canard, j'ai tout vu, caché dans l'évier.",
+     "cap": "Moi, *le canard*, j'ai tout vu, *caché dans l'évier*.",
+     "image": "Zoom rapide sur l'évier plein de vaisselle : le canard en sort, une casserole sur la tête, et ajuste ses lunettes d'un air malin.",
+     "argent": 3
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Lui, c'est Gus. Il lui reste trois euros.",
+     "cap": "Lui, c'est *Gus*. Il lui reste *trois euros*.",
+     "image": "Gus retourne ses poches : trois pièces tombent, et une mouche s'envole. Le canard note dans son carnet.",
+     "argent": 3
+    },
+    {
+     "dit": "Il achète le frigo le moins cher du marché.",
+     "cap": "Il achète le frigo *le moins cher* du marché.",
+     "image": "Brocante : Gus serre le frigo rose dans ses bras comme un ami. Grosse étiquette 3 €.",
+     "argent": 0
+    },
+    {
+     "dit": "Normal, ce frigo ne marche pas du tout.",
+     "cap": "Normal, ce frigo *ne marche pas* du tout.",
+     "image": "Dans la cuisine, le frigo perd une vis, puis sa poignée, dans un nuage de poussière. Le canard lève les yeux au ciel.",
+     "argent": 0
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Mais le lendemain, dedans, il y a douze glaces parfaites !",
+     "cap": "Mais le lendemain, dedans, il y a *douze glaces parfaites* !",
+     "image": "Gus ouvre : lumière dorée, douze cornets magnifiques alignés. Ses yeux s'agrandissent.",
+     "argent": 0
+    },
+    {
+     "dit": "Bien froides, dans un frigo débranché !",
+     "cap": "Bien froides, dans un frigo *débranché* !",
+     "image": "Très gros plan sur la prise qui pend dans le vide, puis sur la buée froide.",
+     "argent": 0
+    },
+    {
+     "dit": "J'ai vérifié la prise. Deux fois.",
+     "cap": "J'ai vérifié la prise. *Deux fois*.",
+     "image": "Le canard, très sérieux, tient la prise dans son aile et la regarde à la loupe.",
+     "argent": 0
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Gus goûte, et il pleure tellement c'est bon.",
+     "cap": "Gus goûte, et *il pleure* tellement c'est bon.",
+     "image": "Gros plan : Gus lèche une glace, deux jets de larmes de joie arrosent le canard, qui ouvre un parapluie.",
+     "argent": 0
+    },
+    {
+     "dit": "Il les vend dans la rue, cinq euros chacune.",
+     "cap": "Il les vend dans la rue, *cinq euros* chacune.",
+     "image": "Rue ensoleillée : Gus et son plateau, des mains surgissent de partout et prennent les glaces une à une.",
+     "argent": 60
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Et le lendemain, le frigo est encore plein !",
+     "cap": "Et le lendemain, le frigo est *encore plein* !",
+     "image": "Gus ouvre le frigo : une avalanche de glaces l'enterre. Il ne reste que son pompon.",
+     "argent": 60
+    },
+    {
+     "dit": "Pourtant, personne n'est entré. La porte était fermée à clé.",
+     "cap": "Pourtant, *personne n'est entré*. La porte était *fermée à clé*.",
+     "image": "Ambiance bleue de mystère : zoom sur la porte avec dix verrous. Le canard et Gus se regardent, inquiets.",
+     "argent": 60
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Bientôt, toute la ville fait la queue.",
+     "cap": "Bientôt, *toute la ville* fait la queue.",
+     "image": "Vue de haut : une file de gens en zigzag, interminable, jusqu'à l'horizon.",
+     "argent": 2000
+    },
+    {
+     "dit": "Même le maire attend, en pyjama.",
+     "cap": "Même *le maire* attend, *en pyjama*.",
+     "image": "Le maire, écharpe bleu blanc rouge sur un pyjama à canards, tient un doudou. Le canard est flatté.",
+     "argent": 2000
+    },
+    {
+     "dit": "Gus gagne vingt mille euros en une semaine !",
+     "cap": "Gus gagne *vingt mille euros* en une semaine !",
+     "image": "Pluie de billets dans la cuisine, Gus nage dedans avec un tuba.",
+     "argent": 20000
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Mais un matin, il trouve un mot dans le frigo.",
+     "cap": "Mais un matin, il trouve *un mot* dans le frigo.",
+     "image": "Gus prend un petit papier givré collé sur l'étagère vide. Silence.",
+     "argent": 20000
+    },
+    {
+     "dit": "Il est écrit : « Achète plus de fraises. »",
+     "cap": "Il est écrit : « *Achète plus de fraises.* »",
+     "image": "Très gros plan sur le papier, écriture maladroite, avec les mots ACHÈTE PLUS DE FRAISES.",
+     "argent": 20000
+    },
+    {
+     "dit": "Quelqu'un habite dans son frigo !",
+     "cap": "*Quelqu'un habite* dans son frigo !",
+     "image": "Gus et le canard hurlent ensemble, dos à dos, cheveux et plumes dressés. Le frigo sursaute aussi.",
+     "argent": 20000
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "La nuit, Gus se cache sous la table, avec une louche.",
+     "cap": "La nuit, Gus *se cache* sous la table, avec une louche.",
+     "image": "Cuisine de nuit, lune à la fenêtre. Gus sous la table, louche levée comme une épée.",
+     "argent": 20000
+    },
+    {
+     "dit": "Moi, je me cache derrière Gus.",
+     "cap": "Moi, je me cache *derrière Gus*.",
+     "image": "La caméra glisse : le canard tremble derrière Gus, une passoire sur la tête.",
+     "argent": 20000
+    },
+    {
+     "dit": "À minuit, la porte du frigo bouge toute seule.",
+     "cap": "À *minuit*, la porte du frigo *bouge toute seule*.",
+     "image": "L'horloge sonne minuit, la poignée tourne lentement. Un rai de lumière froide.",
+     "argent": 20000
+    },
+    {
+     "dit": "Et là, une toute petite ombre en sort !",
+     "cap": "Et là, *une toute petite ombre* en sort !",
+     "image": "Une ombre ronde et mystérieuse s'étire sur le mur, avec un énorme chapeau. On ne voit que l'ombre, jamais qui c'est.",
+     "argent": 20000
+    },
+    {
+     "dit": "Tu ne devineras jamais qui c'est. Réponse en partie deux !",
+     "cap": "Tu ne devineras *jamais* qui c'est. Réponse en *partie deux* !",
+     "image": "Le canard, en très gros plan, face au spectateur, choqué, tend son aile pour cacher ce qu'il y a derrière lui.",
+     "argent": 20000
+    }
+   ]
+  }
+ ],
+ "legende": "Un frigo cassé, débranché, et plein de glaces chaque matin… Moi, le canard, j'ai tout vu. Qui habite dedans, à ton avis ?",
+ "hashtags": "#histoire #dessinanime #humour #mystere #canard",
+ "epingle": "Qui sort du frigo ? Dis ta réponse avant la partie 2 🦆👇"
+}

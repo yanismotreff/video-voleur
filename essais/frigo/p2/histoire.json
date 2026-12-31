@@ -1,0 +1,168 @@
+{
+ "format": "canard",
+ "titre": "Le frigo qui rend riche, partie 2",
+ "partie": 2,
+ "sur": 2,
+ "personnages": "GUS : homme de 35 ans, petit et rond, joues roses, grosse barbe courte châtain, cheveux en pétard, grands yeux bleus naïfs. Bonnet orange à pompon, marinière à rayures blanches et bleu marine sous une salopette verte rapiécée, baskets jaunes. Même tenue partout ; quand il devient riche, il garde tout et ajoute un nœud papillon doré.\nLE FRIGO : vieux frigo bombé rose bonbon, un peu cabossé, poignée chromée, pieds tordus, prise électrique qui pend, jamais branchée. Il a presque l'air vivant : il tremble et sursaute. Le rendre très reconnaissable.\nLE CANARD : déjà dessiné, voir canard.js. Témoin et narrateur.\nLE PINGOUIN (partie 2 seulement, ne jamais le montrer en partie 1) : petit pingouin tout rond, noir et blanc, bec orange, sourcils épais très sérieux, grande toque blanche de chef penchée, foulard bleu, cuillère à glace en argent.\nLE DIRECTEUR DU ZOO (partie 2) : grand et tout maigre, long nez, moustache en guidon, costume beige d'explorateur, casquette verte marquée ZOO.\nDÉCORS : petite cuisine de Gus aux murs jaunes, évier plein de vaisselle ; brocante colorée ; rue ensoleillée ; boutique de glaces rose et menthe ; zoo.",
+ "argent_depart": 20000,
+ "couverture": {
+  "titre": "Le frigo qui rend riche",
+  "lignes": [
+   "Le frigo",
+   "qui rend",
+   "riche"
+  ],
+  "image": "Le frigo rose vole en éclats de glace : on ne voit dépasser qu'une grande toque blanche de chef et une cuillère à glace brandie, avec une glace géante. Ne montre pas le pingouin en entier : la grille du profil ne doit pas donner la réponse."
+ },
+ "scenes": [
+  {
+   "plans": [
+    {
+     "dit": "Un pingouin cuisinier habite dans ce frigo !",
+     "cap": "Un *pingouin cuisinier* habite dans ce frigo !",
+     "image": "Dès l'image 0 : le pingouin en toque jaillit du frigo rose dans une gerbe de glace, cuillère levée. Gus lâche sa louche, le canard s'évanouit.",
+     "argent": 20000
+    },
+    {
+     "dit": "Et moi, le canard, je suis un peu jaloux.",
+     "cap": "Et moi, *le canard*, je suis un peu *jaloux*.",
+     "image": "Gros plan : le canard, l'œil mauvais, essaie une toque trop grande qui lui tombe sur le bec.",
+     "argent": 20000
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Il s'est enfui du zoo pour devenir glacier.",
+     "cap": "Il *s'est enfui du zoo* pour devenir *glacier*.",
+     "image": "Le pingouin saute le mur du zoo avec un baluchon et sa cuillère, au clair de lune.",
+     "argent": 20000
+    },
+    {
+     "dit": "Là-bas, il mangeait du poisson. Lui, il rêvait de vanille.",
+     "cap": "Là-bas, il mangeait *du poisson*. Lui, il rêvait de *vanille*.",
+     "image": "Il regarde un seau de poissons avec dégoût ; une bulle de rêve montre une glace à la vanille qui brille.",
+     "argent": 20000
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Gus lui serre l'aile, et ils ouvrent une vraie boutique.",
+     "cap": "Gus lui serre l'aile, et ils ouvrent *une vraie boutique*.",
+     "image": "Poignée de main, puis d'un coup la boutique rose et menthe sort de terre. Enseigne CHEZ GUS.",
+     "argent": 5000
+    },
+    {
+     "dit": "Une mamie goûte, et danse sur la table !",
+     "cap": "Une mamie goûte, et *danse sur la table* !",
+     "image": "Une mamie en chignon lèche une glace et fait un solo de danse endiablé. Le canard applaudit.",
+     "argent": 5000
+    },
+    {
+     "dit": "En un mois, Gus gagne deux cent mille euros !",
+     "cap": "En un mois, Gus gagne *deux cent mille euros* !",
+     "image": "La caisse explose, des pièces partout, Gus porte le pingouin en triomphe.",
+     "argent": 200000
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Mais le directeur du zoo arrive, très fâché.",
+     "cap": "Mais *le directeur du zoo* arrive, très fâché.",
+     "image": "La porte s'ouvre d'un coup, silhouette longue et maigre avec un filet à papillons. Tout le monde se fige.",
+     "argent": 200000
+    },
+    {
+     "dit": "Vite, le pingouin se déguise en bonhomme de neige !",
+     "cap": "Vite, le pingouin se déguise en *bonhomme de neige* !",
+     "image": "Le pingouin se colle une carotte et une écharpe, immobile, une goutte de sueur au front.",
+     "argent": 200000
+    },
+    {
+     "dit": "En plein mois de juillet. Pas très malin.",
+     "cap": "En plein mois de *juillet*. Pas très malin.",
+     "image": "Plan large : plage et parasols derrière la vitrine, tout le monde en maillot. Le canard se cache les yeux.",
+     "argent": 200000
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Le directeur reprend le pingouin, et le frigo reste vide.",
+     "cap": "Le directeur *reprend le pingouin*, et le frigo reste *vide*.",
+     "image": "Le filet s'abat. Puis le frigo ouvert, vide, un seul flocon tombe.",
+     "argent": 200000
+    },
+    {
+     "dit": "Plus une glace. Plus un client. Même moi, j'ai pleuré.",
+     "cap": "Plus une glace. Plus un client. Même moi, *j'ai pleuré*.",
+     "image": "Boutique déserte et grise. Le canard se mouche dans son écharpe, Gus assis par terre avec la toque.",
+     "argent": 200000
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Alors Gus prend tout son argent, et court au zoo.",
+     "cap": "Alors Gus prend *tout son argent*, et court au zoo.",
+     "image": "Gus court avec un énorme sac de billets, le canard accroché à son bonnet.",
+     "argent": 200000
+    },
+    {
+     "dit": "Il ne rachète pas le pingouin. Il achète le zoo entier !",
+     "cap": "Il ne rachète pas le pingouin. Il achète *le zoo entier* !",
+     "image": "Gus pose le sac sur le bureau du directeur, qui tombe de sa chaise. Tampon géant VENDU.",
+     "argent": 0
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Et là, surprise : le pingouin a quarante cousins glaciers !",
+     "cap": "Et là, surprise : le pingouin a *quarante cousins glaciers* !",
+     "image": "La porte de l'enclos s'ouvre : une marée de pingouins, tous en toque, tous avec une cuillère.",
+     "argent": 0
+    },
+    {
+     "dit": "Le zoo devient la plus grande fabrique de glaces du monde !",
+     "cap": "Le zoo devient *la plus grande fabrique de glaces* du monde !",
+     "image": "Vue large : zoo transformé, toboggans de glace, girafe qui lèche un cornet géant.",
+     "argent": 800000
+    },
+    {
+     "dit": "Gus avait trois euros. Maintenant, il a cinq millions !",
+     "cap": "Gus avait *trois euros*. Maintenant, il a *cinq millions* !",
+     "image": "Gus en nœud papillon doré glisse sur une montagne de pièces, le frigo rose couronné en haut.",
+     "argent": 5000000
+    }
+   ]
+  },
+  {
+   "plans": [
+    {
+     "dit": "Et le vieux frigo ? C'est chez moi, maintenant.",
+     "cap": "Et le vieux frigo ? *C'est chez moi*, maintenant.",
+     "image": "Le canard ouvre le frigo de l'intérieur : petit fauteuil, lampe, tapis. Il lit le journal en grelottant.",
+     "argent": 5000000
+    },
+    {
+     "dit": "Et toi, tu ferais quoi avec un pingouin dans ton frigo ?",
+     "cap": "Et toi, *tu ferais quoi* avec un pingouin dans ton frigo ?",
+     "image": "Très gros plan : le canard se penche vers le spectateur, sourcil levé. Le pingouin apparaît derrière son épaule.",
+     "argent": 5000000
+    }
+   ]
+  }
+ ],
+ "legende": "La réponse était dans le frigo depuis le début. Et le canard est jaloux.",
+ "hashtags": "#histoire #dessinanime #humour #pingouin #canard",
+ "epingle": "Et toi, tu ferais quoi avec un pingouin dans ton frigo ? 🐧"
+}
