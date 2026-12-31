@@ -1,0 +1,46 @@
+# Essai « Dans cette ville » : la vidéo entière. Les images se font en 8 morceaux à la fois ; la voix et la musique viennent de brouillons privés.
+name: "Essai ville : vidéo"
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+concurrency: { group: ville-video, cancel-in-progress: true }
+jobs:
+  images:
+    strategy: { matrix: { k: [0, 1, 2, 3, 4, 5, 6, 7] } }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null; cd usine/ville; npm install --silent --ignore-scripts; mkdir /tmp/m
+          K=${{ matrix.k }}; P=(); for j in 0 1 2; do N=$((K*3+j)); A=$(awk "BEGIN{print int(1110*$N/24+.5)/30}"); B=$(awk "BEGIN{print int(1110*($N+1)/24+.5)/30}"); node rendu.mjs film "/tmp/m/$(printf %02d $N).mp4" "$A" "$B" & P+=($!); done; for p in "${P[@]}"; do wait "$p"; done
+      - uses: actions/upload-artifact@v7
+        with: { name: "morceau-${{ matrix.k }}", path: /tmp/m, retention-days: 1 }
+  son:
+    runs-on: ubuntu-24.04
+    needs: images
+    timeout-minutes: 30
+    permissions: { contents: write }   # pour lire les brouillons et ranger la vidéo
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v8
+        with: { pattern: "morceau-*", merge-multiple: true, path: /tmp/m }
+      - name: Bruitages (sans aucune clé)
+        run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ffmpeg python3-numpy > /dev/null
+          python -m venv /tmp/es; /tmp/es/bin/pip install -q "earshot @ git+https://github.com/Leonxlnx/earshot@613c86743cc912c1dbbbf7a8c54ac472184b5b05"
+          /usr/bin/python3 usine/ville/son.py demande essais/ville/bruitages.json /tmp/spec.json; /tmp/es/bin/earshot make --spec /tmp/spec.json -o /tmp/sons
+      - name: Assembler
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          for r in voix-ville musique; do [ "$(gh release view $r --json isDraft --jq .isDraft)" = true ]; gh release download $r --dir "$RUNNER_TEMP/$r" > /dev/null; done
+          [ "$(ls /tmp/m/*.mp4 | wc -l)" = 24 ]; for f in /tmp/m/*.mp4; do echo "file '$f'"; done > /tmp/liste.txt; ffmpeg -v error -f concat -safe 0 -i /tmp/liste.txt -c copy /tmp/images.mp4
+          /usr/bin/python3 usine/ville/son.py mixe essais/ville/bruitages.json /tmp/sons "$RUNNER_TEMP/voix-ville/voix.mp3" "$(find "$RUNNER_TEMP/musique" -type f | head -1)" 37 "$RUNNER_TEMP/mix.wav"
+          mkdir /tmp/fini; ffmpeg -v error -i /tmp/images.mp4 -i "$RUNNER_TEMP/mix.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart /tmp/fini/assis-cest-a-toi.mp4
+          T=essai-ville; if [ "$(gh release view $T --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then gh release delete $T --yes; fi
+          gh release create $T --draft --title "ESSAI : Assis, c'est à toi" --notes "Essai du format « Dans cette ville »." /tmp/fini/* > /dev/null; [ "$(gh release view $T --json isDraft --jq .isDraft)" = true ]
