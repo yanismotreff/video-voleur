@@ -20,6 +20,8 @@ jobs:
         run: |
           D="essais/frigo/p$K"; T="essai-frigo-partie-$K"; [ "$(gh release view "$T" --json isDraft --jq .isDraft)" = true ]
           gh release download "voix-essai-frigo-$K" --dir "$D" > /dev/null; gh release download "$T" -p "$T.mp4" --dir /tmp > /dev/null
-          /usr/bin/python3 usine/cartoon.py reperes "$D" > /dev/null; mkdir /tmp/fini
+          # ces deux vidéos datent d'avant le réglage automatique de la vitesse : même son qu'à l'époque
+          sed 's/if abs(k - 1) > .005:/if False:/' usine/cartoon.py > usine/cartoon-avant.py; grep -q 'if False:' usine/cartoon-avant.py
+          /usr/bin/python3 usine/cartoon-avant.py reperes "$D" > /dev/null; mkdir /tmp/fini
           /usr/bin/python3 usine/muet/enleve_voix.py "/tmp/cartoon/frigo/p$K/episodes/ep" "$D/histoire.json" "/tmp/$T.mp4" "/tmp/fini/frigo-partie-$K-sans-voix.mp4" "/tmp/fini/frigo-partie-$K-texte.txt"
           gh release upload "$T" /tmp/fini/* --clobber > /dev/null
