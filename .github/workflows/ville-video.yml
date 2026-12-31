@@ -1,10 +1,14 @@
 # Essai « Dans cette ville » : la vidéo entière. Les images se font en 8 morceaux à la fois ; la voix et la musique viennent de brouillons privés.
 name: "Essai ville : vidéo"
-on: { workflow_dispatch: {} }
+on:
+  workflow_dispatch:
+    inputs:
+      quoi: { description: "Étape", required: true, type: choice, default: "tout", options: ["tout", "son seulement"] }
 permissions: { contents: read }
 concurrency: { group: ville-video, cancel-in-progress: true }
 jobs:
   images:
+    if: inputs.quoi == 'tout'
     strategy: { matrix: { k: [0, 1, 2, 3, 4, 5, 6, 7] } }
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -21,6 +25,7 @@ jobs:
   son:
     runs-on: ubuntu-24.04
     needs: images
+    if: "!cancelled() && (needs.images.result == 'success' || inputs.quoi == 'son seulement')"
     timeout-minutes: 30
     permissions: { contents: write }   # pour lire les brouillons et ranger la vidéo
     steps:
@@ -29,6 +34,7 @@ jobs:
       - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - uses: actions/download-artifact@v8
+        if: inputs.quoi == 'tout'
         with: { pattern: "morceau-*", merge-multiple: true, path: /tmp/m }
       - name: Bruitages (sans aucune clé)
         run: |
@@ -39,7 +45,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           for r in voix-ville musique; do [ "$(gh release view $r --json isDraft --jq .isDraft)" = true ]; gh release download $r --dir "$RUNNER_TEMP/$r" > /dev/null; done
-          [ "$(ls /tmp/m/*.mp4 | wc -l)" = 24 ]; for f in /tmp/m/*.mp4; do echo "file '$f'"; done > /tmp/liste.txt; ffmpeg -v error -f concat -safe 0 -i /tmp/liste.txt -c copy /tmp/images.mp4
+          if [ -d /tmp/m ]; then [ "$(ls /tmp/m/*.mp4 | wc -l)" = 24 ]; for f in /tmp/m/*.mp4; do echo "file '$f'"; done > /tmp/liste.txt; ffmpeg -v error -f concat -safe 0 -i /tmp/liste.txt -c copy /tmp/images.mp4; else gh release download essai-ville -p assis-cest-a-toi.mp4 --dir /tmp/avant > /dev/null; ffmpeg -v error -i /tmp/avant/assis-cest-a-toi.mp4 -an -c copy /tmp/images.mp4; fi
           /usr/bin/python3 usine/ville/son.py mixe essais/ville/bruitages.json /tmp/sons "$RUNNER_TEMP/voix-ville/voix.mp3" "$(find "$RUNNER_TEMP/musique" -type f | head -1)" 37 "$RUNNER_TEMP/mix.wav"
           mkdir /tmp/fini; ffmpeg -v error -i /tmp/images.mp4 -i "$RUNNER_TEMP/mix.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart /tmp/fini/assis-cest-a-toi.mp4
           T=essai-ville; if [ "$(gh release view $T --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then gh release delete $T --yes; fi
