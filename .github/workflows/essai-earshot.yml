@@ -1,0 +1,29 @@
+# Essai à part : l'automatisation de tous les jours ne s'en sert pas. Earshot est installé sur GitHub, à une version fixée.
+name: "Essai : bruitages Earshot"
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+concurrency: { group: essai-earshot, cancel-in-progress: true }
+jobs:
+  bruitages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions: { contents: write }   # pour lire et compléter le brouillon
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - run: bash usine/installe.sh
+      - name: Fabriquer les bruitages (sans aucune clé)
+        run: |
+          python -m venv /tmp/es; /tmp/es/bin/pip install -q "earshot @ git+https://github.com/Leonxlnx/earshot@613c86743cc912c1dbbbf7a8c54ac472184b5b05"
+          /usr/bin/python3 usine/muet/earshot_essai.py demande essais/yanis/p1/bruitages-earshot.json /tmp/spec.json
+          /tmp/es/bin/earshot make --spec /tmp/spec.json -o /tmp/sons | tee /tmp/sons.txt
+      - name: Mettre les bruitages dans la vidéo
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          T=essai-yanis; [ "$(gh release view "$T" --json isDraft --jq .isDraft)" = true ]; gh release download "$T" -p "$T.mp4" --dir /tmp > /dev/null
+          gh release download musique --dir /tmp/musique > /dev/null; M=$(find /tmp/musique -type f | sort | head -1)
+          /usr/bin/python3 usine/muet/cartoon.py reperes essais/yanis/p1 > /dev/null; mkdir /tmp/fini
+          /usr/bin/python3 usine/muet/earshot_essai.py mixe essais/yanis/p1/bruitages-earshot.json /tmp/sons /tmp/cartoon/yanis/p1/episodes/ep "$M" "/tmp/$T.mp4" /tmp/fini/yanis-bruitages-earshot.mp4
+          gh release upload "$T" /tmp/fini/* --clobber > /dev/null

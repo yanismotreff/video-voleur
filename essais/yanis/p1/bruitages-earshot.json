@@ -1,0 +1,22 @@
+[
+ ["L0+.15", "paper rustling", 0.6],
+ ["L1+.1", "leather wallet opening", 0.7],
+ ["L2+.22", "stomach growling", 0.9],
+ ["L3+.1", "magic sparkle", 0.6],
+ ["L4+.42", "fast swoosh", 0.8],
+ ["L4%55", "coin drop", 0.6],
+ ["L5+.15", "typing on a keyboard, 1.5 seconds", 0.7],
+ ["s3+.1", "cork pop", 0.9],
+ ["L7+.2", "crickets chirping, 1 second", 0.6],
+ ["L8+.1", "cartoon spring boing", 0.9],
+ ["L10+.15", "finger tapping on a phone screen", 0.6],
+ ["s5+.15", "cork pop", 0.8],
+ ["L12+.05", "deep impact boom", 0.7],
+ ["s6+.1", "short victory fanfare", 0.6],
+ ["L13%55", "cash register", 0.7],
+ ["L14+.25", "stomach growling", 1.0],
+ ["s7+.3", "magic sparkle", 0.6],
+ ["L16+.58", "hand slap on a wooden counter", 0.8],
+ ["L17+.3", "sad fail sound", 0.5],
+ ["s8+.3", "bell ding", 0.6]
+]
