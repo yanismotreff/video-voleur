@@ -1,0 +1,25 @@
+# Enlève la voix des deux vidéos test du frigo (mêmes images). À part : l'automatisation de tous les jours ne s'en sert pas.
+name: "Essai : enlever la voix"
+on: { workflow_dispatch: {} }
+permissions: { contents: write }   # lire et compléter les brouillons
+concurrency: { group: enleve-voix, cancel-in-progress: false }
+jobs:
+  sans-voix:
+    name: "Partie ${{ matrix.k }}"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy: { fail-fast: false, matrix: { k: [1, 2] } }
+    env: { K: "${{ matrix.k }}", GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: bash usine/installe.sh
+      - name: Remplacer le son
+        run: |
+          D="essais/frigo/p$K"; T="essai-frigo-partie-$K"; [ "$(gh release view "$T" --json isDraft --jq .isDraft)" = true ]
+          gh release download "voix-essai-frigo-$K" --dir "$D" > /dev/null; gh release download "$T" -p "$T.mp4" --dir /tmp > /dev/null
+          /usr/bin/python3 usine/cartoon.py reperes "$D" > /dev/null; mkdir /tmp/fini
+          /usr/bin/python3 usine/muet/enleve_voix.py "/tmp/cartoon/frigo/p$K/episodes/ep" "$D/histoire.json" "/tmp/$T.mp4" "/tmp/fini/frigo-partie-$K-sans-voix.mp4" "/tmp/fini/frigo-partie-$K-texte.txt"
+          gh release upload "$T" /tmp/fini/* --clobber > /dev/null
