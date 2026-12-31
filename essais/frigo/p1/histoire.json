@@ -24,8 +24,8 @@
      "argent": 3
     },
     {
-     "dit": "Moi, le canard, j'ai tout vu, caché dans l'évier.",
-     "cap": "Moi, *le canard*, j'ai tout vu, *caché dans l'évier*.",
+     "dit": "Moi, le canard, j'ai tout vu, sous ma casserole.",
+     "cap": "Moi, *le canard*, j'ai tout vu, *sous ma casserole*.",
      "image": "Zoom rapide sur l'évier plein de vaisselle : le canard en sort, une casserole sur la tête, et ajuste ses lunettes d'un air malin.",
      "argent": 3
     }
