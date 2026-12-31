@@ -4,7 +4,7 @@ import base64, json, os, re, subprocess, sys, urllib.error, urllib.request
 from pathlib import Path
 import numpy as np
 E = Path(sys.argv[1]).resolve(); mode = sys.argv[2] if len(sys.argv) > 2 else 'elevenlabs'; H = json.loads((E/'histoire.json').read_text()); SR = 44100; API = 'https://api.elevenlabs.io/v1'
-VITESSE, PAUSE = .88, .45                                                         # ma voix : un peu ralentie, avec une vraie pause entre les phrases
+VITESSE, PAUSE = .94, .45                                                         # ma voix : un peu ralentie, avec une vraie pause entre les phrases
 def stop(m): print(f'::error::{m}'); sys.exit(1)
 def mots(txt):                                                                    # les signes seuls (« ? ! : ») restent collés au mot voisin
     L = []; av = ''
@@ -65,25 +65,25 @@ def gratuite():
     def dire(txt):
         b = io.BytesIO(); w = wave.open(b, 'wb'); v.synthesize_wav(txt, w); w.close(); b.seek(0); w = wave.open(b); return np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(np.float32)/32768, w.getframerate()
     yield from par_phrase(dire)
-def clonee():                                                                     # ma voix (MA_VOIX = un wav hors du dépôt), copiée par Pocket TTS ; un logiciel réécoute chaque phrase et on garde le meilleur essai
+def clonee():                                                                     # ma voix (MA_VOIX = un wav hors du dépôt), nettoyée, copiée par Pocket TTS, puis finie comme en studio
     import difflib
+    import studio
     from faster_whisper import WhisperModel
     from pocket_tts import TTSModel
-    m = TTSModel.load_model(language='french')
+    m = TTSModel.load_model(language='french', sampler_decode_steps=4); sr = m.sample_rate
     if not m.has_voice_cloning: stop('Le modèle de clonage est refusé : accepte les conditions sur https://huggingface.co/kyutai/pocket-tts avec le compte du HF_TOKEN.')
-    etat = m.get_state_for_audio_prompt(Path(os.environ['MA_VOIX'])); oreille = WhisperModel('small', device='cpu', compute_type='int8'); net = lambda s: re.sub(r'\W', '', s.lower().replace('€', ' euros')); notes = []
-    def dire(txt):
-        bon, n = (-1, None, ''), len(txt.split())
-        for i in range(10):                                                       # la voix vivante avale parfois un mot : plus d'essais, en variant un peu
-            m.temp = (.3, .6)[i % 2]
-            x = m.generate_audio(etat, txt).numpy().astype(np.float32); x = x/max(float(np.abs(x).max()), 1e-6)*.89; d = len(x)/m.sample_rate
-            y = np.interp(np.arange(0, len(x), m.sample_rate/16000), np.arange(len(x)), x).astype(np.float32); lu = ' '.join(s.text for s in oreille.transcribe(y, language='fr', beam_size=5)[0]).strip()
-            note = difflib.SequenceMatcher(None, net(txt), net(lu), autojunk=False).ratio() - (.3 if d > n*.7+2 else 0)
-            if note > bon[0]: bon = (note, x, lu)
-            if note > .97: break
-        notes.append(bon[0]); print(f'{bon[0]:.2f}  {txt}' + ('' if bon[0] > .93 else f'   [entendu : {bon[2]}]'), flush=True); r = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-f', 'f32le', '-ar', str(m.sample_rate), '-ac', '1', '-i', '-', '-af', f'atempo={VITESSE}', '-f', 'f32le', '-'], input=bon[1].astype('<f4').tobytes(), capture_output=True, check=True).stdout; return np.frombuffer(r, '<f4').copy(), m.sample_rate
+    etat = m.get_state_for_audio_prompt(studio.nettoie(Path(os.environ['MA_VOIX']), sr)); oreille = WhisperModel('small', device='cpu', compute_type='int8'); net = lambda s: re.sub(r'\W', '', s.lower().replace('€', ' euros')); notes, P = [], []
+    def dire(txt):                                                                # jusqu'à 10 lectures, réécoutées par un logiciel ; parmi les bien dites (3 suffisent), on garde la plus pure
+        L, n = [], len(txt.split())
+        for i in range(10):
+            m.temp = (.3, .5)[i % 2]; x = m.generate_audio(etat, txt).numpy().astype(np.float32); x = x/max(float(np.abs(x).max()), 1e-6)*.8; d = len(x)/sr
+            y = np.interp(np.arange(0, len(x), sr/16000), np.arange(len(x)), x).astype(np.float32); lu = ' '.join(s.text for s in oreille.transcribe(y, language='fr', beam_size=5)[0]).strip()
+            note = difflib.SequenceMatcher(None, net(txt), net(lu), autojunk=False).ratio() - (.3 if d > n*.7+2 else 0); p, sauts = studio.purete(x, sr); L.append((note, p - 20*sauts, p, x, lu))
+            if sum(l[0] > .97 for l in L) >= 3: break
+        h = min(.97, max(l[0] for l in L)); b = max((l for l in L if l[0] >= h), key=lambda l: l[1]); notes.append(b[0]); P.append(b[2])
+        print(f'{b[0]:.2f}  pureté {b[2]:.1f}  {txt}' + ('' if b[0] > .93 else f'   [entendu : {b[4]}]'), flush=True); return studio.finit(b[3], sr, VITESSE), studio.SORTIE
     yield from par_phrase(dire, PAUSE)
-    print(f'ressemblance avec le texte : {np.mean(notes):.2f} en moyenne, {min(notes):.2f} au pire')
+    print(f'ressemblance avec le texte : {np.mean(notes):.2f} en moyenne, {min(notes):.2f} au pire ; pureté {np.mean(P):.1f} dB en moyenne')
     if np.mean(notes) < .8: stop('La voix clonée ne dit pas assez clairement le texte.')
 def resserre(x, W, garde=.2):                                                    # coupe le début et la fin, et raccourcit les silences trop longs
     p = int(.01*SR); N = len(x)//p; e = np.sqrt((x[:N*p].reshape(N, p)**2).mean(1)+1e-12); seuil = np.percentile(e, 95)*10**(-30/20); on = np.flatnonzero(e > seuil); a, b = max(0, on[0]-4), min(N, on[-1]+9); C = [(0, a)]; i = a
@@ -106,7 +106,7 @@ if (E/'temps.json').exists():
     if [t['texte'] for t in T.values()] == texte and all((E/f'voix{k}.mp3').exists() for k in T): print('La voix est déjà faite.'); sys.exit()
 T = {}
 for k, x, W in {'elevenlabs': eleven, 'gratuite': gratuite, 'clonee': clonee}[mode]():
-    x, W = resserre(x, W, PAUSE if mode == 'clonee' else .2); x = x/np.abs(x).max()*.89; f = E/f'voix{k}.mp3'; subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '128k', str(f)], input=(x*32767).astype('<i2').tobytes(), check=True)
+    x, W = resserre(x, W, PAUSE if mode == 'clonee' else .2); x = x*min(1, .89/np.abs(x).max()) if mode == 'clonee' else x/np.abs(x).max()*.89; f = E/f'voix{k}.mp3'; subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '192k', str(f)], input=(x*32767).astype('<i2').tobytes(), check=True)
     ph, i = [], 0
     for p in H['scenes'][k-1]['plans']: m = W[i:i+len(mots(p['dit']))]; i += len(m); ph.append({'t0': m[0][0], 't1': m[-1][1], 'mots': m})
     assert i == len(W); d = round(len(x)/SR, 3); T[k] = {'texte': texte[k-1], 'fin': d, 'phrases': ph}; print(f'scène {k} : {d:.1f} s')

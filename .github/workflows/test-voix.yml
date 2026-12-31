@@ -24,7 +24,7 @@ jobs:
           [[ "$ID" =~ ^[0-9]{3}$ ]] && [ -f "histoires/$ID/p1/histoire.json" ]
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null
           bash usine/enregistrement.sh
-          pip install -q --no-cache-dir pocket-tts==4.0.1 'tokenizers<1' faster-whisper --extra-index-url https://download.pytorch.org/whl/cpu
+          bash usine/outils_voix.sh
       - name: Lire les scènes
         env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
         run: |

@@ -31,7 +31,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: bash usine/enregistrement.sh
       - name: Installer Pocket TTS
-        run: pip install -q --no-cache-dir pocket-tts==4.0.1 'tokenizers<1' faster-whisper --extra-index-url https://download.pytorch.org/whl/cpu
+        run: bash usine/outils_voix.sh
       - name: Lire l'histoire avec ma voix
         env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
         run: |
