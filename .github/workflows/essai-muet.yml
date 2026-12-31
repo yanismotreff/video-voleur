@@ -49,8 +49,9 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           [[ "$H" =~ ^[a-z0-9-]+$ ]]; D="essais/$H/p1"; T="essai-$H"; if [ -f /tmp/recu/scenes.tar ]; then tar xf /tmp/recu/scenes.tar; fi
+          M=""; if [ "$(gh release view musique --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then gh release download musique --dir "$RUNNER_TEMP/musique" > /dev/null; M=$(find "$RUNNER_TEMP/musique" -type f | sort | head -1); fi; echo "musique : ${M:+oui}"
           mkdir /tmp/fini; C="/usr/bin/python3 usine/muet/cartoon.py"; $C texte "$D" /tmp/fini/texte-avec-les-secondes.txt; cat /tmp/fini/texte-avec-les-secondes.txt
-          $C planche "$D" /tmp/fini/planche.png; $C couverture "$D" /tmp/fini/couverture.png; $C video "$D" "/tmp/fini/$T.mp4"
+          $C planche "$D" /tmp/fini/planche.png; $C couverture "$D" /tmp/fini/couverture.png; MUSIQUE="$M" $C video "$D" "/tmp/fini/$T.mp4"
           { jq -r '"**Légende :** \(.legende)\n\n**Hashtags :** \(.hashtags)\n\n**Commentaire à épingler :** \(.epingle)\n"' "$D/histoire.json"; echo '```'; cat /tmp/fini/texte-avec-les-secondes.txt; echo '```'; } > /tmp/notes.md
           if [ "$(gh release view "$T" --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then gh release delete "$T" --yes; fi
           gh release create "$T" --draft --title "ESSAI SANS VOIX : $(jq -r .titre "$D/histoire.json")" --notes-file /tmp/notes.md /tmp/fini/* > /dev/null; [ "$(gh release view "$T" --json isDraft --jq .isDraft)" = true ]
