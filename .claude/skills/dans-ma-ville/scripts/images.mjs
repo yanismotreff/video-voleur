@@ -1,0 +1,16 @@
+// Filme la page : node images.mjs <dossier> <sortie.mp4> <duree> [onglets]   ou   node images.mjs <dossier> <dossier_png> --a 1.2,3.4
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { createRequire } from 'node:module'; import { once } from 'node:events';
+const [dir, out, a, b] = process.argv.slice(2), FPS = 30;
+const need = (() => { for (const p of [new URL('../engine/package.json', import.meta.url).pathname, ...(process.env.NODE_PATH || '').split(':').filter(Boolean).map((x) => x + '/x.js')]) try { return createRequire(p)('playwright'); } catch {} console.error('playwright manque : lance  bash scripts/installer.sh'); process.exit(1); })();
+const TYPE = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.woff2': 'font/woff2' }, racine = path.resolve(dir);
+const srv = http.createServer((q, r) => { const f = path.join(racine, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(racine + path.sep) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPE[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0, '127.0.0.1'); await once(srv, 'listening');
+const navs = [], ouvrir = async () => { const nav = await need.chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); navs.push(nav); const p = await nav.newPage({ viewport: { width: 1080, height: 1920 } }); p.on('pageerror', (e) => { console.error('ERREUR PAGE', e.message); process.exit(1); }); p.on('console', (m) => m.type() === 'error' && !/favicon|404/.test(m.text()) && console.error(m.text())); await p.goto(`http://127.0.0.1:${srv.address().port}/index.html`); await p.waitForFunction('window.__pret', null, { timeout: 180000 }); return p; };
+const photo = async (p, t, o) => { await p.evaluate((t) => new Promise((ok) => requestAnimationFrame(() => { window.__image(t); requestAnimationFrame(ok); })), t); return p.screenshot({ timeout: 120000, ...o }); };
+if (a === '--a') { const p = await ouvrir(); fs.mkdirSync(out, { recursive: true }); let i = 0; for (const t of b.split(',')) fs.writeFileSync(path.join(out, `s${String(i++).padStart(3, '0')}.png`), await photo(p, +t, { type: 'png' })); }
+else {
+  const N = Math.round(+a * FPS), W = +(b || 2), ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', out], { stdio: ['pipe', 'inherit', 'inherit'] }), fini = once(ff, 'close');
+  const pages = await Promise.all(Array.from({ length: W }, ouvrir)), t0 = Date.now();
+  for (let i = 0; i < N; i += W) { const L = await Promise.all(pages.slice(0, N - i).map((p, j) => photo(p, (i + j) / FPS, { type: 'jpeg', quality: 95 }))); for (const x of L) if (!ff.stdin.write(x)) await once(ff.stdin, 'drain'); if (i % 90 < W) console.log(`image ${i}/${N}  ${((Date.now() - t0) / 1000).toFixed(0)}s`); }
+  ff.stdin.end(); const [code] = await fini; if (code) process.exit(code);
+}
+await Promise.all(navs.map((n) => n.close())); srv.close();

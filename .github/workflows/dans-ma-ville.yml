@@ -1,0 +1,37 @@
+# Fabrique une vidéo avec le skill « dans-ma-ville ». À lancer à la main. Aucune voix : Yanis ajoute la sienne après.
+name: "Dans ma ville : fabriquer une vidéo"
+run-name: "Dans ma ville : ${{ inputs.histoire }}"
+on:
+  workflow_dispatch:
+    inputs:
+      histoire: { description: "Nom du fichier dans histoires/, sans .json", required: true, type: string, default: "vingt-euros" }
+permissions: { contents: read }
+concurrency: { group: "dans-ma-ville-${{ inputs.histoire }}", cancel-in-progress: true }
+jobs:
+  video:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions: { contents: write }   # pour ranger la vidéo dans un brouillon
+    env: { H: "${{ inputs.histoire }}" }
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - name: Vérifier l'histoire
+        run: |
+          [[ "$H" =~ ^[a-z0-9-]+$ ]] && [ -f "histoires/$H.json" ]; python3 .claude/skills/dans-ma-ville/scripts/video.py "histoires/$H.json" --verif
+      - name: Installer
+        run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null
+          python3 -m venv "$RUNNER_TEMP/py"; "$RUNNER_TEMP/py/bin/pip" install -q numpy; echo "$RUNNER_TEMP/py/bin" >> "$GITHUB_PATH"
+      - name: Navigateur
+        run: bash .claude/skills/dans-ma-ville/scripts/installer.sh
+      - name: Fabriquer
+        run: python3 .claude/skills/dans-ma-ville/scripts/video.py "histoires/$H.json" < /dev/null
+      - name: Ranger dans un brouillon
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          T="ville-$H"; if [ "$(gh release view "$T" --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then gh release delete "$T" --yes; fi
+          gh release create "$T" --draft --title "DANS MA VILLE : $(jq -r .title "histoires/$H.json")" --notes-file "histoires/$H.texte.txt" "histoires/$H.mp4" "histoires/$H.texte.txt" "histoires/$H.planche.jpg" > /dev/null
+          [ "$(gh release view "$T" --json isDraft --jq .isDraft)" = true ]; echo "La vidéo est ici : https://github.com/$GITHUB_REPOSITORY/releases" >> "$GITHUB_STEP_SUMMARY"

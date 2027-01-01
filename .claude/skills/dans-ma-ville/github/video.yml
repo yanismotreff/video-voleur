@@ -1,0 +1,46 @@
+# À copier dans .github/workflows/video.yml
+# Fabrique la vidéo de chaque histoire envoyée dans le dossier histoires/
+name: Vidéo dans ma ville
+on:
+  push:
+    paths: ["histoires/*.json"]
+  workflow_dispatch:
+    inputs:
+      histoire:
+        description: "Nom du fichier dans histoires/ (ex : vingt-euros.json)"
+        required: true
+permissions:
+  contents: read
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Installer
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python3 -m venv "$RUNNER_TEMP/py" && "$RUNNER_TEMP/py/bin/pip" install -q numpy
+          echo "$RUNNER_TEMP/py/bin" >> "$GITHUB_PATH"
+      - name: Navigateur
+        run: bash .claude/skills/dans-ma-ville/scripts/installer.sh
+      - name: Fabriquer
+        env:
+          CHOIX: ${{ inputs.histoire }}
+          AVANT: ${{ github.event.before }}
+        run: |
+          if [ -n "$CHOIX" ]; then printf '%s\n' "histoires/$(basename "$CHOIX")" > liste.txt
+          elif git cat-file -e "$AVANT^{commit}" 2>/dev/null; then git -c core.quotePath=false diff --name-only --diff-filter=AM "$AVANT" HEAD -- 'histoires/*.json' > liste.txt
+          else ls histoires/*.json > liste.txt; fi
+          while IFS= read -r f; do python3 .claude/skills/dans-ma-ville/scripts/video.py "$f" < /dev/null; done < liste.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: videos
+          path: |
+            histoires/*.mp4
+            histoires/*.texte.txt
+            histoires/*.planche.jpg
+          if-no-files-found: error

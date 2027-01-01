@@ -1,0 +1,25 @@
+{
+  "title": "Vingt euros",
+  "style": "dusk",
+  "persos": {
+    "leo": { "haut": "#e2a12b", "pantalon": "#3d5a80", "chaussures": "#e9e4da", "coiffure": "curly", "cheveux": "#5a2f1a", "peau": "#e8b48c", "taches": true, "echarpe": "#b8432f" },
+    "maire": { "haut": "#5b2a6e", "pantalon": "#22202b", "chaussures": "#15131a", "coiffure": "swoop", "cheveux": "#d8d4cc", "peau": "#f2c9ac", "cravate": "#e9c35a", "lunettes": "#2a2430" },
+    "mia": { "haut": "#2f8f83", "pantalon": "#4a3b52", "chaussures": "#f2efe8", "coiffure": "buns", "cheveux": "#1d1512", "peau": "#9a5f3c" }
+  },
+  "shots": [
+    { "beats": 4.5, "cam": "wide", "hit": 0.8, "say": "Dans cette ville, tout le monde est riche.", "cast": [{ "who": "maire", "x": -2.6, "z": 8, "yaw": 14, "pose": "pockets", "face": "grin" }, { "who": "mia", "x": 2.4, "z": 7, "yaw": -12, "pose": "cheer", "face": "happy" }] },
+    { "beats": 2, "cam": "close", "say": "Sauf Léo.", "cast": [{ "who": "leo", "face": "worry" }] },
+    { "beats": 3, "cam": "face", "say": "Il lui reste vingt euros.", "cast": [{ "who": "leo", "face": "sad", "head": [10, 0, 0] }] },
+    { "beats": 3, "cam": "group", "say": "Le maire se moque de lui.", "cast": [{ "who": "maire", "x": -2.1, "yaw": 50, "pose": "point", "face": "happy" }, { "who": "leo", "x": 2.1, "yaw": -14, "face": "sideeye" }] },
+    { "beats": 3, "cam": "close", "hit": 0.6, "say": "Alors Léo achète un balai.", "cast": [{ "who": "leo", "face": "focus", "pose": "guard" }] },
+    { "beats": 3, "cam": "group", "say": "Il nettoie une rue.", "sfx": ["steps"], "cast": [{ "who": "leo", "x": -3, "to": [1.5, 4], "yaw": 40, "face": "smile" }] },
+    { "beats": 3, "cam": "low", "say": "Puis deux. Puis cent.", "fx": ["aura"], "cast": [{ "who": "leo", "face": "go", "pose": "pockets" }] },
+    { "beats": 4, "cam": "face", "say": "Un matin, il s'arrête.", "gap": 0.5, "sfx": ["riser"], "cast": [{ "who": "leo", "face": "calm", "thenFace": "blink", "at": 0.5 }] },
+    { "beats": 3, "cam": "group", "drop": true, "hit": 1.25, "fx": ["debris", "shock"], "cast": [{ "who": "maire", "x": -2.2, "yaw": 10, "pose": "panic", "face": "scared" }, { "who": "mia", "x": 2.2, "yaw": -10, "pose": "flail", "face": "yell2" }] },
+    { "beats": 3.5, "cam": "close", "say": "Personne ne sait balayer.", "cast": [{ "who": "mia", "pose": "shrug", "face": "awkward" }] },
+    { "beats": 2.5, "cam": "group", "say": "Le maire supplie.", "cast": [{ "who": "maire", "x": -2.1, "yaw": 50, "pose": "crouch", "face": "worry" }, { "who": "leo", "x": 2.1, "yaw": -10, "pose": "pockets", "face": "calm" }] },
+    { "beats": 2.5, "cam": "face", "say": "« Combien ? »", "cast": [{ "who": "maire", "face": "sad" }] },
+    { "beats": 3, "cam": "low", "hit": 0.7, "say": "« Vingt euros. »", "cast": [{ "who": "leo", "pose": "pockets", "face": "calm" }] },
+    { "beats": 3.5, "cam": "close", "hit": 1, "say": "« La seconde. »", "sfx": ["sparkle"], "cast": [{ "who": "leo", "pose": "pockets", "face": "calm", "thenFace": "grin", "at": 0.4 }] }
+  ]
+}
