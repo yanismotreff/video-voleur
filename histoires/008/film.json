@@ -1,0 +1,310 @@
+{
+ "title": "Riche avec une chaussette",
+ "style": "morning",
+ "accent": "#ffb52e",
+ "persos": {
+  "barnabe": {
+   "haut": "#3f6fb5",
+   "pantalon": "#2c3e5c",
+   "chaussures": "#e9e4da",
+   "coiffure": "spiky",
+   "cheveux": "#c9552b",
+   "peau": "#f2c4a0",
+   "taches": true,
+   "tablier": "#e8c04a"
+  },
+  "pirate": {
+   "haut": "#a8322b",
+   "pantalon": "#2a2226",
+   "chaussures": "#17131a",
+   "coiffure": "long",
+   "cheveux": "#1c1512",
+   "peau": "#c98a5e",
+   "chapeau": [
+    "band",
+    "#1a1a22"
+   ],
+   "echarpe": "#efe6d2"
+  },
+  "rose": {
+   "haut": "#d86a92",
+   "pantalon": "#4a3b52",
+   "chaussures": "#f2efe8",
+   "coiffure": "buns",
+   "cheveux": "#3a2018",
+   "peau": "#8f5a3a"
+  },
+  "paul": {
+   "haut": "#4f9a6a",
+   "pantalon": "#5a4632",
+   "chaussures": "#2a2226",
+   "coiffure": "bob",
+   "cheveux": "#e0b860",
+   "peau": "#f0c8a8",
+   "lunettes": "#2a2430"
+  }
+ },
+ "shots": [
+  {
+   "beats": 5,
+   "cam": "wide",
+   "hit": 0.8,
+   "say": "Dans cette ville, les chaussettes disparaissent.",
+   "cast": [
+    {
+     "who": "rose",
+     "x": -2.5,
+     "z": 8,
+     "yaw": 12,
+     "pose": "panic",
+     "face": "scared"
+    },
+    {
+     "who": "paul",
+     "x": 2.5,
+     "z": 7.5,
+     "yaw": -12,
+     "pose": "shrug",
+     "face": "awkward"
+    }
+   ]
+  },
+  {
+   "beats": 3,
+   "cam": "close",
+   "say": "Barnabé n'en a plus qu'une.",
+   "cast": [
+    {
+     "who": "barnabe",
+     "face": "sad",
+     "head": [
+      10,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "beats": 2.5,
+   "cam": "face",
+   "say": "Et trois euros.",
+   "cast": [
+    {
+     "who": "barnabe",
+     "face": "worry",
+     "thenFace": "sideeye",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "beats": 3,
+   "cam": "low",
+   "hit": 0.6,
+   "say": "Alors il la met en vente.",
+   "cast": [
+    {
+     "who": "barnabe",
+     "pose": "cheer",
+     "face": "go"
+    }
+   ]
+  },
+  {
+   "beats": 3,
+   "cam": "group",
+   "say": "Tout le monde rigole.",
+   "cast": [
+    {
+     "who": "rose",
+     "x": -2.1,
+     "yaw": 30,
+     "pose": "point",
+     "face": "happy"
+    },
+    {
+     "who": "barnabe",
+     "x": 2.1,
+     "yaw": -12,
+     "face": "sideeye"
+    }
+   ]
+  },
+  {
+   "beats": 3,
+   "cam": "close",
+   "say": "Un pirate s'arrête.",
+   "sfx": [
+    "steps"
+   ],
+   "cast": [
+    {
+     "who": "pirate",
+     "pose": "guard",
+     "face": "focus",
+     "thenFace": "grin",
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "beats": 3,
+   "cam": "group",
+   "say": "Il a une jambe de bois.",
+   "cast": [
+    {
+     "who": "pirate",
+     "x": -2.1,
+     "yaw": 20,
+     "pose": "shrug",
+     "face": "awkward"
+    },
+    {
+     "who": "barnabe",
+     "x": 2.1,
+     "yaw": -20,
+     "face": "shock"
+    }
+   ]
+  },
+  {
+   "beats": 3,
+   "cam": "low",
+   "say": "Une seule, c'est parfait !",
+   "cast": [
+    {
+     "who": "pirate",
+     "pose": "cheer",
+     "face": "yell2"
+    }
+   ]
+  },
+  {
+   "beats": 4,
+   "cam": "face",
+   "say": "Le lendemain matin…",
+   "gap": 0.5,
+   "sfx": [
+    "riser"
+   ],
+   "cast": [
+    {
+     "who": "barnabe",
+     "face": "blink",
+     "thenFace": "shock",
+     "at": 0.55
+    }
+   ]
+  },
+  {
+   "beats": 3,
+   "cam": "wide",
+   "drop": true,
+   "hit": 1.25,
+   "fx": [
+    "debris",
+    "shock"
+   ],
+   "on": "barnabe",
+   "cast": [
+    {
+     "who": "barnabe",
+     "x": 0,
+     "z": 9,
+     "pose": "cheer",
+     "face": "yell"
+    },
+    {
+     "who": "rose",
+     "x": -3.6,
+     "z": 6,
+     "yaw": 14,
+     "pose": "cheer",
+     "face": "happy"
+    },
+    {
+     "who": "paul",
+     "x": 3.6,
+     "z": 6,
+     "yaw": -14,
+     "pose": "cheer",
+     "face": "grin"
+    },
+    {
+     "who": "pirate",
+     "x": -1.9,
+     "z": 2.5,
+     "pose": "cheer",
+     "face": "yell2"
+    },
+    {
+     "who": "rose",
+     "id": "rose2",
+     "x": 2.1,
+     "z": 2.5,
+     "pose": "hop",
+     "face": "go"
+    }
+   ]
+  },
+  {
+   "beats": 3,
+   "cam": "close",
+   "say": "Toute la ville en veut une.",
+   "cast": [
+    {
+     "who": "paul",
+     "pose": "yell",
+     "face": "yell"
+    }
+   ]
+  },
+  {
+   "beats": 3,
+   "cam": "low",
+   "hit": 0.7,
+   "say": "Barnabé est millionnaire !",
+   "fx": [
+    "aura"
+   ],
+   "cast": [
+    {
+     "who": "barnabe",
+     "pose": "pockets",
+     "face": "grin"
+    }
+   ]
+  },
+  {
+   "beats": 3.5,
+   "cam": "face",
+   "say": "Il lave ses chaussettes en or.",
+   "sfx": [
+    "sparkle"
+   ],
+   "cast": [
+    {
+     "who": "barnabe",
+     "face": "happy",
+     "thenFace": "calm",
+     "at": 0.7
+    }
+   ]
+  },
+  {
+   "beats": 3,
+   "cam": "close",
+   "hit": 1,
+   "say": "Il en ressort une seule.",
+   "cast": [
+    {
+     "who": "barnabe",
+     "face": "blink",
+     "thenFace": "awkward",
+     "at": 0.35
+    }
+   ]
+  }
+ ]
+}

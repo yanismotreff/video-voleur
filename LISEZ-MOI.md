@@ -1,6 +1,6 @@
 # L'usine à vidéos
 
-Chaque histoire raconte quelqu'un parti de zéro qui devient riche, avec le canard du compte « Le canard a tout vu ». Elle est complète, en une seule partie d'environ 30 secondes, avec un compteur d'argent et une couverture. La vidéo n'a aucune voix : elle arrive avec le texte pour ElevenLabs et la seconde où commence chaque phrase. Tout se fabrique sur GitHub, avec `cartoon-shorts` et le look « comic ».
+Chaque histoire se passe « Dans cette ville… » : une règle bizarre, quelqu'un qui n'y colle pas, et une blague pour finir. Elle est en 3D, avec des bonshommes en blocs (skill `dans-ma-ville`), en une seule partie d'environ 30 secondes, avec une couverture. La vidéo n'a aucune voix : elle arrive avec le texte pour ElevenLabs et la seconde où commence chaque phrase.
 
 ## Les boutons (onglet Actions, puis « Run workflow »)
 
@@ -16,7 +16,7 @@ Un secret est nécessaire (Settings, Secrets and variables, Actions) : `CLAUDE_C
 
 ## La musique
 
-Elle est dans la release brouillon « musique » et passe en boucle, très bas, dans chaque vidéo. Pour en changer, remplace le fichier. Ne publie jamais ce brouillon.
+Elle est fabriquée par le skill `dans-ma-ville`, vers -20 LUFS, sans aucun enregistrement.
 
 ## Les horaires (heure de Paris)
 
@@ -33,7 +33,7 @@ Chaque lancement a un secours une heure plus tard. Pour tout arrêter : Actions,
 ## Les dossiers
 
 - `histoires/` : les histoires, et `liste.json`, la liste de celles déjà faites ou refusées, pour ne jamais se répéter.
-- `usine/` : les programmes. `usine/canard/` : le canard (dessin fixe), les consignes et le modèle de couverture.
+- `.claude/skills/dans-ma-ville/` : le moteur des vidéos. `usine/` : les programmes. `usine/canard/` : l'ancien style, gardé mais plus utilisé.
 - `essais/` : l'histoire test, qui sert de modèle de ton.
 - `anciens-styles/` : les anciens styles et la série du chat livreur.
 - `studio/`, `episode1/`, `episode2/`, `textes/` : la série du voleur.

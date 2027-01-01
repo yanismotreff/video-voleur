@@ -1,0 +1,17 @@
+# Essai : Claude écrit une histoire, on la lit dans le journal, rien n'est gardé.
+name: "Essai : écrire une histoire"
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  ecrire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: npm install -g --silent @anthropic-ai/claude-code
+      - env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", MODELE_HISTOIRE: "${{ vars.MODELE_HISTOIRE }}" }
+        run: |
+          sed -i 's/"acceptée"/"finie"/; s/"proposée"/"finie"/' histoires/liste.json; node usine/jour.mjs ecrire

@@ -5,113 +5,62 @@ on:
 permissions: { contents: read }
 concurrency: { group: fabriquer, cancel-in-progress: false }
 jobs:
-  ecrire:
+  choisir:
     name: Quelle histoire ?
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    outputs: { go: "${{ steps.e.outputs.go }}", id: "${{ steps.q.outputs.id }}", partie: "${{ steps.q.outputs.partie }}", dossier: "${{ steps.q.outputs.dossier }}", dessine: "${{ steps.q.outputs.dessine }}", titre: "${{ steps.q.outputs.titre }}" }
+    outputs: { go: "${{ steps.q.outputs.go }}", id: "${{ steps.q.outputs.id }}", dossier: "${{ steps.q.outputs.dossier }}", titre: "${{ steps.q.outputs.titre }}" }
     steps:
       - uses: actions/checkout@v7
         with: { ref: main, persist-credentials: false }
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
-      - name: Quelle histoire ?
-        id: q
-        env: { CRENEAU: "1" }
+      - id: q
         run: node usine/jour.mjs etat
-      - name: Vérifier la clé
-        id: e
-        env: { GO: "${{ steps.q.outputs.go }}", DESSINE: "${{ steps.q.outputs.dessine }}", C: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
-        run: |
-          if [ "$GO" = true ] && [ "$DESSINE" != true ] && [ -z "$C" ]; then GO=false; echo "::warning::En attente : ajoute le secret CLAUDE_CODE_OAUTH_TOKEN."; echo "## En attente : il manque le secret CLAUDE_CODE_OAUTH_TOKEN" >> "$GITHUB_STEP_SUMMARY"; fi
-          echo "go=$GO" >> "$GITHUB_OUTPUT"
-  dessiner:
-    name: Animer les scènes
-    needs: ecrire
-    if: needs.ecrire.outputs.go == 'true' && needs.ecrire.outputs.dessine != 'true'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 150
-    steps:
-      - uses: actions/checkout@v7
-        with: { ref: main, persist-credentials: false }
-      - uses: actions/setup-node@v7
-        with: { node-version: 22 }
-      - run: bash usine/installe.sh && npm install -g --silent @anthropic-ai/claude-code
-      - name: Animer
-        env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", MODELE_DESSIN: "${{ vars.MODELE_DESSIN }}", D: "${{ needs.ecrire.outputs.dossier }}" }
-        run: |
-          node usine/muet/dessine.mjs "$D"
-          if grep -rqF -- "$CLAUDE_CODE_OAUTH_TOKEN" histoires; then echo "::error::une clé se trouvait dans les fichiers, rien n'est gardé"; exit 1; fi
-          mkdir -p /tmp/envoi && tar cf /tmp/envoi/scenes.tar "$D/scenes" "$(dirname "$D")/commun.js"
-      - uses: actions/upload-artifact@v7
-        with: { name: dessins, path: /tmp/envoi/scenes.tar, retention-days: 1, if-no-files-found: error }
-  garder:
-    name: Garder les scènes
-    needs: [ecrire, dessiner]
-    if: "!cancelled() && needs.ecrire.outputs.go == 'true' && (needs.dessiner.result == 'success' || needs.dessiner.result == 'skipped')"
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions: { contents: write }
-    outputs: { sha: "${{ steps.s.outputs.sha }}" }
-    steps:
-      - uses: actions/checkout@v7
-        with: { ref: main }
-      - uses: actions/setup-node@v7
-        with: { node-version: 22 }
-      - uses: actions/download-artifact@v8
-        if: needs.dessiner.result == 'success'
-        with: { name: dessins, path: /tmp/recu }
-      - id: s
-        run: |
-          if [ -f /tmp/recu/scenes.tar ]; then if tar tf /tmp/recu/scenes.tar | grep -vE '^histoires/[0-9]+/(p[0-9]/scenes/((commun|scenes|couverture)\.js|son\.json)?|commun\.js)$'; then echo "::error::fichier inattendu"; exit 1; fi; tar xf /tmp/recu/scenes.tar; fi
-          git config user.name "Studio automatique"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add histoires; git diff --cached --quiet || git commit -qm "Scènes animées"; for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done; test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)" || git merge-base --is-ancestor HEAD origin/main
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   rendre:
     name: Fabriquer la vidéo
-    needs: [ecrire, garder]
-    if: "!cancelled() && needs.garder.result == 'success'"
+    needs: choisir
+    if: needs.choisir.outputs.go == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 180
-    permissions: { contents: write }   # pour lire la musique et créer le brouillon
-    env: { ID: "${{ needs.ecrire.outputs.id }}", K: "${{ needs.ecrire.outputs.partie }}", D: "${{ needs.ecrire.outputs.dossier }}", TITRE: "${{ needs.ecrire.outputs.titre }}" }
+    permissions: { contents: write }   # pour créer le brouillon
+    env: { ID: "${{ needs.choisir.outputs.id }}", D: "${{ needs.choisir.outputs.dossier }}", TITRE: "${{ needs.choisir.outputs.titre }}", V: .claude/skills/dans-ma-ville }
     steps:
       - uses: actions/checkout@v7
-        with: { ref: "${{ needs.garder.outputs.sha }}", persist-credentials: false }
+        with: { ref: main, persist-credentials: false }
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
-      - run: bash usine/installe.sh
-      # Dépôt public : la musique reste dans une release BROUILLON. Aucune voix : elle est ajoutée à la main après.
-      - name: Musique, bruitages et images
-        env: { GH_TOKEN: "${{ github.token }}" }
+      - name: Installer
         run: |
-          M=""; if [ "$(gh release view musique --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then gh release download musique --dir "$RUNNER_TEMP/musique" > /dev/null; M=$(find "$RUNNER_TEMP/musique" -type f | sort | head -1); fi
-          mkdir /tmp/fini; C="/usr/bin/python3 usine/muet/cartoon.py"; $C texte "$D" /tmp/fini/texte-avec-les-secondes.txt; $C planche "$D" /tmp/fini/planche.png; $C couverture "$D" /tmp/fini/couverture.png
-          jq -r '.scenes[].plans[].dit' "$D/histoire.json" > /tmp/fini/texte-pour-elevenlabs.txt; MUSIQUE="$M" $C video "$D" /tmp/fini/video.mp4
+          sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null
+          python3 -m venv "$RUNNER_TEMP/py"; "$RUNNER_TEMP/py/bin/pip" install -q numpy; echo "$RUNNER_TEMP/py/bin" >> "$GITHUB_PATH"
+      - run: bash "$V/scripts/installer.sh"
+      # Aucune voix : elle est ajoutée à la main après. La musique est fabriquée par le skill, sans enregistrement.
+      - name: Couverture, vidéo et textes
+        run: |
+          mkdir /tmp/fini; python3 usine/couverture_ville.py "$D" /tmp/fini/couverture.png; python3 "$V/scripts/video.py" "$D/film.json" < /dev/null
+          mv "$D/film.mp4" /tmp/fini/video.mp4; mv "$D/film.texte.txt" /tmp/fini/texte-avec-les-secondes.txt; mv "$D/film.planche.jpg" /tmp/fini/planche.jpg; jq -r '.shots[].say // empty' "$D/film.json" > /tmp/fini/texte-pour-elevenlabs.txt
       - name: Ranger la vidéo dans les brouillons
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          jq -r '"**Légende :** \(.legende)\n\n**Hashtags :** \(.hashtags)\n\n**Commentaire à épingler :** \(.epingle)\n"' "$D/histoire.json" > /tmp/notes.md; { echo '```'; cat /tmp/fini/texte-avec-les-secondes.txt; echo '```'; } >> /tmp/notes.md
+          { jq -r '"**Légende :** \(.legende)\n\n**Hashtags :** \(.hashtags)\n\n**Commentaire à épingler :** \(.epingle)\n"' "$D/tiktok.json"; echo '```'; cat /tmp/fini/texte-avec-les-secondes.txt; echo '```'; } > /tmp/notes.md
           B="histoire-$ID"; T="$B"; n=2; while gh release view "$T" > /dev/null 2>&1; do T="$B-version-$n"; n=$((n+1)); done
           mv /tmp/fini/video.mp4 "/tmp/fini/$T.mp4"; gh release create "$T" --draft --title "$TITRE" --notes-file /tmp/notes.md /tmp/fini/* > /dev/null
           [ "$(gh release view "$T" --json isDraft,assets --jq '"\(.isDraft) \(.assets|length)"')" = "true $(ls /tmp/fini | wc -l)" ]
           echo "La vidéo est rangée ici : https://github.com/$GITHUB_REPOSITORY/releases" >> "$GITHUB_STEP_SUMMARY"
   ranger:
     name: Noter que c'est fait
-    needs: [ecrire, garder, rendre]
-    if: "!cancelled() && needs.rendre.result == 'success'"
+    needs: [choisir, rendre]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    permissions: { contents: write, actions: write }
-    env: { ID: "${{ needs.ecrire.outputs.id }}", K: "${{ needs.ecrire.outputs.partie }}", D: "${{ needs.ecrire.outputs.dossier }}", TITRE: "${{ needs.ecrire.outputs.titre }}", GH_TOKEN: "${{ github.token }}" }
+    permissions: { contents: write }
+    env: { ID: "${{ needs.choisir.outputs.id }}" }
     steps:
       - uses: actions/checkout@v7
         with: { ref: main }
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
-      - name: Retenir où on en est
-        id: f
-        run: |
-          node usine/jour.mjs fini "$ID" "$K"
+      - run: |
+          node usine/jour.mjs fini "$ID" 1
           git config user.name "Studio automatique"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add histoires; git diff --cached --quiet || git commit -qm "Partie terminée"; for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done; git fetch -q origin main; git merge-base --is-ancestor HEAD origin/main
+          git add histoires; git diff --cached --quiet || git commit -qm "Vidéo terminée"; for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done; git fetch -q origin main; git merge-base --is-ancestor HEAD origin/main
