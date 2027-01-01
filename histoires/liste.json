@@ -61,5 +61,14 @@
   "parties": 1,
   "faites": 1,
   "statut": "finie"
+ },
+ {
+  "id": "008",
+  "titre": "Riche avec une chaussette",
+  "heros": "Barnabé",
+  "ressort": "La richesse vient de chaussettes vendues à l'unité à tous ceux qui en ont perdu une ; la blague de fin : riche, il lave sa paire en or, il n'en ressort qu'une, et c'est le canard qui porte l'autre.",
+  "parties": 1,
+  "faites": 0,
+  "statut": "proposée"
  }
 ]

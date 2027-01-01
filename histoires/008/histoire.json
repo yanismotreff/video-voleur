@@ -1,0 +1,192 @@
+{
+ "titres": [
+  {
+   "lignes": [
+    "Riche avec",
+    "une chaussette"
+   ]
+  },
+  {
+   "lignes": [
+    "Il lui manque",
+    "une chaussette"
+   ]
+  },
+  {
+   "lignes": [
+    "Mais qui",
+    "achète ça ?!"
+   ]
+  }
+ ],
+ "titre_prefere": 1,
+ "premieres": [
+  {
+   "dit": "Barnabé n'a plus qu'une chaussette.",
+   "cap": "Barnabé n'a plus qu'*une chaussette*."
+  },
+  {
+   "dit": "Toute la fortune de Barnabé : une chaussette.",
+   "cap": "Toute la fortune de Barnabé : *une chaussette*."
+  },
+  {
+   "dit": "Même les chaussettes abandonnent Barnabé : il en reste une.",
+   "cap": "Même les chaussettes *abandonnent* Barnabé : il en reste *une*."
+  }
+ ],
+ "premiere_preferee": 1,
+ "pourquoi": "Tout le monde a déjà perdu une chaussette, donc on comprend le problème en une seconde et on veut savoir comment elle peut rendre riche.",
+ "heros": "Barnabé",
+ "resume": "Barnabé, qui a perdu une chaussette au lavage, devient riche en vendant des chaussettes à l'unité, puis perd une chaussette en or au lavage, et on la découvre à la patte du canard.",
+ "ressort": "La richesse vient de chaussettes vendues à l'unité à tous ceux qui en ont perdu une ; la blague de fin : riche, il lave sa paire en or, il n'en ressort qu'une, et c'est le canard qui porte l'autre.",
+ "personnages": "Barnabé : homme d'une trentaine d'années, grand et tout maigre, long cou, gros nez rond, touffe de cheveux roux en bataille, salopette bleue trop courte, tee-shirt blanc. Pied gauche : chaussette rouge à pois blancs. Pied droit : tout nu, avec de gros orteils très expressifs. Devenu riche, il garde la même salopette et ajoute un nœud papillon doré.\nLe canard : petit canard jaune tout rond, bec orange, grands yeux blancs à demi fermés, air blasé, toujours debout sur une seule patte. Après son achat, il porte une chaussette verte à rayures sur cette patte.\nLa foule : habitants tout simples de toutes les couleurs, chacun avec un pied nu.\nLa machine à laver : blanche, ronde, avec un hublot qui ressemble à une bouche.\nLes chaussettes en or : dorées, brillantes, avec de petites étincelles.\nLe stand : une petite table en bois avec une corde à linge au-dessus.\nDécors : fonds unis, une couleur par scène (jaune pâle, bleu ciel, rose, vert menthe, orange clair), avec une simple ligne de sol.",
+ "argent_depart": 3,
+ "parties": [
+  {
+   "couverture": "Une énorme chaussette rouge à pois blancs remplit l'image. Barnabé, minuscule, la serre dans ses bras comme un trésor, un pied nu en l'air. Le canard le regarde d'un air blasé. Fond jaune uni.",
+   "scenes": [
+    {
+     "plans": [
+      {
+       "dit": "Barnabé n'a plus qu'une chaussette.",
+       "cap": "Barnabé n'a plus qu'*une chaussette*.",
+       "image": "Gros plan sur les deux pieds de Barnabé : l'un dans une chaussette rouge à pois, l'autre tout nu, dont les orteils grelottent. Fond jaune pâle.",
+       "argent": 3,
+       "duree": 1.94
+      },
+      {
+       "dit": "L'autre a disparu au lavage.",
+       "cap": "L'autre a *disparu* au lavage.",
+       "image": "Barnabé a la tête et les bras entiers dans la machine à laver, les jambes battent dans le vide. Une petite plume jaune est posée sur la machine. Fond bleu ciel.",
+       "argent": 3,
+       "duree": 1.74
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Il lui reste trois euros.",
+       "cap": "Il lui reste *3 euros*.",
+       "image": "Barnabé retourne sa poche : trois pièces et une mouche en sortent. Fond rose.",
+       "argent": 3,
+       "duree": 1.34
+      },
+      {
+       "dit": "Il a une idée idiote.",
+       "cap": "Il a une *idée idiote*.",
+       "image": "Une ampoule s'allume au-dessus de la tête de Barnabé, et elle porte une chaussette. Il sourit de toutes ses dents. Fond rose.",
+       "argent": 3,
+       "duree": 1.54
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Vendre des chaussettes à l'unité.",
+       "cap": "Vendre des chaussettes *à l'unité*.",
+       "image": "Barnabé présente fièrement une seule chaussette sur un coussin, comme un bijou. Fond vert menthe.",
+       "argent": 3,
+       "duree": 1.74
+      },
+      {
+       "dit": "Il achète cent chaussettes toutes seules.",
+       "cap": "Il achète *100 chaussettes* toutes seules.",
+       "image": "Une montagne de chaussettes toutes différentes tombe sur Barnabé. Seul son pied nu dépasse. Fond vert menthe.",
+       "argent": 0,
+       "duree": 1.74
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Premier client : un canard.",
+       "cap": "Premier client : *un canard*.",
+       "image": "Le canard, très sérieux, pose une pièce de deux euros sur le stand. Barnabé écarquille les yeux. Fond orange clair.",
+       "argent": 2,
+       "duree": 1.46
+      },
+      {
+       "dit": "Il dort sur une patte.",
+       "cap": "Il dort sur *une patte*.",
+       "image": "Le canard ronfle debout sur une seule patte, bien au chaud dans sa chaussette verte à rayures. Fond orange clair.",
+       "argent": 2,
+       "duree": 1.14
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Le lendemain, toute la ville arrive.",
+       "cap": "Le lendemain, *toute la ville* arrive.",
+       "image": "Une foule énorme arrive en sautillant à cloche-pied vers le petit stand de Barnabé. Fond bleu ciel.",
+       "argent": 200,
+       "duree": 2.06
+      },
+      {
+       "dit": "Tout le monde a perdu une chaussette !",
+       "cap": "*Tout le monde* a perdu une chaussette !",
+       "image": "Une longue rangée de pieds nus se lève en même temps, tous les orteils s'agitent. Fond bleu ciel.",
+       "argent": 200,
+       "duree": 1.94
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Barnabé devient multimillionnaire.",
+       "cap": "Barnabé devient *multimillionnaire*.",
+       "image": "Barnabé, nœud papillon doré au cou, glisse sur un toboggan géant en forme de chaussette et tombe dans les billets. Fond jaune vif.",
+       "argent": 5000000,
+       "duree": 2.14
+      },
+      {
+       "dit": "Il s'offre enfin une paire en or.",
+       "cap": "Il s'offre enfin une paire *en or*.",
+       "image": "Barnabé admire ses deux pieds levés dans des chaussettes dorées qui brillent, une larme de joie à l'œil. Fond violet clair.",
+       "argent": 5000000,
+       "duree": 1.74
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Il la lave.",
+       "cap": "Il la *lave*.",
+       "image": "La machine à laver tourne et tremble, des étincelles dorées derrière le hublot. Barnabé attend, assis devant, pieds nus. Fond bleu ciel.",
+       "argent": 5000000,
+       "duree": 0.8
+      },
+      {
+       "dit": "Il en ressort une seule.",
+       "cap": "Il en ressort *une seule*.",
+       "image": "Barnabé, bouche grande ouverte, tient une unique chaussette dorée qui pendouille. Fond bleu ciel.",
+       "argent": 5000000,
+       "duree": 1.34
+      }
+     ]
+    },
+    {
+     "plans": [
+      {
+       "dit": "Et toi, elles vont où, tes chaussettes perdues ?",
+       "cap": "Et toi, elles vont où, tes *chaussettes perdues* ?",
+       "image": "Le canard, seul, debout sur une patte, porte la chaussette dorée qui manque. Il fixe le spectateur, l'air innocent. Fond jaune uni.",
+       "argent": 5000000,
+       "duree": 2.38
+      }
+     ]
+    }
+   ],
+   "legende": "Une chaussette, 3 euros et une idée idiote. 🧦 Regarde bien le canard.",
+   "hashtags": "#chaussette #histoiredrole #dessinanime #humour #canard #absurde",
+   "epingle": "Combien de chaussettes seules as-tu chez toi en ce moment ? 🧦"
+  }
+ ],
+ "titre": "Riche avec une chaussette"
+}
