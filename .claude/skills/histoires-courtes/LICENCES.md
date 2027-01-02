@@ -1,0 +1,4 @@
+- `moteur/vendor/three`, `moteur/env.js` : three.js, licence MIT, © three.js authors.
+- `moteur/fonts` : polices sous licence SIL Open Font License.
+- Yanis, la chambre et le reste : créés pour ce projet.
+- `son/fond-boucle.wav` : extrait de « Warm Glow Behind Tall Buildings », Lucian Soren Etude ; tous droits à l'artiste.

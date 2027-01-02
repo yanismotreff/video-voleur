@@ -1,0 +1,8 @@
+{"themes":[
+{"nom":"Galère","idee":"Un petit problème du quotidien qui empire à chaque essai."},
+{"nom":"Absurde","idee":"Un seul malentendu très humain, poussé jusqu'au bout avec logique."},
+{"nom":"Au boulot","idee":"Le héros au travail, à l'ouest, face à un chef, un collègue ou un client."},
+{"nom":"Karma","idee":"Une petite triche ou un mensonge qui lui revient en pleine figure."},
+{"nom":"Amour raté","idee":"Un rendez-vous, un message ou une drague qui tourne mal."},
+{"nom":"L'objet bizarre","idee":"Un objet banal qui se comporte de façon anormale."}
+],"regle":"Tirage par scripts/carnet.py : jamais les 2 derniers, plus de chances à ceux qui marchent."}

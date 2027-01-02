@@ -1,0 +1,35 @@
+# Refait les 3 images de référence de Yanis et les compare à celles du skill. À relancer après chaque changement du moteur.
+name: "Histoires : vérifier le dessin de Yanis"
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+concurrency: { group: histoires-references, cancel-in-progress: true }
+jobs:
+  images:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - name: Installer
+        run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null
+          mkdir /tmp/pw; cd /tmp/pw; npm init -y > /dev/null; npm install --silent playwright@1.49.1; npx playwright install --with-deps chromium > /dev/null
+      - name: Dessiner
+        working-directory: .claude/skills/histoires-courtes/moteur
+        env: { NODE_PATH: /tmp/pw/node_modules }
+        run: nproc; time node tir.mjs; mkdir /tmp/img; mv visage.png pied.png panique.png /tmp/img/
+      - name: Comparer
+        run: |
+          cd /tmp/img; mal=0
+          for k in visage pied panique; do
+            r="$GITHUB_WORKSPACE/.claude/skills/histoires-courtes/references/yanis-$k.jpg"
+            d=$(ffmpeg -nostdin -i $k.png -i "$r" -lavfi "[0]format=rgb24[a];[1]format=rgb24[b];[a][b]psnr" -f null - 2>&1 | grep -o 'average:[^ ]*' | cut -d: -f2)
+            echo "$k : ressemblance $d dB (38 ou plus = identique à l'œil)" | tee -a "$GITHUB_STEP_SUMMARY"
+            [ "$d" = inf ] || awk "BEGIN{exit !($d>=38)}" || mal=1
+            ffmpeg -v error -nostdin -y -i "$r" -i $k.png -lavfi "[0]scale=540:-1[a];[1]scale=540:-1[b];[a][b]hstack" -q:v 3 compare-$k.jpg
+          done; exit $mal
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: references, path: /tmp/img, retention-days: 3 }
