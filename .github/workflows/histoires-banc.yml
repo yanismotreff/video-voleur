@@ -1,0 +1,33 @@
+# Banc d'essai : quel navigateur rend Yanis fidèlement, et le plus vite ?
+name: "Histoires : banc d'essai"
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  essai:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nom: recent, pw: latest, film: controle }
+          - { nom: recent-chauve, pw: latest, film: controle-chauve }
+          - { nom: mesa, pw: latest, film: controle, rendu: "--use-gl=angle --use-angle=gl --ignore-gpu-blocklist --enable-gpu" }
+          - { nom: mesa-egl, pw: latest, film: controle, rendu: "--use-gl=angle --use-angle=gl-egl --ignore-gpu-blocklist --enable-gpu" }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ffmpeg xvfb libgl1-mesa-dri libegl1 libglx-mesa0 > /dev/null
+          mkdir /tmp/pw; cd /tmp/pw; npm init -y > /dev/null; npm install --silent playwright@${{ matrix.pw }}; npx playwright install --with-deps chromium > /dev/null; npx playwright --version; lscpu | grep 'Model name'
+      - name: Dessiner
+        env: { NODE_PATH: /tmp/pw/node_modules, RENDU: "${{ matrix.rendu }}", X: "${{ matrix.rendu && 'xvfb-run -a -s \"-screen 0 1280x2000x24\"' || '' }}" }
+        run: |
+          cd .claude/skills/histoires-courtes/moteur; [ -n "$RENDU" ] || unset RENDU
+          eval "$X node film.mjs $GITHUB_WORKSPACE/histoires/essais-moteur/${{ matrix.film }}.json images /tmp/img 0.5 0.6 1.5 2.5"
+          i=0; F=(/tmp/img/t000.50.jpg /tmp/img/t001.50.jpg /tmp/img/t002.50.jpg); for k in visage pied panique; do echo "$k $(ffmpeg -nostdin -i ${F[$i]} -i ../references/yanis-$k.jpg -lavfi "[0]format=rgb24[a];[1]format=rgb24[b];[a][b]psnr" -f null - 2>&1 | grep -o 'average:[^ ]*')"; i=$((i+1)); done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: "banc-${{ matrix.nom }}", path: /tmp/img, retention-days: 2 }
