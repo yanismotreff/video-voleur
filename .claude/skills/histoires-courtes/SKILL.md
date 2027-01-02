@@ -41,7 +41,7 @@ Options d'un plan : `cam`, `at`, `fov`, `roll`, `ry` (rotation de Yanis), `flou`
 4. Écris-la en « tu », ton très sérieux, phrases courtes : « Tu es tellement fatigué que… ». Le héros ou l'héroïne est à l'ouest, et toujours convaincu d'avoir raison. Varie la première phrase et la situation d'une histoire à l'autre.
 5. Entre deux scènes, il y a un « donc » ou un « mais », jamais un « et puis ». Ça empire à chaque fois.
 6. Le retournement arrive dans le dernier tiers. La chute est une vraie chute : elle reprend le début avec un autre sens.
-7. **Termine par une question qui donne envie de commenter**, juste après la chute. Elle porte sur l'histoire, on y répond en quelques mots, et deux avis s'opposent : « Et toi, t'aurais ouvert la porte ? », « Il a raison ou il abuse ? ». Une seule question, nouvelle à chaque fois, dite par la voix et écrite en vert. Jamais « abonne-toi » ni « dis-moi en commentaire ». La description reprend la même question. S'il y a une partie 2, la question porte sur ce qui va arriver.
+7. **Termine par une question qui donne envie de commenter**, juste après la chute. Elle porte sur l'histoire, on y répond en quelques mots, et deux avis s'opposent : « Et toi, t'aurais ouvert la porte ? », « Il a raison ou il abuse ? ». Une seule question, nouvelle à chaque fois, dite par la voix et écrite dans les sous-titres. Jamais « abonne-toi » ni « dis-moi en commentaire ». La description reprend la même question. S'il y a une partie 2, la question porte sur ce qui va arriver.
 8. **Fais boucler la vidéo.** La dernière image reprend le même cadrage et la même pose que la toute première, pour que TikTok la relance sans qu'on voie la coupure. La dernière phrase doit s'enchaîner avec la première. La question de fin vient donc juste avant, ou se glisse dans cette boucle. Pas d'écran de fin, pas de fondu au noir. Vérifie en collant la fin et le début bout à bout. Exception : une partie 1 s'arrête net sur le suspense.
 9. Relis à voix haute, coupe tout ce qui ne fait ni rire ni avancer.
 
@@ -65,7 +65,7 @@ Jamais : drogue (ni montrée ni suggérée), marques ou logos, suicide, violence
 - **Le canard caché.** Dans chaque vidéo, un petit canard jaune en plastique est caché quelque part dans le décor et regarde la scène : c'est le clin d'œil au compte « Le canard a tout vu ». Visible au moins 2 secondes, trouvable mais pas évident, dans une nouvelle cachette à chaque fois. Personne n'en parle dans l'histoire. Dessine un canard original. Ajoute 2 autres petits détails drôles liés à l'histoire, comme un indice sur la chute.
 - Un plan toutes les 2 à 3 secondes : gros plan, plan en pied, plan penché. Une demi-seconde de regard vide avant chaque réaction.
 - Vie des personnages : les yeux bougent avant la tête, clignements, respiration, cheveux et pull qui suivent avec un peu de retard.
-- Sous-titres de 1 à 3 mots en minuscules, contour noir épais : blanc normal, jaune pour le mot important, rouge pour un cri, vert pour une question.
+- **Sous-titres du skill `roblox`**, demandés par l'utilisateur : 1 ou 2 mots en minuscules, tout en blanc, contour foncé et rond, qui claquent en arrivant. Très gros (`gros`) pour un cri ou la chute, 8 lettres au plus. Commande : `moteur/soustitres.mjs mots.json video.mp4 sortie.mp4`.
 - Ne génère jamais la voix : l'utilisateur la fait avec ElevenLabs (voir « La voix »). Cale d'abord les plans sur un temps de lecture normal, environ 14 caractères par seconde. 
 - **Son de fond** : toujours `son/fond-boucle.wav`, la musique choisie par l'utilisateur, **dans toutes les vidéos sans exception**. Elle est déjà coupée sur la mesure (10,24 s) : ne la recoupe pas. Elle joue pendant **toute** la vidéo : dès qu'elle se termine, elle recommence, jusqu'à la dernière image. Ne mets aucune autre musique. Commande : `scripts/boucle-son.sh video.mp4 son/fond-boucle.wav finale.mp4`. La commande garde le son très bas (-30 LUFS) : c'est un simple fond, loin derrière sa voix, et l'adoucit juste sur la toute fin, pour que la vidéo boucle bien. La musique n'est pas de l'utilisateur (« Warm Glow Behind Tall Buildings », Lucian Soren Etude) : ne la présente jamais comme libre de droits. Livre aussi chaque vidéo finie sans la musique, au cas où TikTok couperait le son.
 
@@ -87,7 +87,7 @@ Mesuré sur 2 cœurs sans carte graphique : 50 à 70 s pour une première image 
 1. Construire Yanis et le décor une seule fois, puis bouger les pièces, au lieu de tout recréer à chaque image comme le fait `shot()`.
 2. Garder le fond flouté en mémoire tant que la caméra ne bouge pas.
 3. Alléger quand Yanis est loin : moins de brins de cheveux et de poils de pull.
-4. Animer à 12 images par seconde, sortir la vidéo à 24.
+4. Animer à 24 images par seconde (l'utilisateur a trouvé 12 pas assez fluide).
 5. Découper en morceaux sur plusieurs machines gratuites de GitHub Actions, puis assembler avec ffmpeg.
 
 Mesure le temps réel sur GitHub et annonce-le avant de lancer une vidéo entière. Jamais de machine payante.
