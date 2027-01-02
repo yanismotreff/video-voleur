@@ -15,11 +15,12 @@ jobs:
       - name: Installer
         run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null
-          mkdir /tmp/pw; cd /tmp/pw; npm init -y > /dev/null; npm install --silent playwright@1.49.1; npx playwright install --with-deps chromium > /dev/null
+          sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends xvfb libgl1-mesa-dri libegl1 libglx-mesa0 > /dev/null   # Mesa : cheveux fidèles et 3 fois plus rapide que SwiftShader
+          mkdir /tmp/pw; cd /tmp/pw; npm init -y > /dev/null; npm install --silent playwright@1.66.1; npx playwright install --with-deps chromium > /dev/null
       - name: Dessiner
         working-directory: .claude/skills/histoires-courtes/moteur
-        env: { NODE_PATH: /tmp/pw/node_modules }
-        run: nproc; time node tir.mjs; mkdir /tmp/img; mv visage.png pied.png panique.png /tmp/img/
+        env: { NODE_PATH: /tmp/pw/node_modules, RENDU: "--use-gl=angle --use-angle=gl-egl --ignore-gpu-blocklist --enable-gpu" }
+        run: nproc; time xvfb-run -a -s "-screen 0 1280x2000x24" node tir.mjs; mkdir /tmp/img; mv visage.png pied.png panique.png /tmp/img/
       - name: Comparer
         run: |
           cd /tmp/img; mal=0
