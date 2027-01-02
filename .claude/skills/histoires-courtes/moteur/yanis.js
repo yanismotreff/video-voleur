@@ -91,5 +91,7 @@ export function makeYanis(o = {}) {
     const gomme = new T.MeshStandardMaterial({ color: '#e9e4d8', roughness: .75 }), gris = new T.MeshPhysicalMaterial({ color: '#c9ccd2', roughness: .6 }); foot(1.07, 0, .1, gomme); foot(1.085, .035, .02, gris); foot(1, .09, .34, sw, true);
     const hz = (z) => .09 + .34 * (1 - .62 * Math.min(1, Math.max(0, (z - .08) / .34)) ** .85); for (let i = 0; i < 4; i++) { const z = .13 + i * .062, y = hz(z) + .012; tube([V(-.1, y - .02, z), V(0, y + .012, z + .012), V(.1, y - .02, z)], .013, gomme, F); for (const e of [-1, 1]) mesh(new T.TorusGeometry(.014, .006, 8, 16), gris, F, e * .105, y - .018, z).rotation.x = -1.1; }
     for (const e of [-1, 1]) tube([V(e * .2, .14, .3), V(e * .215, .25, .14), V(e * .2, .31, -.02), V(e * .19, .33, -.16)], .007, gris, F); tube(Array.from({ length: 9 }, (_, i) => { const a = Math.PI * i / 8, z = .27 + .03 * Math.sin(a); return V(Math.cos(a) * .165, .15 + Math.sin(a) * .115, z); }), .007, gris, F); }
+  root.userData = { head, body, arm }; // poignées pour vivant.js, sans effet sur le dessin
   return root;
 }
+export const graine = (n) => { const avant = seed; seed = n; return avant; };

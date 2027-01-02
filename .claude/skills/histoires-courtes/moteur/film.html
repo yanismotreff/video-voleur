@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;background:#000}canvas{display:block}</style><script type=importmap>{"imports":{"three":"./vendor/three/three.module.js"}}</script><script type=module>
+// Même image que index.html, mais construite une seule fois. Lumières, fond et réglages : recopiés de index.html, à garder pareils.
+import * as T from "three"; import { RoomEnvironment } from "./env.js"; import { yanisVivant } from "./vivant.js"; import { etat } from "./jeu.js"; import { chambre } from "./decor.js";
+const W=1080,H=1920,ren=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); ren.setPixelRatio(1); ren.setSize(W,H); document.body.append(ren.domElement);
+ren.shadowMap.enabled=true; ren.shadowMap.type=T.PCFSoftShadowMap; ren.toneMapping=T.ACESFilmicToneMapping; ren.toneMappingExposure=1.02;
+const LIEUX={chambre}, toile=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};
+let film,sc,Y,decor,cam,fond='',bt,fl=toile(),net=toile(),sol=toile();
+window.charge=async(f)=>{ film=f; let t=0; for(const p of f.plans){p.debut=t;t+=p.dur} f.duree=t;
+ const pm=new T.PMREMGenerator(ren), env=pm.fromScene(new RoomEnvironment(),.03).texture; sc=new T.Scene(); sc.environment=env; sc.environmentIntensity=.34;
+ const fy=-3.64; LIEUX[f.lieu||'chambre'](sc,fy); {const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),w=256,g=x.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);g.addColorStop(0,'rgba(40,5,25,.75)');g.addColorStop(.5,'rgba(40,5,25,.5)');g.addColorStop(1,'rgba(40,5,25,0)');x.fillStyle=g;x.fillRect(0,0,w,w);const q=new T.CanvasTexture(c);q.colorSpace=T.SRGBColorSpace;q.anisotropy=8;const o=new T.Mesh(new T.PlaneGeometry(2.7,1.7),new T.MeshBasicMaterial({transparent:true,depthWrite:false,map:q}));o.rotation.x=-Math.PI/2;o.position.set(0,fy+.062,.15);sc.add(o)}
+ decor=[...sc.children]; Y=await yanisVivant(f.yanis||{}); sc.add(Y.root);
+ const L=(c,i,x,y,z,sh,an=.6)=>{const l=new T.SpotLight(c,i,0,an,.8,2);l.position.set(x,y,z);l.target.position.set(0,-.4,0);sc.add(l,l.target);if(sh){l.castShadow=true;l.shadow.mapSize.set(2048,2048);l.shadow.bias=-.0004;l.shadow.normalBias=.02;l.shadow.radius=7}};
+ L('#ffc79a',150,3.2,3.6,5.6,1);L('#ffd9c4',34,-4.4,.6,4.4);L('#ff8f4a',190,-4.2,2.4,-1.9);L('#8a62ff',230,4.4,3,-2.0); sc.add(new T.HemisphereLight('#c3b0ff','#c9744a',.8)); decor=decor.filter(q=>!q.isLight); bt=new T.CanvasTexture(fl); bt.colorSpace=T.SRGBColorSpace; return f.duree };
+function prepareFond(p){ // le décor seul, flouté ; gardé tant que la caméra ne bouge pas
+ sc.background=new T.Color('#15131a'); decor.forEach(q=>q.visible=true); const mats=new Map(); Y.root.traverse(m=>{if(m.isMesh&&!mats.has(m.material)){mats.set(m.material,[m.material.colorWrite,m.material.depthWrite]);m.material.colorWrite=false;m.material.depthWrite=false}}); ren.render(sc,cam); let x=net.getContext('2d'); x.drawImage(ren.domElement,0,0); for(const[m,[a,b]]of mats){m.colorWrite=a;m.depthWrite=b}
+ const f=p.flou??7; x=fl.getContext('2d'); x.filter=`blur(${f}px)`; x.drawImage(net,-f*2,-f*2,W+f*4,H+f*4); x.filter='none';
+ if(p.solNet){const y=sol.getContext('2d');y.globalCompositeOperation='source-over';y.clearRect(0,0,W,H);y.drawImage(net,0,0);y.globalCompositeOperation='destination-in';const g=y.createLinearGradient(0,H*p.solNet,0,H*(p.solNet+.1));g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');y.fillStyle=g;y.fillRect(0,0,W,H);x.drawImage(sol,0,0)}
+ bt.needsUpdate=true }
+window.image=(t,fige)=>{ const i=film.plans.findIndex(p=>t<p.debut+p.dur-1e-6), p=film.plans[i<0?film.plans.length-1:i], tl=t-p.debut;
+ cam=new T.PerspectiveCamera(p.fov||34,W/H,.1,60);cam.position.set(...p.cam);cam.lookAt(...p.at);cam.rotateZ(p.roll||0);
+ Y.pose(fige||etat(p,tl,t)); const cle=JSON.stringify([p.cam,p.at,p.fov,p.roll,p.flou,p.solNet,i]); if(cle!==fond){prepareFond(p);fond=cle}
+ sc.background=bt; decor.forEach(q=>q.visible=false); ren.render(sc,cam); ren.getContext().finish(); return ren.domElement.toDataURL('image/jpeg',.95) };
+window.__pret=true;
+</script>

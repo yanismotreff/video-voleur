@@ -1,0 +1,12 @@
+// node film.mjs <film.json> images <dossier> 0.5 2 ...      quelques images
+// node film.mjs <film.json> morceau <dossier> <k> <n>       le morceau k sur n, à 12 images par seconde
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
+let pw; for (const p of (process.env.NODE_PATH || '').split(':')) try { pw = createRequire(p + '/x.js')('playwright'); break; } catch {}
+const ICI = path.dirname(new URL(import.meta.url).pathname), TY = { '.html': 'text/html', '.js': 'text/javascript' }, [fichier, quoi, out, ...a] = process.argv.slice(2), film = JSON.parse(fs.readFileSync(fichier));
+const s = http.createServer((q, r) => { const f = path.join(ICI, path.posix.normalize('/' + q.url.split('?')[0])); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TY[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0, '127.0.0.1'); await new Promise((k) => s.on('listening', k));
+const b = await pw.chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); p.setDefaultTimeout(300000); let mal = 0;
+p.on('pageerror', (e) => { mal = 1; console.log('ERREUR', e.message); }); p.on('console', (m) => { if (m.type() === 'error' && !/favicon|404/.test(m.text())) { mal = 1; console.log('ERREUR', m.text().slice(0, 400)); } });
+await p.goto(`http://127.0.0.1:${s.address().port}/film.html`); await p.waitForFunction('window.__pret', null, { timeout: 60000 }); let d = Date.now(); const duree = await p.evaluate((f) => window.charge(f), film); console.log('construction', Date.now() - d, 'ms, durée', duree, 's');
+fs.mkdirSync(out, { recursive: true }); const prend = async (t, nom, fige) => { const d = Date.now(), u = await p.evaluate(([t, f]) => window.image(t, f), [t, fige]); fs.writeFileSync(path.join(out, nom), Buffer.from(u.split(',')[1], 'base64')); console.log(nom, Date.now() - d, 'ms'); };
+if (quoi === 'images') for (const t of a) await prend(+t, `t${(+t).toFixed(2).padStart(6, '0')}.jpg`); else { const N = Math.round(duree * 12), [k, n] = a.map(Number); for (let i = Math.floor(N * k / n); i < Math.floor(N * (k + 1) / n); i++) await prend(i / 12, `i${String(i).padStart(5, '0')}.jpg`); }
+await b.close(); s.close(); process.exit(mal);
