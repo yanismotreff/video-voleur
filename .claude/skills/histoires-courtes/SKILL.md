@@ -36,7 +36,7 @@ Options d'un plan : `cam`, `at`, `fov`, `roll`, `ry` (rotation de Yanis), `flou`
 ## L'histoire
 
 1. Tire le thème avec `python3 .claude/skills/histoires-courtes/scripts/carnet.py theme`, lancé depuis la racine du dépôt. Il évite les 2 derniers et donne plus de chances à ceux qui marchent. Le détail des thèmes est dans `references/themes.json`.
-2. Trouve 3 idées, garde la plus drôle. L'histoire part d'un détail que tout le monde connaît.
+2. Trouve 3 idées ; l'utilisateur choisit (voir « Les sous-agents »). L'histoire part d'un détail que tout le monde connaît.
 3. **Accroche, les 2 premières secondes.** La vidéo s'ouvre en plein sur le moment le plus fou de l'histoire : gros plan, le héros en panique, une phrase courte qui pose une question dans la tête (« Là, t'es enfermé dans le frigo de ton patron. »). Pas de bonjour, pas de titre, pas d'image calme. Ensuite, retour au début : « Une heure plus tôt… ». Varie cette formule d'une vidéo à l'autre. L'accroche ne dévoile jamais la chute, et l'histoire doit vraiment repasser par ce moment. Écris-en 3, garde la plus forte. Réutilise le plan de la scène au lieu d'en calculer un nouveau.
 4. Écris-la en « tu », ton très sérieux, phrases courtes : « Tu es tellement fatigué que… ». Le héros ou l'héroïne est à l'ouest, et toujours convaincu d'avoir raison. Varie la première phrase et la situation d'une histoire à l'autre.
 5. Entre deux scènes, il y a un « donc » ou un « mais », jamais un « et puis ». Ça empire à chaque fois.
@@ -62,7 +62,7 @@ Jamais : drogue (ni montrée ni suggérée), marques ou logos, suicide, violence
 
 - **Cartoon, mais soigné.** L'utilisateur a refusé un décor trop simple (« bâclé ») et un décor trop réaliste. Donc : formes rondes et couleurs vives, avec de vraies matières (veines du bois, tissu, usure), des objets qui racontent quelque chose et un fond un peu flou.
 - Chaque décor a au moins 8 objets reconnaissables et un texte drôle lisible (ici « DEMAIN J'ARRÊTE DE REPORTER »).
-- **Le canard caché.** Dans chaque vidéo, un petit canard jaune en plastique est caché quelque part dans le décor et regarde la scène : c'est le clin d'œil au compte « Le canard a tout vu ». Visible au moins 2 secondes, trouvable mais pas évident, dans une nouvelle cachette à chaque fois. Personne n'en parle dans l'histoire. Dessine un canard original. Ajoute 2 autres petits détails drôles liés à l'histoire, comme un indice sur la chute.
+- Ajoute dans le décor 2 petits détails drôles liés à l'histoire, comme un indice sur la chute.
 - Un plan toutes les 2 à 3 secondes : gros plan, plan en pied, plan penché. Une demi-seconde de regard vide avant chaque réaction.
 - Vie des personnages : les yeux bougent avant la tête, clignements, respiration, cheveux et pull qui suivent avec un peu de retard.
 - **Sous-titres du skill `roblox`**, demandés par l'utilisateur : 1 ou 2 mots en minuscules, tout en blanc, contour foncé et rond, qui claquent en arrivant. Très gros (`gros`) pour un cri ou la chute, 8 lettres au plus. Commande : `moteur/soustitres.mjs mots.json video.mp4 sortie.mp4`.
@@ -100,9 +100,22 @@ Mesure le temps réel sur GitHub et annonce-le avant de lancer une vidéo entiè
 4. Extrait de 15 secondes de l'histoire choisie, avec sous-titres. **Montrer, attendre le oui.**
 5. Vidéo entière, puis tout ce qui est listé dans `references/livraison.json`.
 
+## Les sous-agents, à chaque nouvelle histoire
+
+Demandé par l'utilisateur : à chaque nouvelle histoire, tous les sous-agents travaillent, sans qu'il ait à le redemander. Cette partie s'adresse seulement à la session principale : un sous-agent qui lit ce skill fait uniquement sa propre tâche.
+
+1. **Idées** : donne à `auteur-histoires` le thème tiré (ou celui de l'utilisateur) et demande-lui 3 idées résumées, sans texte entier.
+2. **Avis sur les idées** : `critique-histoires` et `scrolleur`, en même temps. Retire d'abord la préférence de l'auteur. Montre à l'utilisateur les 3 idées avec un classement court. **Attends son choix.**
+3. **Texte entier** de l'idée choisie : `auteur-histoires` l'écrit, la session principale le range dans `histoires/<nom>/texte.txt`.
+4. **Contrôle du texte** : `critique-histoires`, `scrolleur` et `testeur-skill`, en même temps. Les deux premiers reçoivent seulement le texte, sans la chute expliquée ni ta préférence. Le troisième reçoit aussi le chemin de ce skill.
+5. **Corrections** : garde celles qui rendent l'histoire plus drôle ou plus claire, sans casser les règles de ce fichier. Si le début, le milieu ou la fin a beaucoup changé, repasse une seule fois `scrolleur`. Revérifie toujours la longueur, les dates et les règles sur le texte corrigé.
+6. Montre le texte final et ce qui a changé, en quelques lignes. Leurs avis sont simulés : ne les présente jamais comme de vraies vues.
+
+Si un sous-agent n'est pas disponible, dis-le et fais son contrôle toi-même.
+
 ## Ensuite, pour chaque vidéo
 
-Thème, 3 idées, histoire, personnages et lieux, liste des plans, dialogue envoyé, images de contrôle, vidéo sans voix, **attente de son audio**, recalage, sous-titres, vidéo finie, puis tous les éléments de `references/livraison.json`. Ne refais jamais une histoire déjà notée dans le carnet.
+Thème, 3 idées, histoire (voir « Les sous-agents »), personnages et lieux, liste des plans, dialogue envoyé, images de contrôle, vidéo sans voix, **attente de son audio**, recalage, sous-titres, vidéo finie, puis tous les éléments de `references/livraison.json`. Ne refais jamais une histoire déjà notée dans le carnet.
 
 ## Le carnet des résultats
 

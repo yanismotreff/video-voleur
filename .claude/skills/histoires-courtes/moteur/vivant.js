@@ -6,7 +6,7 @@ const plie = (mat, u) => { mat.onBeforeCompile = (s) => { s.uniforms.uVent = u; 
 
 export async function yanisVivant(options = {}) {
   // un exemplaire du module par bouche : chacun repart de la même graine, donc les cheveux sont toujours les mêmes
-  const [A, B, C] = await Promise.all(['moue', 'ouverte', 'cri'].map((b) => import('./yanis.js?bouche=' + b)));
+  const [A, B, C] = await Promise.all(['moue', 'ouverte', 'cri'].map((b) => import('./yanis.js?bouche=' + b + (options.cle ? '&perso=' + options.cle : ''))));
   const neutre = { lid: .5, look: [0, 0], brow: 0, browR: 0, tilt: 0 }, root = A.makeYanis({ ...options, ...neutre, mouth: 'moue' }), { head, body, arm } = root.userData;
   const moue = head.children.slice(BOUCHE, BOUCHE + 3), bouches = { moue: new T.Group() }; head.add(bouches.moue); moue.forEach((m) => bouches.moue.add(m));
   for (const [k, Mod] of [['ouverte', B], ['cri', C]]) { const y = Mod.makeYanis({ ...options, ...neutre, mouth: k }), g = y.userData.head.children[BOUCHE]; if (!g.isGroup) throw Error('bouche introuvable'); g.removeFromParent(); jette(y); head.add(g); bouches[k] = g; }
@@ -24,5 +24,5 @@ export async function yanisVivant(options = {}) {
     const L = e.armL || REPOS.armL, D = e.armR || REPOS.armR, b = JSON.stringify([L, D]); if (b !== brasActuels) { brasActuels = b; for (const m of pieces) { m.removeFromParent(); jette(m); } const n = body.children.length; const g = A.graine(101); arm(-1, L); A.graine(202); arm(1, D); A.graine(g); pieces = body.children.slice(n); }
     head.rotation.set(...(e.head || [0, 0, 0])); head.position.y = e.hausse || 0; const r = e.souffle || 0; body.scale.set(1 + .012 * r, 1 + .006 * r, 1 + .018 * r); root.rotation.y = e.ry || 0; root.position.set(...(e.pos || [0, 0, 0])); vent.value.set(...(e.vent || [0, 0]));
   }
-  return { root, pose, cheveux };
+  return { root, pose, cheveux, outils: A, bonnet: head.children[BOUCHE], yeux };
 }
