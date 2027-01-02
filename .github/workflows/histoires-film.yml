@@ -48,6 +48,7 @@ jobs:
         run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null; S=.claude/skills/histoires-courtes; mkdir /tmp/fini
           A=$(python3 -c "import json,sys; print(round(sum(p['dur'] for p in json.load(open(sys.argv[1]))['plans'])*12))" "histoires/$FILM.json"); [ "$(ls /tmp/img/i*.jpg | wc -l)" = "$A" ]
+          [ -z "$(find /tmp/img -name 'i*.jpg' -size -117k)" ]   # aucune image vide
           ffmpeg -v error -framerate 12 -i /tmp/img/i%05d.jpg -r 24 -c:v libx264 -crf 17 -preset medium -pix_fmt yuv420p -movflags +faststart /tmp/fini/images.mp4
           [ "$(gh release view musique-histoires --json isDraft --jq .isDraft)" = true ]; gh release download musique-histoires -p fond-boucle.wav --dir /tmp/son > /dev/null
           bash $S/scripts/boucle-son.sh /tmp/fini/images.mp4 /tmp/son/fond-boucle.wav /tmp/fini/avec-musique.mp4

@@ -19,6 +19,6 @@ function prepareFond(p){ // le décor seul, flouté ; gardé tant que la caméra
 window.image=(t,fige)=>{ const i=film.plans.findIndex(p=>t<p.debut+p.dur-1e-6), p=film.plans[i<0?film.plans.length-1:i], tl=t-p.debut;
  cam=new T.PerspectiveCamera(p.fov||34,W/H,.1,60);cam.position.set(...p.cam);cam.lookAt(...p.at);cam.rotateZ(p.roll||0);
  Y.pose(fige||etat(p,tl,t)); const cle=JSON.stringify([p.cam,p.at,p.fov,p.roll,p.flou,p.solNet,i]); if(cle!==fond){prepareFond(p);fond=cle}
- sc.background=bt; decor.forEach(q=>q.visible=false); ren.render(sc,cam); ren.getContext().finish(); return ren.domElement.toDataURL('image/jpeg',.95) };
+ sc.background=bt; decor.forEach(q=>q.visible=false); ren.render(sc,cam); ren.getContext().finish(); if(ren.getContext().isContextLost())throw Error('image perdue'); return ren.domElement.toDataURL('image/jpeg',.95) };
 await document.fonts.load('900 50px Montserrat'); window.__pret=true;
 </script>
