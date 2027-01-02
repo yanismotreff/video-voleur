@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Montserrat;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2)}html,body{margin:0;background:transparent}#words{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+#words text{font:800 100px/1 'Montserrat',sans-serif;text-anchor:middle;fill:#fff;stroke:#1b1a20;stroke-linejoin:round;stroke-linecap:round;paint-order:stroke fill}</style><svg id=words viewBox="0 0 1080 1920"></svg><script type=module>
+// Sous-titres du skill « roblox » : un ou deux mots, blancs, contour rond foncé, qui claquent en arrivant. caption() vient de ce skill, sans changement.
+const svg=document.getElementById('words'), lerp=(a,b,k)=>a+(b-a)*Math.min(1,Math.max(0,k)), wobble=(a,f,d)=>a<=0?0:Math.sin(a*f)*Math.exp(-a*d);
+function caption(text, { t0, t1 = Infinity, x = 540, y = 1130, size = 100, tilt = 0, hit = 1.35 }) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', 'text'), sh = el.cloneNode(); for (const e of [sh, el]) { e.textContent = text; e.style.fontSize = size + 'px'; e.style.strokeWidth = size * .19 + 'px'; e.style.letterSpacing = '.025em'; svg.append(e); } sh.style.fill = sh.style.stroke = 'rgba(20,14,18,.35)';
+  return (t, dx = 0, dy = 0) => { const a = t - t0, on = a >= 0 && t < t1, s = a < .07 ? lerp(hit, .93, a / .07) : 1 + .07 * wobble(a - .07, 30, 9) + .012 * Math.sin(t * 5); for (const [e, o] of [[sh, size * .075], [el, 0]]) { e.style.display = on ? '' : 'none'; e.setAttribute('transform', `translate(${(x + dx).toFixed(1)} ${(y + dy + o).toFixed(1)}) rotate(${(tilt + 1.2 * wobble(a, 26, 7)).toFixed(2)}) scale(${s.toFixed(3)}) translate(0 ${(size * .35).toFixed(1)})`); } };
+}
+let caps=[];
+window.mots=async(L)=>{ await document.fonts.load("800 100px Montserrat","éÉ"); for(const m of L){ const c=caption(m.texte,{t0:m.t0,t1:m.t1,size:m.gros?196:116,y:m.y??(m.gros?1352:1310),hit:m.gros?1.8:1.35}); const el=svg.lastChild; el.style.display=''; const w=el.getBBox().width, max=m.gros?900:880; let z=m.gros?196:116; if(w>max){ z*=max/w; for(const e of [el,el.previousSibling]){e.style.fontSize=z+'px';e.style.strokeWidth=z*.19+'px'} } el.style.display='none'; caps.push(c) } caps.forEach(c=>c(-1)) };
+window.image=(t)=>caps.forEach(c=>c(t)); window.__pret=true;
+</script>

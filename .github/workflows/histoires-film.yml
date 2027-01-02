@@ -47,10 +47,14 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null; S=.claude/skills/histoires-courtes; mkdir /tmp/fini
-          A=$(python3 -c "import json,sys; print(round(sum(p['dur'] for p in json.load(open(sys.argv[1]))['plans'])*12))" "histoires/$FILM.json"); [ "$(ls /tmp/img/i*.jpg | wc -l)" = "$A" ]
+          A=$(python3 -c "import json,sys; f=json.load(open(sys.argv[1])); print(round(sum(p['dur'] for p in f['plans'])*f.get('fps',24)))" "histoires/$FILM.json"); [ "$(ls /tmp/img/i*.jpg | wc -l)" = "$A" ]
           [ -z "$(find /tmp/img -name 'i*.jpg' -size -117k)" ]   # aucune image vide
-          ffmpeg -v error -framerate 12 -i /tmp/img/i%05d.jpg -r 24 -c:v libx264 -crf 17 -preset medium -pix_fmt yuv420p -movflags +faststart /tmp/fini/images.mp4
+          ffmpeg -v error -framerate 24 -i /tmp/img/i%05d.jpg -r 24 -c:v libx264 -crf 17 -preset medium -pix_fmt yuv420p -movflags +faststart /tmp/fini/images.mp4
           [ "$(gh release view musique-histoires --json isDraft --jq .isDraft)" = true ]; gh release download musique-histoires -p fond-boucle.wav --dir /tmp/son > /dev/null
           bash $S/scripts/boucle-son.sh /tmp/fini/images.mp4 /tmp/son/fond-boucle.wav /tmp/fini/avec-musique.mp4
+          if python3 -c "import json,sys; f=json.load(open(sys.argv[1])); json.dump(f['mots'],open('/tmp/mots.json','w'))" "histoires/$FILM.json" 2>/dev/null; then
+            mkdir /tmp/pw; (cd /tmp/pw; npm init -y; npm install --silent playwright@1.66.1; npx playwright install --with-deps chromium) > /dev/null
+            NODE_PATH=/tmp/pw/node_modules node $S/moteur/soustitres.mjs /tmp/mots.json /tmp/fini/avec-musique.mp4 /tmp/fini/sous-titres.mp4
+          fi
           T="film-$(basename "$FILM")"; if [ "$(gh release view "$T" --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then gh release delete "$T" --yes; fi
           gh release create "$T" --draft --title "ESSAI : $(basename "$FILM")" --notes "Sans voix, à regarder." /tmp/fini/* > /dev/null; [ "$(gh release view "$T" --json isDraft --jq .isDraft)" = true ]

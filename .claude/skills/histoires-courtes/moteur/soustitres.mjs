@@ -1,0 +1,12 @@
+// node soustitres.mjs <mots.json> <video.mp4> <sortie.mp4>     mots.json : [{ "t0": 1.2, "t1": 1.6, "texte": "je gère", "gros": true }, ...]
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { spawn, execFileSync } from 'node:child_process';
+let pw; for (const p of (process.env.NODE_PATH || '').split(':')) for (const n of ['playwright', 'playwright-core']) if (!pw) try { pw = createRequire(p + '/x.js')(n); } catch {}
+const ICI = path.dirname(new URL(import.meta.url).pathname), [mots, video, sortie] = process.argv.slice(2), L = JSON.parse(fs.readFileSync(mots)), H = 420, Y = 1130, FPS = 24, TY = { '.html': 'text/html', '.js': 'text/javascript' };
+const duree = +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', video]);
+for (const m of L) if (!(m.t1 > m.t0) || m.texte.trim().split(/\s+/).length > 3) throw Error('sous-titre à revoir : ' + JSON.stringify(m));
+const s = http.createServer((q, r) => { const f = path.join(ICI, path.posix.normalize('/' + q.url.split('?')[0])); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TY[path.extname(f)] || 'font/woff2' }); fs.createReadStream(f).pipe(r); }).listen(0, '127.0.0.1'); await new Promise((k) => s.on('listening', k));
+const b = await pw.chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); await p.goto(`http://127.0.0.1:${s.address().port}/soustitres.html`); await p.waitForFunction('window.__pret'); await p.evaluate((L) => window.mots(L), L);
+const f = spawn('ffmpeg', ['-v', 'error', '-y', '-i', video, '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'png', '-i', '-', '-filter_complex', `[0:v][1:v]overlay=0:${Y}:eof_action=pass,format=yuv420p[v]`, '-map', '[v]', '-map', '0:a?', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-c:a', 'copy', '-movflags', '+faststart', sortie], { stdio: ['pipe', 'inherit', 'inherit'] });
+const prise = (t) => p.evaluate((t) => window.image(t), t).then(() => p.screenshot({ omitBackground: true, clip: { x: 0, y: Y, width: 1080, height: H } })), vide = await prise(-1);
+for (let i = 0; i < Math.round(duree * FPS); i++) { const t = i / FPS, im = L.some((m) => t >= m.t0 && t < m.t1) ? await prise(t) : vide; if (!f.stdin.write(im)) await new Promise((o) => f.stdin.once('drain', o)); }
+f.stdin.end(); const c = await new Promise((o) => f.on('close', o)); await b.close(); s.close(); process.exit(c);
